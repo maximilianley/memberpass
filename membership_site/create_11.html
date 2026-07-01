@@ -1,0 +1,5299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#140014">
+	<title>Create</title>
+    <link href='https://fonts.googleapis.com/css?family=Urbanist' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Zen Kaku Gothic Antique' rel='stylesheet'>
+    
+    <style>
+    	:root{
+			--imageShowOpacity: 1.0;
+			--backgroundVideoShowOpacity: 1.0;
+        	--sliderButtonColor: #d20ec8; /*black;*/
+        	--sliderTextColor: white;
+        	--sliderWidth: 80%;
+        	--sliderContainerMarginBottom: 2px;
+        	--sliderContainerHeight: 270px;
+			--sliderThumbDimension: 20px; /* 15px; */
+        	--mainCanvasScale: 0.5;
+			--parteCanvasWidth: 280px;
+        	--canvasWidth: calc(var(--mainCanvasScale) * 333px); /*400px;/*650px;*/
+            	--canvasHeight: calc(var(--mainCanvasScale) * 583px);/*700px;/*800px;*/
+            	--canvasBorderRadius: calc(var(--mainCanvasScale) * 50px);/*80px*/
+			--chooseContainerContainerHeight: 30px;
+            	
+            	--factorFrom200: 0.5;
+            	--imageContainerDimension: calc(var(--factorFrom200) * 200px);
+            	--imageDimensionReferenceInPixelUnits: 100;
+				--remainingMargin: calc(var(--canvasWidth) - var(--imageContainerDimension));
+            	--circleImageContainerMarginRight: calc(var(--remainingMargin) / 2);
+            	--circleImageContainerMarginTop: calc(0.1 * var(--canvasHeight));
+            	--metaTextMarginTop: 10px;
+            	--metaTextFontSize: 20px;
+            	
+            	--pulsare_factor: 0.5;
+            	--pulsare_factor2: calc(var(--mainCanvasScale) * 2);
+            	--marginTopPulsareMain: calc(var(--mainCanvasScale) * 200px);
+            	--durata_goccia: 4s;
+            	--gocciaScaleMainCanvas: calc(var(--mainCanvasScale) * 1.3);
+            	
+            	--titleFontSize: 50px;
+            	--titleColor: #f22ee8;
+            	--titleTopMargin: 100px;
+            	--titleBottomMargin: 150px;
+            	
+            	--sezioniPercentualePrincipale: 80%;
+            	--spazioTraElementi: 100px;
+            	--titoloDescrizioneLargezza: 250px;
+            	--searchFieldIDWidth: 150px;
+            	--searchFieldsSpace: 60px;
+            	--searchForPassViewHeight: 300px;
+            	--marinRightPreRequItem: 10px;
+            	--quadrDimPreRequItem: 80px;
+            	--marginSeparator: 100px;
+				--bottomPreRequDivTextFontSize: 13px;
+            	
+            	--coloreDescrizioneTitolo: pink;
+            	--coloreDescrizione: white;
+            	
+            	--titoloMisura: 30px;
+            	--prezzoMisura: 30px;
+            	--descrizioneTitoloMisura: 25px;
+            	--titleDescriptorMarginBottom: 20px;
+            	
+            	--piccoloMargineValori: 5px;
+            	--margineSezioniPrincipali: 70px;
+            	
+            	--font1: 'Urbanist';
+            	--fontPassMetaText: 'Zen Kaku Gothic Antique';
+            	
+            	--uploadContainerWidth: 180px;
+            	--uploadIconDimensions: 35px;
+            	--uploadHoverLength: 0.6s;
+            	--uploadColorIdle: pink;
+            	--uploadColorHover: purple; /*#a000a0;*/
+
+				--initialTitleValue: 'Your Title';
+		--popupButtonRadius: 30px;
+		--popupAnimationDurationMillis: 500;
+
+		--removalDuration: 0.5s;
+		--removalDurationInMillis: 500;
+            	
+            	--c1f1: #41536c; /*#64a6c2;*/
+            	--c2f1: #10cc82; /*#126d3e;*/
+            	--c3f1: #50f194; /*#50f194;*/
+            	--c4f1: #143740; /*#ca3b77;*/
+            	
+        --c1f2: #a1007b; /*#5f3698;*/
+		--c2f2: #5000a0; /*#f76d8a;*/
+		--c3f2: #ff6200; /*#ff5733;*/
+		--c4f2: #eab50c; /*#72d67f;*/
+
+		--c1f3: #75ed35; /*#c84e5b;*/
+		--c2f3: #11cc11; /*#01622b; #a27e3f;*/
+		--c3f3: #147700; /*#4f86e3;*/
+		--c4f3: #00bf00; /*#e93db2;*/
+
+		--c1f4: #5e0d5c; /*#67b09f;*/
+		--c2f4: #7d0070; /*#d24c94;*/
+		--c3f4: #ca3cb1; /*#81c79c;*/
+		--c4f4: #f51617; /*#f56a20;*/
+
+		--c1f5: #51108d; /*#5291c7;*/
+		--c2f5: #465b75; /*#e44c75;*/
+		--c3f5: #b5149b; /*#b58f32;*/
+		--c4f5: #8309ae; /*#3f7295;*/
+            	
+            	--coloreTesto: #550000;
+            	--coloreTesto1: #0ebc5b; /*#550000;*/
+            	--coloreTesto2: #2c0080; /*#555500;*/
+            	--coloreTesto3: #003604; /*#005500;*/
+            	--coloreTesto4: #e4c4d7; /*#550055;*/
+            	--coloreTesto5: #290031; /*#005555;*/
+				--coloreTesto6: #3e942b;
+            	
+            	--cmeta1: #000000; /*#550000;*/
+            	--cmeta2: #110e4b; /*#559900;*/
+            	--cmeta3: #000034; /*#ff0077;*/
+            	--cmeta4: #f0e2dd; /*#a4b8dd;*/
+            	--cmeta5: #151942; /*#85903c;*/
+				--cmeta6: #94e3cd;
+    	}
+    	
+    	html{
+    		min-height: 100%;
+  		margin: 0;
+  		padding: 0;
+    	}
+    
+        body {
+            margin: 0;
+            /*padding: 0;*/
+            /*background: linear-gradient(-45deg, #f5a905, #f5bd05, #f5d505, #f5ed05);
+            background: linear-gradient(-15deg, #f5bd05, #f5ed05, #f5ed05, #f5ed05);
+            background: linear-gradient(-15deg, #f5a905, #f5bd05, #f5d505, #f5ed05);
+            background: linear-gradient(to top left, purple 0%, black 100%);*/
+            background: linear-gradient(to top left, #450147 0%, black 100%);
+			background-color: #250025;
+        }
+
+		/*@media screen and (orientation: landscape) {
+            
+            body {
+                transform: rotate(-90deg);
+                transform-origin: left top;
+                width: 100vh;
+                overflow-x: hidden;
+                position: fixed;
+                top: 100%;
+                left: 0;
+            }
+        }*/
+        
+        header {
+        	height: 0;
+        }
+
+		input:-webkit-autofill,
+		input:-webkit-autofill:hover, 
+		input:-webkit-autofill:focus, 
+		input:-webkit-autofill:active  {
+			transition: background-color 5000s;
+			-webkit-text-fill-color: lightgrey !important;
+		}
+        
+        #contenuto {
+        	display: flex;
+        	flex: 1;
+        	flex-direction: column;
+        	justify-content: central;
+            	align-items: center;
+        }
+        
+        #slidersContainer{
+        	margin-top: 0px;
+        	width: var(--sliderWidth);
+        	display: flex;
+        	justify-content: central;
+            	align-items: center;
+        }
+        
+        #slidersContainerMainCanvas{
+        	max-width: 100px;
+        	margin-top: 0px;
+        	margin-left: 0px;
+        	width: var(--sliderWidth);
+        	display: flex;
+        	justify-content: central;
+            	align-items: center;
+        }
+        
+        .stddiv{
+        	font-family: 'Urbanist';
+        }
+        
+        .slidecontainer {
+        	margin-bottom: var(--sliderContainerMarginBottom);
+        	height: var(--sliderContainerHeight);
+  		width: 10px; /*100%;*/
+  		display: flex;
+  		align-items: center;
+            	justify-content: space-between;
+            	flex: 1;
+            	flex-direction: column;
+	}
+	
+	.slidecontainer2 {
+		margin-bottom: 20px;
+  		width: 100%;
+  		display: flex;
+  		align-items: center;
+            	justify-content: space-between;
+	}
+	
+	.layerSliderContainer {
+		margin-bottom: 20px;
+  		width: 80%;
+  		display: flex;
+  		align-items: center;
+            	justify-content: space-between;
+	}
+
+	.slider {
+	  -webkit-appearance: none;
+	  width: 98%;
+	  height: 7px;
+	  border-radius: 5px;
+	  background: darkgrey;
+	  outline: none;
+	  /*border: 1px solid #000;*/
+	  opacity: 0.7;
+	  -webkit-transition: .2s;
+	  transition: opacity .2s;
+	}
+	
+	.slider_vertical {
+	  -webkit-appearance: none;
+	  width: 7px;
+	  height: 95%;
+	  border-radius: 5px;
+	  background: darkgrey;
+	  outline: none;
+	  /*border: 1px solid #000;*/
+	  opacity: 0.7;
+	  -webkit-transition: .2s;
+	  transition: opacity .2s;
+	  appearance: slider-vertical;
+	  -webkit-appearance: slider-vertical;
+
+	  /*-webkit-appearance: slider-vertical;  For Safari 
+	  writing-mode: vertical-lr;  Top-to-bottom writing mode */
+	}
+
+        .slider_vertical_alt {
+            -webkit-appearance: none;
+            width: calc(var(--sliderContainerHeight) * 0.95);
+            height: 7px;
+            border-radius: 5px;
+            background: darkgrey;
+            outline: none;
+            /* border: 1px solid #000; */
+            opacity: 0.7;
+            -webkit-transition: .2s;
+            transition: opacity .2s;
+            transform: rotate(-90deg) translate(calc(calc(var(--sliderContainerHeight) / 2) - 20px), 0px);
+        }
+
+	.slider:hover {
+	  opacity: 1;
+	}
+
+	.slider::-webkit-slider-thumb {
+	  -webkit-appearance: none;
+	  /*-webkit-appearance: sliderthumb-vertical;*/
+	  appearance: none;
+	  /*appearance: sliderthumb-vertical;*/
+	  width: var(--sliderThumbDimension);
+	  height: var(--sliderThumbDimension);
+	  border-radius: 50%;
+	  background: var(--sliderButtonColor);
+	  cursor: pointer;
+	}
+
+	.slider::-moz-range-thumb {
+	  width: 25px;
+	  height: 25px;
+	  border-radius: 50%;
+	  background: var(--sliderButtonColor);
+	  cursor: pointer;
+	}
+	
+	.slider_vertical:hover {
+	  opacity: 1;
+	}
+
+	.slider_vertical::-webkit-slider-thumb {
+	  -webkit-appearance: none;
+	  appearance: none;
+	  width: var(--sliderThumbDimension);/* 15px; */
+	  height: var(--sliderThumbDimension);
+	  border-radius: 50%;
+	  background: var(--sliderButtonColor);
+	  cursor: pointer;
+	}
+
+	.slider_vertical::-moz-range-thumb {
+	  width: 25px;
+	  height: 25px;
+	  border-radius: 50%;
+	  background: var(--sliderButtonColor);
+	  cursor: pointer;
+	}
+
+        .slider_vertical_alt:hover {
+            opacity: 1;
+        }
+
+        .slider_vertical_alt::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: var(--sliderThumbDimension); /* 15px; */
+            height: var(--sliderThumbDimension);
+            border-radius: 50%;
+            background: var(--sliderButtonColor);
+            cursor: pointer;
+        }
+
+        .slider_vertical_alt::-moz-range-thumb {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: var(--sliderButtonColor);
+            cursor: pointer;
+        }
+	
+	#parteSinistra{}
+	
+	#uploadFotoContainer{
+		width: var(--uploadContainerWidth);
+		display: flex;
+  		align-items: center;
+            	justify-content: space-between;
+            	cursor: pointer;
+	}
+	
+	#upload_symbol{
+		/*transform: scale(0.25);*/
+		width: var(--uploadIconDimensions);
+		height: var(--uploadIconDimensions);
+	}
+	
+	#uploadText{
+		font-family: var(--font1);
+		font-size: var(--descrizioneTitoloMisura);
+		text-align: center;
+		color: var(--uploadColorIdle);
+		transition: color var(--uploadHoverLength);
+		user-select: none;
+	}
+	
+	.uploadIconSVG{
+		stroke: var(--uploadColorIdle);
+		transition: stroke var(--uploadHoverLength);
+	}
+	
+	#uploadFotoContainer:hover > #uploadText {
+		color: var(--uploadColorHover);
+	}
+	
+	#uploadFotoContainer:hover .uploadIconSVG {
+		stroke: var(--uploadColorHover);
+	}
+	
+	#canvasContainer{
+		width: var(--canvasWidth);
+		height: var(--canvasHeight);
+		border: 4px solid rgba(0, 0, 0, 1.0);
+		border-radius: var(--canvasBorderRadius);
+		overflow: hidden;
+		position: relative;
+		transform: translateZ(0);
+	}
+	
+	#metaTextUser{
+		margin-top: var(--metaTextMarginTop);
+		right: 0;
+		position: absolute;
+		z-index: 3;
+	}
+	
+	#metaTextPass{
+		margin-top: var(--metaTextMarginTop);
+		position: absolute;
+		z-index: 4;
+	}
+	
+	#circleImageContainer{
+		/* supposed to crop the image in this circular area */
+		width: var(--imageContainerDimension);
+		height: var(--imageContainerDimension);
+		border-radius: 50%;
+		margin-top: var(--circleImageContainerMarginTop);
+		margin-left:var(--circleImageContainerMarginRight);
+		background: none;
+		position: absolute;
+		border: none;
+		overflow: hidden;
+		z-index: 2;
+	}
+	
+	#titleRectRegion{
+		width: var(--canvasWidth);
+		font-family: 'Urbanist';
+		font-size: 25px;
+		display: flex;
+		align-items: center;
+		text-align: center;
+		margin-top: 200px;
+		justify-content: center;
+		position: absolute;
+		background: none;
+		color: var(--coloreTesto); /*gold;*/
+		z-index: 3;
+	}
+	
+	#canvas{
+		/*width: var(--canvasWidth);
+		height: var(--canvasHeight);*/
+		width: 100%;
+		height: 100%;
+		background-color: orange;
+		transform: scale(--mainCanvasScale);
+		/*filter: blur(40px);*/
+	}
+	
+	#canvas_fondo_forme{
+		width: 100%;
+		height: 100%;
+		/*background-image: linear-gradient(to top left, orange 0%, red 100%);*/
+		background-image: linear-gradient(to top left, var(--c3f5) 0%, var(--c4f5) 100%);
+		/*background-color: orange;*/
+	}
+	
+	#canvas_samples{
+		width: 95%;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		overflow: auto;
+		white-space: nowrap;
+		margin-bottom: 50px;
+	}
+	
+	#searchForPassView{
+		width: 100%;
+		height: var(--searchForPassViewHeight);
+		flex: 1;
+		flex-direction: column;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		overflow: auto;
+		white-space: nowrap;
+	}
+	
+	/* Style the track (background) of the scrollbar*/
+	#canvas_samples::-webkit-scrollbar {
+	  width: 0px;
+	  height: 0px;
+	}
+
+	/* Style the thumb (the draggable part of the scrollbar)*/
+	#canvas_samples::-webkit-scrollbar-thumb {
+	  background-color: #888; 
+	  border-radius: 4px;
+	}
+	
+	.horListAttrs{
+		margin-right: 15px;
+	}
+	
+	.canvas_sample_container{
+		min-width: 70px;
+		max-width: 70px;
+		height: 100px;
+		border: 0px solid rgba(0, 0, 0, 0.0);
+		border-radius: 15px;
+		overflow: hidden;
+		cursor: pointer;
+		margin-right: 15px;
+		margin-bottom: 8px;
+		transition: border 1.0s;
+	}
+	
+	.canvas_sample_container:hover{
+		border: 3px solid rgba(255, 0, 255, 1.0);
+	}
+	
+	#fondo2{
+		/*background-image: linear-gradient(to top left, #a18cd1 0%, #fbc2eb 100%);*/
+		background-image: linear-gradient(to top left, var(--c3f2) 0%, var(--c4f2) 100%);
+	}
+	
+	#fondo_goccia{
+		/*background-image: linear-gradient(to top left, green 0%, lightgreen 100%);*/
+		background-image: linear-gradient(to top left, var(--c3f4) 0%, var(--c4f4) 100%);
+	}
+	
+	#fondo_forme{
+		/*background-image: linear-gradient(to top left, red 0%, orange 100%);*/
+		background-image: linear-gradient(to top left, var(--c3f5) 0%, var(--c4f5) 100%);
+	}
+	
+	#svg_fondo_forme{
+		width: 100%;
+		height: 100%;
+		/*filter: blur(5px);*/
+		/*
+		none of these works i.o. to not let the 'forme' appear outside the rounded corners. Probabilmente z-index del'elemento interno deve essere più alto del z-index del'elemento esterno 
+		border-collapse: separate;
+		transform: translateZ(0);
+		isolation: isolate;
+		will-change: transform;
+		mask-image: radial-gradient(white, black);
+		vertical-align: top;
+		*/
+	}
+	
+	#sample_canvasss{
+		width: 100%;
+		height: 100%;
+		background-color: var(--c4f1); /*pink;*/
+		/*filter: blur(5px);*/
+	}
+	
+	#mainCanvasFondo1{
+		width: 100%;
+		height: 100%;
+		background-color: var(--c4f1);/*orange;*/
+		/*filter: blur(5px);*/
+	}
+	
+	#fondo1{}
+	
+	#pulsare_settings{
+	  background-color: var(--c4f3); /*#373737;*/
+	  display: flex;
+	  justify-content: center;
+	}
+	
+	#titleElement{
+		margin-top: var(--titleTopMargin);
+        	font-family: 'Urbanist';
+        	font-size: var(--titleFontSize);
+            	margin-bottom: var(--titleBottomMargin);
+            	color: var(--titleColor);
+		text-align: center;
+	}
+	
+	#parteCentrale{
+		/*width: var(--sezioniPercentualePrincipale);*/
+		width: 100%; /*var(--sezioneCentraleLargezza);*/
+		display: flex;
+  		align-items: center;
+            	justify-content: space-between;
+            	margin-bottom: var(--margineSezioniPrincipali);
+            	flex: 1;
+        	flex-direction: column;
+	}
+	
+	#parteCanvas{
+		width: var(--parteCanvasWidth); /* 280px;/*100%;*/
+		display: flex;
+  		align-items: center;
+            	justify-content: space-between;
+            	/*margin-bottom: var(--margineSezioniPrincipali);*/
+	}
+	
+	#parteInferiore{
+		width: var(--sezioniPercentualePrincipale);
+            	display: flex;
+        	flex: 1;
+        	flex-direction: column;
+        	justify-content: central;
+            	align-items: center;
+	}
+	
+	#parteSearchField{
+		width: 100%;
+		display: flex;
+  		align-items: center;
+            	justify-content: space-between;
+            	flex: 1;
+            	flex-direction: column;
+            	margin-bottom: 10px;
+	}
+	
+	#searchField{
+		width: 100%;
+		height: 40px;
+		border: none;
+		outline: 0px solid rgba(0, 0, 0, 0.4);
+		border-radius: 30px;
+		padding-left: 20px;
+		font-size: var(--descrizioneTitoloMisura);
+		font-family: var(--font1);
+		background-color: rgba(100, 100, 100, 0.4);
+		/*margin-bottom: 20px;*/
+		color: lightgrey;
+		margin-bottom: 10px;
+	}
+	
+	#searchField::placeholder {
+	    opacity: 1;
+	    transition: opacity 0.8s ease-in-out;
+	}
+
+	#searchField.input-active::placeholder {
+	    opacity: 0;
+	}
+	
+	#searchFieldID{
+		width: 100%;
+		height: 40px;
+		border: none;
+		outline: 0px solid rgba(0, 0, 0, 0.4);
+		border-radius: 30px;
+		padding-left: 20px;
+		font-size: var(--descrizioneTitoloMisura);
+		font-family: var(--font1);
+		background-color: rgba(100, 100, 100, 0.4);
+		/*margin-bottom: 20px;*/
+		color: lightgrey;
+	}
+	
+	#searchFieldID::placeholder {
+	    opacity: 1;
+	    transition: opacity 0.8s ease-in-out;
+	}
+
+	#searchFieldID.input-active::placeholder {
+	    opacity: 0;
+	}
+	
+	#areaPreRequisiti{
+		width: 100%;
+		max-height: 400px;
+		overflow: auto;
+		display: flex;
+		flex-wrap: wrap;
+		/*white-space: nowrap;*/
+	}
+	
+	#areaPreRequisiti::-webkit-scrollbar{
+		width: 0;
+		height: 0;
+	}
+	
+	/*#areaPreRequisiti::-webkit-scrollbar-thumb{
+		border-radius: 2px;
+	}*/
+	
+	.areaPreRequisitiDiv{
+		width: var(--quadrDimPreRequItem);
+		height: var(--quadrDimPreRequItem);
+		min-width: var(--quadrDimPreRequItem);
+		min-height: var(--quadrDimPreRequItem);
+		margin-right: var(--marinRightPreRequItem);
+		margin-bottom: 5px; /*10px;*/
+		border-radius: 50%;
+		/*background-color: linear-gradient(top left to, orange 0%, red 100%);
+		background-image: linear-gradient(to top left, orange 0%, red 100%);*/
+		background-color: rgba(255, 0, 255, 1.0);
+		z-index: 60;
+	}
+
+	.areaPreRequisitiDivBottomTextDiv{
+		width: var(--quadrDimPreRequItem);
+		/*min-height: calc(10px + var(--bottomPreRequDivTextFontSize));*/
+		min-height: calc(calc(2 * var(--bottomPreRequDivTextFontSize)) + 3px);
+		max-height: calc(calc(2 * var(--bottomPreRequDivTextFontSize)) + 3px);
+		overflow: hidden;
+		font-size: var(--bottomPreRequDivTextFontSize);
+		font-family: 'Urbanist';
+		color: pink;
+		background: transparent;
+		line-height: 1;
+		text-align: center;
+		margin-left: var(--marginLeftPreRequItem);
+		margin-bottom: 15px; /*besser hierfuer eine variable definieren*/
+	}
+	
+	#areaPreRequisiti2{
+		width: 100%;
+		max-height: 300px;
+		overflow: auto;
+		display: flex;
+		flex-wrap: wrap;
+		/*white-space: nowrap;*/
+	}
+	
+	#areaPreRequisiti2::-webkit-scrollbar{
+		width: 0;
+		height: 0;
+	}
+	
+	/*#areaPreRequisiti2::-webkit-scrollbar-thumb{
+		border-radius: 2px;
+	}*/
+	
+	.areaPreRequisitiDiv2{
+		width: var(--quadrDimPreRequItem);
+		height: var(--quadrDimPreRequItem);
+		min-width: var(--quadrDimPreRequItem);
+		min-height: var(--quadrDimPreRequItem);
+		margin-right: var(--marinRightPreRequItem);
+		margin-bottom: 10px;
+		border-radius: 50%;
+		/*background-color: linear-gradient(top left to, orange 0%, red 100%);*/
+		background-image: linear-gradient(to top left, orange 0%, red 100%);
+		z-index: 60;
+	}
+	
+	.eliminareElemento{
+		display: flex;
+		width: 25px;
+		height: 25px;
+		border-radius: 50%;
+		border: 0px solid white;
+		right: 0;
+		top: 0;
+		background-color: red;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+		position: absolute;
+		z-index: 61;
+	}
+	
+	.eliminareElemento:hover{
+		/*outline: 3px solid rgba(80, 0, 80, 1.0);/*rgba(190, 190, 190, 1.0);*/
+		border: 0px solid rgba(80, 0, 80, 1.0);
+	}
+	
+	.eliminareElemento:not(:hover){
+		/*outline: 0px solid rgba(80, 0, 80, 1.0);/*rgba(190, 190, 190, 1.0);*/
+		/*transition: outline 0.1s;*/
+		border: 0px solid rgba(80, 0, 80, 1.0);/*rgba(190, 190, 190, 1.0);*/
+		transition: border 0.1s;
+	}
+	
+	.minusSign{
+		width: 12px;
+		height: 3px;
+		background-color: black;
+	}
+	
+	.aelem{
+		width: 80px;
+		height: 80px;
+		border-radius: 50%;
+		background-image: linear-gradient(to top left, orange 0%, red 100%);
+	}
+	
+	#nameDescription{
+		width: var(--titoloDescrizioneLargezza);
+		background: transparent;
+	        border: none;
+	        color: var(--coloreDescrizione);
+	        font-size: var(--descrizioneTitoloMisura);
+	        font-family: 'Urbanist';
+	        text-align: center;
+	        border-bottom: 1px solid var(--coloreDescrizione); /* Set the color and style of the underline */
+	        outline: none;
+	        animation: titleLineAnimation 10s ease-in-out infinite;
+	        margin-top: 10px;
+	        margin-bottom: calc(3*var(--titleDescriptorMarginBottom));
+	}
+	
+	#titleAndPriceBox{
+		display: flex;
+        	flex: 1;
+        	flex-direction: column;
+        	justify-content: central;
+            	align-items: center;
+	}
+	
+	@keyframes titleLineAnimation {
+		0% {
+			border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+		}
+		50% {
+			border-bottom: 1px solid rgba(255, 255, 255, 0);
+		}
+		100% {
+			border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+		}
+	}
+	
+	#titleFieldTitle{
+		color: var(--coloreDescrizioneTitolo);
+	        font-size: var(--titoloMisura);
+	        font-family: 'Urbanist';
+	}
+	
+	#priceField{
+		color: var(--coloreDescrizione);
+	        font-size: var(--prezzoMisura);
+	        font-family: 'Urbanist';
+	        /*margin-bottom: calc(2*var(--titleDescriptorMarginBottom));*/
+	}
+
+	#priceFieldUpper{
+		color: var(--coloreDescrizione);
+	    font-size: var(--prezzoMisura);
+	    font-family: 'Urbanist';
+		margin-bottom: calc(2*var(--titleDescriptorMarginBottom));
+	}
+	
+	#priceTitle{
+		color: var(--coloreDescrizioneTitolo);
+	        font-size: var(--titoloMisura);
+	        font-family: 'Urbanist';
+	        margin-bottom: var(--titleDescriptorMarginBottom);
+	}
+	
+	.lowLimitDescriptor{
+		margin-right: var(--piccoloMargineValori);
+	}
+	
+	.highLimitDescriptor{
+		margin-left: var(--piccoloMargineValori);
+	}
+	
+	
+	
+	/*IMAGE STYLE*/
+	
+	#cropImgBorder {
+	  width: 200px;
+	  height: 200px;
+	  border-radius: 50%;
+	  border: 2px solid #aaa;
+	  position: absolute;
+	  z-index: 3;
+	}
+    
+        #marker{
+		background-color:#0F0;
+		position:absolute;
+		left:0px;
+		top:0px;
+		width:5px;
+		height:5px;
+		border-radius:5px;
+	}
+	#container{
+		position:absolute;
+		left:0;
+		right:0;
+		top:0;
+		bottom:0;
+		opacity:1;
+		overflow:hidden;
+	}
+	#fgDiv{
+		position:absolute;
+		left:0;
+		right:0;
+		top:0;
+		bottom:0;
+		background-color:#F00;
+		opacity:0;
+	}
+	
+	.innerImageStyle{
+		position: absolute;
+		transition: opacity 0.3s;
+		opacity: 1.0;
+	}
+
+	.innerImageStyle:hover{
+		/*filter: blur(3px);*/
+		opacity: 0.5;
+	}
+
+	.innerImageContainerStyle{
+		/*transition: opacity 0.3s;
+		transition: background-color 0.3s;
+		background-color: rgba(255, 0, 255, 1.0);*/
+		opacity: 0.99;
+		background: black;
+	}
+
+	.innerImageContainerStyle:hover{
+		/*opacity: 0.5;
+		background-color: rgba(255, 0, 255, 0.4); filter: blur(3px);*/
+	}
+	
+	input[type="range"] {
+      		touch-action: none;
+    }
+
+	.popup {
+            position: fixed;
+            z-index: 200;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4); /*puoi cambiare il colore di fondo come vuoi*/
+            display: none;
+        }
+
+	@keyframes fadeInPopup{
+		0%{
+			opacity: 0.0;
+		}
+		100%{
+			opacity: 1.0;
+		}
+	}
+
+	@keyframes fadeOutPopup{
+		0%{
+			opacity: 1.0;
+		}
+		100%{
+			opacity: 0.0;
+		}
+	}
+
+        .popup-content {
+            position: relative;
+            background-color: #2f0640;
+            /*margin: 30% auto;*/
+            left: calc(50% - 120px);
+            top: calc(50% - 170px);
+            padding: 20px;
+            border-radius: var(--popupButtonRadius);
+            width: 200px;
+            height: 300px;
+        }
+
+		.popup-content.animate {
+			animation: fadeInPopup 0.5s ease 1;
+		}
+
+		.popup-content-fadeout {
+			animation: fadeOutPopup 0.5s ease 1;
+		}
+
+		.popup-content button {
+			position: absolute;
+			bottom: var(--popupButtonRadius);
+			right: var(--popupButtonRadius);
+			color: pink;
+			font-size: 20px;
+			background: none;
+			font-family: 'Urbanist';
+			outline: none;
+			border: none;
+        }
+        .show {
+            display: block;
+        }
+
+		.popupScrollContainer{
+			width: 100%;
+			max-height: 250px;
+			overflow: auto;
+			display: flex;
+			flex-wrap: wrap;
+		}
+
+		.popupScrollContainer::-webkit-scrollbar {
+			width: 0;
+			height: 0;
+		}
+
+		.blockPane {
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4);
+            display: none;
+        }
+
+		.blockPaneShow {
+			display: flex;
+			flex-wrap: nowrap;
+			justify-content: center;
+			align-items: center;
+		}
+
+		.blockPaneHide {
+			display: none;
+		}
+
+		.buttonDesignActions {
+			display: flex;
+			flex-wrap: nowrap;
+			justify-content: center;
+			align-items: center;
+			width: 250px; 
+			height: 46px; 
+			border-radius: 35px; 
+			background: rgba(40,0,40, 0.7); 
+			color: pink; 
+			border: 3px solid pink; 
+			font-size: 30px; 
+			font-family: 'Urbanist'; 
+			margin-bottom: 0px; 
+			cursor: pointer;
+		}
+
+		.buttonDesignActions2 {
+			width: 256px; 
+			height: 52px;
+			outline: none;
+			border: none;
+			border-radius: 35px;
+			color: black;
+			background: purple;
+			font-size: 30px; 
+			font-family: 'Urbanist'; 
+			cursor: pointer;
+		}
+
+		#uploadImageInputFieldCustomButton {
+			background: none;
+			border: none; /* Remove border */
+			color: white; /* White text */
+			padding: 15px 32px; /* Padding */
+			text-align: center; /* Center text */
+			text-decoration: none; /* Remove underline */
+			display: inline-block; /* Display as block element */
+			font-size: 16px; /* Font size */
+			margin: 4px 2px; /* Margin */
+			cursor: pointer; /* Cursor on hover */
+			border-radius: 10px; /* Rounded corners */
+		}
+
+		.uploadMenuButonAnimation {
+			animation: uploadMenuAnimation 0.5s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		@keyframes uploadMenuAnimation {
+			0% {
+				opacity: 0;
+			}
+			100% {
+				opacity: 1;
+			}
+		}
+
+		.standardActionButtonStyle {
+			width: 200px;
+			height: 56px;
+			border-radius: 35px;
+			background: none;
+			color: pink;
+			border: 3px solid pink;
+			font-size: 30px;
+			font-family: 'Urbanist';
+			margin-bottom: 165px;
+			cursor: pointer;
+			background-color: rgba(255, 192, 203, 0.0);
+			transition: background-color 0.3s;
+		}
+
+		.standardActionButtonStyle:hover {
+			background-color: rgba(255, 192, 203, 0.2);
+		}
+
+		.blinkScrollContainerSeparatorStyle{
+			animation: blinkSeparatorAnimation 3s ease infinite;
+		}
+
+		@keyframes blinkSeparatorAnimation {
+			0% {
+				opacity: 0.5;
+			}
+			50% {
+				opacity: 0;
+			}
+			100% {
+				opacity: 0.5;
+			}
+		}
+
+		.removePreRequisiteAnimationStyle{
+			animation: removePreRequisiteAnimation var(--removalDuration) ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		@keyframes removePreRequisiteAnimation {
+			0% {
+				opacity: 1.0;
+			}
+			100% {
+				opacity: 0.0;
+			}
+		}
+
+		.centerContentStyle{
+			display: flex;
+			flex-direction: column;
+	    	align-items: center;
+			text-align: center;
+			justify-content: center;
+		}
+
+	.alignHorizontallyStyle{
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	/* Hide the default controls 
+	video::-webkit-media-controls {
+		display: none !important;
+	}*/
+
+	.chooseContainerContainerFadeInStyle{
+		animation: chooseContainerContainerFadeInAnim 0.7s ease 1;
+		animation-fill-mode: forwards;
+	}
+
+	@keyframes chooseContainerContainerFadeInAnim {
+		0% {
+			height: 0px;
+		}
+		100% {
+			height: var(--chooseContainerContainerHeight);
+		}
+	}
+
+	.chooseFadeInStyle{
+		animation: chooseFadeInAnim 0.7s ease 1;
+		animation-fill-mode: forwards;
+	}
+
+	@keyframes chooseFadeInAnim {
+		0% {
+			opacity: 0.0;
+		}
+		100% {
+			opacity: 1.0;
+		}
+	}
+
+	.chooseContainerContainerFadeOutStyle{
+		animation: chooseContainerContainerFadeOutAnim 0.7s ease 1;
+		animation-fill-mode: forwards;
+	}
+
+	@keyframes chooseContainerContainerFadeOutAnim {
+		0% {
+			height: var(--chooseContainerContainerHeight);
+		}
+		100% {
+			height: 0px;
+		}
+	}
+
+	.chooseFadeOutStyle{
+		animation: chooseFadeOutAnim 0.7s ease 1;
+		animation-fill-mode: forwards;
+	}
+
+	@keyframes chooseFadeOutAnim {
+		0% {
+			opacity: 1.0;
+		}
+		100% {
+			opacity: 0.0;
+		}
+	}
+
+	.chooseOptionFadeOutStyle{
+		animation: chooseOptionFadeOutAnim 0.4s ease 1;
+		animation-fill-mode: forwards;
+	}
+
+	@keyframes chooseOptionFadeOutAnim {
+		0% {
+			background: pink;
+		}
+		100% {
+			background: transparent;
+		}
+	}
+
+	.chooseOptionFadeInStyle{
+		animation: chooseOptionFadeInAnim 0.4s ease 1;
+		animation-fill-mode: forwards;
+	}
+
+	@keyframes chooseOptionFadeInAnim {
+		0% {
+			background: transparent;
+		}
+		100% {
+			background: pink;
+		}
+	}
+
+
+	@keyframes publishButtonFadeOut{
+		    0%{
+			    opacity: 1.0;
+		    }
+		    100%{
+			    opacity: 0.3;
+		    }
+	    }
+
+		@keyframes publishButtonFadeIn{
+		    0%{
+			    opacity: 0.3;
+		    }
+		    100%{
+			    opacity: 1.0;
+		    }
+	    }
+
+		.publishButtonFadeOutStyle{
+			animation: publishButtonFadeOut 0.5s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		.publishButtonFadeInStyle{
+			animation: publishButtonFadeIn 0.5s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		.infoIcon{
+			position: absolute;
+			/* margin-left: calc(var(--fieldPercent) - 3%); */
+			right: -10px;
+			top: -8px;
+			width: 12px;
+			height: 12px;
+			color: var(--color_layer5);
+			border: 1px solid var(--color_layer5);
+			border-radius: 50%;
+			background: none;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 10px;
+			font-family: var(--font1);
+			cursor: pointer;
+		}
+
+		.showFadeOutStyle{
+			animation: showFadeOut 0.3s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		@keyframes showFadeOut{
+		    0%{
+			    opacity: 1.0;
+		    }
+		    100%{
+			    opacity: 0.0;
+		    }
+	    }
+
+        .slidersContainerBlinkStyle {
+            animation: slidersContainerBlink 1.0s ease 1;
+            animation-fill-mode: forwards;
+        }
+
+        @keyframes slidersContainerBlink {
+            0% {
+                background: rgba(255, 0, 255, 0.0);
+            }
+
+            50% {
+                background: rgba(255, 0, 255, 0.15);
+            }
+
+            100% {
+                background: rgba(255, 0, 255, 0.0);
+            }
+        }
+
+        .videoTextFadeOut {
+            animation: genericFadeOutAnimation 1.0s ease 1;
+            animation-fill-mode: forwards;
+        }
+
+        .videoTextFadeIn {
+            animation: genericFadeInAnimation 1.0s ease 1;
+            animation-fill-mode: forwards;
+        }
+
+        @keyframes genericFadeOutAnimation {
+            0% {
+                opacity: 1.0;
+            }
+
+            100% {
+                opacity: 0.0;
+            }
+        }
+
+        @keyframes genericFadeInAnimation {
+            0% {
+                opacity: 0.0;
+            }
+
+            100% {
+                opacity: 1.0;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <div id="contenuto">
+		<div id="goBackArrow" style="position: absolute; left: 10px; cursor: pointer;">
+			<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--titleColor)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down" style="transform: rotate(90deg); margin-bottom: 0px; margin-top: 10px; -webkit-tap-highlight-color: transparent;">    
+				<line x1="12" y1="5" x2="12" y2="19" style="-webkit-tap-highlight-color: transparent;"></line>
+				<polyline points="19 12 12 19 5 12" style="-webkit-tap-highlight-color: transparent;"></polyline>    
+			</svg>
+        </div>
+    	<div id="titleElement">
+    	</div>
+    	<div id="canvas_samples">
+    		<div class="canvas_sample_container" id="fondo1">
+    			<svg id="sample_canvasss" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" viewBox="-10 -10 120 120">
+    			    <defs>
+    					<style>
+    						    @keyframes rotate {
+							0% {
+							    transform: rotate(0deg);
+							}
+							100% {
+							    transform: rotate(360deg);
+							}
+						    }
+						    .out-top {
+							animation: rotate 20s linear infinite;
+							transform-origin: 13px 25px;
+						    }
+						    .in-top {
+							animation: rotate 10s linear infinite;
+							transform-origin: 13px 25px;
+						    }
+						    .out-bottom {
+							animation: rotate 25s linear infinite;
+							transform-origin: 84px 93px;
+						    }
+						    .in-bottom {
+							animation: rotate 15s linear infinite;
+							transform-origin: 84px 93px;
+						    }
+						    /*#9b5de5 , #f15bb5 , #00bbf9 , #00f5d4*/
+    					</style>
+    			    </defs>
+    			    <path fill="var(--c2f1)" class="out-top" d="M37-5C25.1-14.7,5.7-19.1-9.2-10-28.5,1.8-32.7,31.1-19.8,49c15.5,21.5,52.6,22,67.2,2.3C59.4,35,53.7,8.5,37-5Z"/>
+			    <path fill="var(--c1f1)" class="in-top" d="M20.6,4.1C11.6,1.5-1.9,2.5-8,11.2-16.3,23.1-8.2,45.6,7.4,50S42.1,38.9,41,24.5C40.2,14.1,29.4,6.6,20.6,4.1Z"/>
+			    <path fill="var(--c3f1)" class="out-bottom" d="M105.9,48.6c-12.4-8.2-29.3-4.8-39.4.8-23.4,12.8-37.7,51.9-19.1,74.1s63.9,15.3,76-5.6c7.6-13.3,1.8-31.1-2.3-43.8C117.6,63.3,114.7,54.3,105.9,48.6Z"/>
+			    <path fill="var(--c1f1)" class="in-bottom" d="M102,67.1c-9.6-6.1-22-3.1-29.5,2-15.4,10.7-19.6,37.5-7.6,47.8s35.9,3.9,44.5-12.5C115.5,92.6,113.9,74.6,102,67.1Z"/>
+    			</svg>
+    		</div>
+    		<div class="canvas_sample_container" id="fondo2">
+    			<svg  xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 288 288">
+			    <linearGradient id="PSgrad_0" x1="70.711%" x2="0%" y1="70.711%" y2="0%">
+			      <stop offset="0%" stop-color="var(--c1f2)" stop-opacity="1" />
+			      <stop offset="100%" stop-color="var(--c2f2)" stop-opacity="1" />
+			    </linearGradient>
+			    <path fill="url(#PSgrad_0)">
+				<animate  repeatCount="indefinite" attributeName="d" dur="10s" values="M37.5,186c-12.1-10.5-11.8-32.3-7.2-46.7c4.8-15,13.1-17.8,30.1-36.7C91,68.8,83.5,56.7,103.4,45 c22.2-13.1,51.1-9.5,69.6-1.6c18.1,7.8,15.7,15.3,43.3,33.2c28.8,18.8,37.2,14.3,46.7,27.9c15.6,22.3,6.4,53.3,4.4,60.2 c-3.3,11.2-7.1,23.9-18.5,32c-16.3,11.5-29.5,0.7-48.6,11c-16.2,8.7-12.6,19.7-28.2,33.2c-22.7,19.7-63.8,25.7-79.9,9.7 c-15.2-15.1,0.3-41.7-16.6-54.9C63,186,49.7,196.7,37.5,186z; M51,171.3c-6.1-17.7-15.3-17.2-20.7-32c-8-21.9,0.7-54.6,20.7-67.1c19.5-12.3,32.8,5.5,67.7-3.4C145.2,62,145,49.9,173,43.4 c12-2.8,41.4-9.6,60.2,6.6c19,16.4,16.7,47.5,16,57.7c-1.7,22.8-10.3,25.5-9.4,46.4c1,22.5,11.2,25.8,9.1,42.6 c-2.2,17.6-16.3,37.5-33.5,40.8c-22,4.1-29.4-22.4-54.9-22.6c-31-0.2-40.8,39-68.3,35.7c-17.3-2-32.2-19.8-37.3-34.8 C48.9,198.6,57.8,191,51,171.3z; M37.5,186c-12.1-10.5-11.8-32.3-7.2-46.7c4.8-15,13.1-17.8,30.1-36.7C91,68.8,83.5,56.7,103.4,45 c22.2-13.1,51.1-9.5,69.6-1.6c18.1,7.8,15.7,15.3,43.3,33.2c28.8,18.8,37.2,14.3,46.7,27.9c15.6,22.3,6.4,53.3,4.4,60.2 c-3.3,11.2-7.1,23.9-18.5,32c-16.3,11.5-29.5,0.7-48.6,11c-16.2,8.7-12.6,19.7-28.2,33.2c-22.7,19.7-63.8,25.7-79.9,9.7 c-15.2-15.1,0.3-41.7-16.6-54.9C63,186,49.7,196.7,37.5,186z "/>
+			    </path>
+			</svg>
+    		</div>
+    		<div class="canvas_sample_container" id="pulsare_settings">
+    			<style>
+    				#pulsare {
+    				  filter: blur(0px);
+    				  margin-top: 20px;
+				  animation: bottom-ripple 1s ease-in-out infinite -50ms;
+				  background-color: var(--c3f3);/*#c0b283;*/
+				  border-radius: 50%;
+				  box-shadow: 0 calc(var(--pulsare_factor)*0.25em) calc(var(--pulsare_factor)*0.25em) rgba(0, 0, 0, 0.4);
+				  height: calc(var(--pulsare_factor)*6em);
+				  position: relative;
+				  width: calc(var(--pulsare_factor)*6em);
+				}
+
+				#pulsare::before,
+				#pulsare::after {
+				  border-radius: inherit;
+				  box-shadow: 0 calc(var(--pulsare_factor)*0.25em) calc(var(--pulsare_factor)*0.25em) rgba(0, 0, 0, 0.4);
+				  content: "";
+				  left: 50%;
+				  position: absolute;
+				  top: 50%;
+				  /*Comedy Central Star Trek cartoon series*/
+				}
+
+				#pulsare::before {
+				  animation: middle-ripple 1s ease-in-out infinite -25ms;
+				  background-color: var(--c2f3); /*#dcd0c0;*/
+				  height: calc(var(--pulsare_factor)*4em);
+				  margin: calc(var(--pulsare_factor)*(-2em)) 0 0 calc(var(--pulsare_factor)*(-2em));
+				  width: calc(var(--pulsare_factor)*4em);
+				}
+
+				#pulsare::after {
+				  animation: top-ripple 1s ease-in-out infinite;
+				  background-color: var(--c1f3);/*#f4f4f4;*/
+				  height: calc(var(--pulsare_factor)*2em);
+				  margin: calc(var(--pulsare_factor)*(-1em)) 0 0 calc(var(--pulsare_factor)*(-1em));
+				  width: calc(var(--pulsare_factor)*2em);
+				}
+
+				@keyframes bottom-ripple {
+				  0% {
+				    box-shadow: 0 calc(var(--pulsare_factor)*0.25em) calc(var(--pulsare_factor)*0.25em) rgba(0, 0, 0, 0.4);
+				    transform: scale(1);
+				  }
+
+				  50% {
+				    box-shadow: 0 calc(var(--pulsare_factor)*0.75em) calc(var(--pulsare_factor)*0.75em) rgba(0, 0, 0, 0.4);
+				    transform: scale(1.25);
+				  }
+				}
+
+				@keyframes middle-ripple {
+				  0% {
+				    box-shadow: 0 calc(var(--pulsare_factor)*0.25em) calc(var(--pulsare_factor)*0.25em) rgba(0, 0, 0, 0.4);
+				    transform: scale(1);
+				  }
+
+				  50% {
+				    box-shadow: 0 calc(var(--pulsare_factor)*0.75em) calc(var(--pulsare_factor)*0.75em) rgba(0, 0, 0, 0.4);
+				    transform: scale(1.1);
+				  }
+				}
+
+				@keyframes top-ripple {
+				  0% {
+				    box-shadow: 0 calc(var(--pulsare_factor)*0.25em) calc(var(--pulsare_factor)*0.25em) rgba(0, 0, 0, 0.4);
+				    transform: scale(1);
+				  }
+
+				  50% {
+				    box-shadow: 0 calc(var(--pulsare_factor)*0.75em) calc(var(--pulsare_factor)*0.75em) rgba(0, 0, 0, 0.4);
+				    transform: scale(1.4);
+				  }
+				}
+    			</style>
+    			<span id="pulsare"></span>
+    		</div>
+    		<div class="canvas_sample_container" id="fondo_goccia">
+    			<style>
+    				.wrap {
+				  position: relative;
+				  width: 100px;
+				  height: 200px;
+				  left: 50%;
+				  margin-left: -50px;
+				  top: 50%;
+				  margin-top: -105px;
+				}
+				
+				#contenuto_goccia{
+					transform: scale(0.25);
+				}
+
+				.drop {
+				  width: 40px;
+				  height: 40px;
+				  left: 50%;
+				  margin-left: -20px;
+				  position: absolute;
+				  animation: drop var(--durata_goccia) cubic-bezier(0.55, 0.085, 0.68, 0.53) 0s infinite;
+				}
+
+				.drop circle {
+				  fill: var(--c1f4);/*red;/*#2a96ed;*/
+				}
+
+				.drop-outer {
+				  position: absolute;
+				  box-sizing: border-box;
+				  /* border: 1px solid #333; */
+				  width: 100px;
+				  height: 200px;
+				  overflow: hidden;
+				  border-bottom-right-radius: 50px;
+				  border-bottom-left-radius: 50px;
+				  backface-visibility: hidden;
+				  transform: translate3d(0, 0, 0);
+				  background-clip: padding-box;
+				  -webkit-mask-image: -webkit-radial-gradient(circle, white 100%, black 100%);
+				}
+
+				.ripple {
+				  position: absolute;
+				  box-sizing: border-box;
+				  width: 240px;
+				  height: 240px;
+				  top: 68px;
+				  left: -70px;
+				  perspective: 100;
+				  transform: rotateX(65deg);
+				}
+
+				.ripple .ripple-svg {
+				  position: absolute;
+				  width: 240px;
+				  height: 240px;
+				  opacity: 0;
+				}
+
+				.ripple .ripple-svg circle {
+				   fill: none;
+				   stroke: var(--c2f4);/*red;/*#2a96ed;*/
+				   stroke-width: 10px;
+				   stroke-alignment: inner;
+				}
+
+				.ripple-1 {
+				  animation: ripple var(--durata_goccia) cubic-bezier(0.25, 0.46, 0.45, 0.94) 0s infinite;
+				}
+
+				.ripple-1 .ripple-svg {
+				  animation: fade-in-out var(--durata_goccia) linear 0s infinite;
+				}
+
+				.ripple-1 .ripple-svg circle {
+				  animation: border var(--durata_goccia) cubic-bezier(0.25, 0.46, 0.45, 0.94) 0s infinite;
+				}
+
+				.ripple-2 {
+				  animation: ripple var(--durata_goccia) cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s infinite;
+				}
+
+				.ripple-2 .ripple-svg {
+				  animation: fade-in-out var(--durata_goccia) linear 0.2s infinite;
+				}
+
+				.ripple-2 .ripple-svg circle {
+				  animation: border var(--durata_goccia) cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s infinite;
+				}
+
+				.ripple-3 {
+				  animation: ripple var(--durata_goccia) cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.35s infinite;
+				}
+
+				.ripple-3 .ripple-svg {
+				  animation: fade-in-out var(--durata_goccia) linear 0.35s infinite;
+				}
+
+				.ripple-3 .ripple-svg circle {
+				  animation: border var(--durata_goccia) cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.35s infinite;
+				}
+
+
+
+				@keyframes drop {
+				  0% {
+				    transform: scale3d(0.01,0.01,0.01) translateY(0)
+				  }
+				  10% {
+				    transform: scale3d(1,1,1) 
+				  }
+				  44% {
+				    transform: scale3d(1,1,1) translateY(200px)
+				  }
+				  100% {
+				    transform: scale3d(1,1,1) translateY(200px)
+				  }
+				}
+
+				@keyframes fade-in-out {
+				  0% {opacity: 0}
+				  42% {opacity: 0}
+				  52% {opacity: 1}
+				  65% {opacity: 1}
+				  100% {opacity: 0}
+				}
+
+				@keyframes ripple {
+				  0% { transform: rotateX(65deg) scale3d(0.2, 0.2, 0.2) }
+				  42% { transform: rotateX(65deg) scale3d(0.2, 0.2, 0.2) }
+				  100% { transform: rotateX(65deg) scale3d(0.9, 0.9, 0.9) }
+				}
+
+				@keyframes border {
+				  0% { stroke-width: 6px }
+				  42% { stroke-width: 2px }
+				  100% {stroke-width: 1px }
+				}
+    			</style>
+				<div class="wrap" id="contenuto_goccia">
+				  <div class="drop-outer">
+				    <svg class="drop" viewBox="0 0 40 40" version="1.1"
+				    xmlns="http://www.w3.org/2000/svg">
+				    <circle cx="20" cy="20" r="20"/>
+				    </svg>
+				  </div>
+				  <div class="ripple ripple-1">
+				      <svg class="ripple-svg" viewBox="0 0 60 60" version="1.1"
+				    xmlns="http://www.w3.org/2000/svg">
+				    <circle cx="30" cy="30" r="24"/>
+				      </svg>
+				  </div>
+				  <div class="ripple ripple-2">
+				      <svg class="ripple-svg" viewBox="0 0 60 60" version="1.1"
+				    xmlns="http://www.w3.org/2000/svg">
+				    <circle cx="30" cy="30" r="24"/>
+				      </svg>
+				  </div>
+				  <div class="ripple ripple-3">
+				      <svg class="ripple-svg" viewBox="0 0 60 60" version="1.1"
+				    xmlns="http://www.w3.org/2000/svg">
+				    <circle cx="30" cy="30" r="24"/>
+				      </svg>
+				  </div>
+				</div>
+    		</div>
+    		<div class="canvas_sample_container" id="fondo_forme">
+    			<svg id="svg_fondo_forme" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" viewBox="10 10 220 220">
+				<defs>
+					<style>
+						@keyframes translate1s {
+							0%{
+								transform: translate(10px, 20px) rotate(0deg);
+							}
+							33%{
+								transform: translate(110px, -50px) rotate(120deg);
+							}
+							66%{
+								transform: translate(70px, 120px) rotate(240deg);
+							}
+							100%{
+								transform: translate(10px, 20px) rotate(360deg);
+							}
+						}
+						
+						@keyframes rotate1s {
+							0%{
+								transform: rotate(0deg);
+							}
+							100%{
+								transform: rotate(360deg);
+							}
+						}
+						
+						.t1classs{
+							animation: translate1s 30s linear infinite;
+						}
+						
+						@keyframes translate2s {
+							0%{
+								transform: translate(-50px, 150px) rotate(0deg);
+							}
+							33%{
+								transform: translate(50px, 130px) rotate(-120deg);
+							}
+							66%{
+								transform: translate(95px, 60px) rotate(-150deg);
+							}
+							100%{
+								transform: translate(-50px, 150px) rotate(0deg);
+							}
+						}
+						
+						.t2classs{
+							animation: translate2s 20s linear infinite;
+						}
+						
+						@keyframes translate3s {
+							0%{
+								transform: translate(40px, 150px) rotate(0deg);
+							}
+							33%{
+								transform: translate(60px, -40px) rotate(-120deg);
+							}
+							66%{
+								transform: translate(30px, -60px) rotate(-240deg);
+							}
+							100%{
+								transform: translate(40px, 150px) rotate(-360deg);
+							}
+						}
+						
+						.t3classs{
+							animation: translate3s 40s linear infinite;
+							transform-origin: 84px 93px;
+						}
+						
+					</style>
+				</defs>
+				<path class="t1classs" d="M100 10 C130 10, 160 30, 180 60 Q160 80, 140 90 C120 100, 100 120, 70 100 Q40 80, 30 60 C20 40, 40 20, 60 20 Q80 20, 90 30 C100 40, 110 60, 120 90 Q130 120, 140 140 C160 150, 150 160, 100 190 Q80 180, 60 160 C40 140, 20 100, 60 70 Q80 50, 100 10" fill="var(--c2f5)">
+				</path>
+				<path class="t2classs" d="M100 10 C130 10, 160 30, 180 60 Q160 80, 140 90 C120 100, 100 120, 70 100 Q40 80, 30 60 C20 40, 40 20, 60 20 Q80 20, 90 30 C100 40, 110 60, 120 90 Q130 120, 140 140 C160 150, 150 160, 100 190 Q80 180, 60 160 C40 140, 20 100, 60 70 Q80 50, 100 10" fill="var(--c2f5)">
+				</path>
+				<path class="t3classs" d="M75 7.5 C120 7.5, 142.5 37.5, 120 75 C97.5 112.5, 52.5 112.5, 30 75 C7.5 37.5, 30 7.5, 75 7.5" fill="var(--c1f5)">
+				</path>
+			</svg>
+    		</div>
+			<div class="canvas_sample_container" id="video_placeholder">
+				<div style="
+					width: 100%;
+					height: 100%;
+					background: rgba(200, 200, 200, 0.2);
+				" class="centerContentStyle">
+					<div style="margin-bottom: 5px;">
+						<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="pink" height="30px" width="30px" version="1.1" id="Layer_1" viewBox="0 0 512 512" xml:space="preserve">
+							<g>
+								<g>
+									<path d="M490.667,149.333H448c-3.307,0-6.592,0.768-9.536,2.24l-56.256,28.139c-4.928-18.112-20.523-30.379-40.875-30.379h-168.96    l42.133-52.651c8.725,6.229,19.307,9.984,30.827,9.984h64c29.397,0,53.333-23.936,53.333-53.333S338.731,0,309.333,0h-64    C215.936,0,192,23.936,192,53.333c0,0.96,0.235,1.877,0.277,2.837l-74.517,93.163H93.291l-14.08-12.181    C73.685,131.307,65.984,128,57.749,128H45.611C20.459,128,0,147.819,0,172.181v167.637C0,364.181,20.459,384,45.611,384h100.843    l-77.504,93.013c-7.552,9.045-6.315,22.507,2.731,30.037c3.989,3.328,8.832,4.949,13.653,4.949c6.101,0,12.16-2.624,16.384-7.68    l68.949-82.731v69.077c0,11.776,9.557,21.333,21.333,21.333s21.333-9.557,21.333-21.333v-69.077l68.949,82.731    c4.224,5.056,10.283,7.68,16.384,7.68c4.821,0,9.664-1.621,13.653-4.949c9.045-7.531,10.283-20.992,2.731-30.037L237.547,384    h99.371C363.328,384,384,365.269,384,341.333v-8.149l54.464,27.243c2.944,1.472,6.229,2.24,9.536,2.24h42.667    c11.776,0,21.333-9.557,21.333-21.333V170.667C512,158.891,502.443,149.333,490.667,149.333z M106.667,277.333H85.333    C73.557,277.333,64,267.776,64,256s9.557-21.333,21.333-21.333h21.333c11.776,0,21.333,9.557,21.333,21.333    S118.443,277.333,106.667,277.333z M213.333,277.333h-42.667c-11.776,0-21.333-9.557-21.333-21.333s9.557-21.333,21.333-21.333    h42.667c11.776,0,21.333,9.557,21.333,21.333S225.109,277.333,213.333,277.333z M298.667,277.333h-21.333    C265.557,277.333,256,267.776,256,256s9.557-21.333,21.333-21.333h21.333c11.776,0,21.333,9.557,21.333,21.333    S310.443,277.333,298.667,277.333z M469.333,320h-16.299L384,285.483v-58.965L453.035,192h16.299V320z"/>
+								</g>
+							</g>
+						</svg>
+					</div>
+					<div style="font-family: 'Urbanist'; font-size: 10px; color: pink;">5s video</div>
+				</div>
+			</div>
+    		<!--div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div-->
+    	</div>
+	<div id="parteCentrale">
+		<div class="layerSliderContainer">
+			<div class="stddiv lowLimitDescriptor">L</div>
+			<input id="layerSlider" type="range" min="1" max="6" value="1" class="slider">
+			<div id="currentLayerNumber" class="stddiv highLimitDescriptor">1</div>
+		</div>
+		<div id="parteCanvas">
+			<div id="canvasContainerContainer" style="position: relative;">
+			<div id="canvasContainer">
+				<div id="metaTextUser">
+					<div style="float: right; font-family: var(--fontPassMetaText); font-size: var(--metaTextFontSize); color: var(--coloreTesto);">M&nbsp12</div>
+					<div style="font-family: var(--fontPassMetaText); font-size: var(--metaTextFontSize); color: var(--coloreTesto);">LV&nbsp3</div>
+				</div>
+				<div id="metaTextPass">
+					<div style="font-family: var(--fontPassMetaText); font-size: var(--metaTextFontSize); color: var(--coloreTesto);">GA</div>
+					<div style="margin-left: 2px; font-family: var(--fontPassMetaText); font-size: var(--metaTextFontSize); color: var(--coloreTesto);">VA</div>
+				</div>
+				<div id="circleImageContainer"></div>
+				<svg id="canvas" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" viewBox="10 10 120 120">
+				    <defs>
+					<style>
+					    @keyframes rotate {
+									 0% {
+						    transform: rotate(0deg);
+						}
+						100% {
+						    transform: rotate(360deg);
+						}
+					    }
+					    .out-top {
+						animation: rotate 20s linear infinite;
+						transform-origin: 13px 25px;
+					    }
+					    .in-top {
+						animation: rotate 10s linear infinite;
+						transform-origin: 13px 25px;
+					    }
+					    .out-bottom {
+						animation: rotate 25s linear infinite;
+						transform-origin: 84px 93px;
+					    }
+					    .in-bottom {
+						animation: rotate 15s linear infinite;
+						transform-origin: 84px 93px;
+					    }
+					</style>
+				    </defs>
+				    <path fill="#9b5de5" class="out-top" d="M37-5C25.1-14.7,5.7-19.1-9.2-10-28.5,1.8-32.7,31.1-19.8,49c15.5,21.5,52.6,22,67.2,2.3C59.4,35,53.7,8.5,37-5Z"/>
+				    <path fill="#f15bb5" class="in-top" d="M20.6,4.1C11.6,1.5-1.9,2.5-8,11.2-16.3,23.1-8.2,45.6,7.4,50S42.1,38.9,41,24.5C40.2,14.1,29.4,6.6,20.6,4.1Z"/>
+				    <path fill="#00bbf9" class="out-bottom" d="M105.9,48.6c-12.4-8.2-29.3-4.8-39.4.8-23.4,12.8-37.7,51.9-19.1,74.1s63.9,15.3,76-5.6c7.6-13.3,1.8-31.1-2.3-43.8C117.6,63.3,114.7,54.3,105.9,48.6Z"/>
+				    <path fill="#00f5d4" class="in-bottom" d="M102,67.1c-9.6-6.1-22-3.1-29.5,2-15.4,10.7-19.6,37.5-7.6,47.8s35.9,3.9,44.5-12.5C115.5,92.6,113.9,74.6,102,67.1Z"/>
+				</svg>
+			</div>
+				<div id="editCanvasInfoIcon" class="infoIcon" style="border: 1px solid pink; top: 0px; left: -15px; color: pink;"> 
+				    <b>i</b>
+                </div>
+			</div>
+			<div id="slidersContainerMainCanvas">
+			    	<div class="slidecontainer">
+			    	  <div class="stddiv">R</div>
+				  <input id="redSlider" type="range" min="0" max="255" value="126" class="slider_vertical_alt">
+				</div>
+				<div class="slidecontainer">
+			    	  <div class="stddiv">G</div>
+				  <input id="greenSlider" type="range" min="0" max="255" value="126" class="slider_vertical_alt">
+				</div>
+				<div class="slidecontainer">
+			    	  <div class="stddiv">B</div>
+				  <input id="blueSlider" type="range" min="0" max="255" value="126" class="slider_vertical_alt">
+				</div>
+			</div>
+		</div>
+		<div id="chooseEditContainerContainer" style="margin-bottom: var(--margineSezioniPrincipali); margin-top: 10px; position: relative; width: var(--parteCanvasWidth); height: 0px;">
+			<div id="chooseEditContainer" style="display: none; position: absolute;">
+				<div id="chooseEdit" class="alignHorizontallyStyle">
+					<div style="color: pink;font-family: 'Urbanist';font-size: 22px;margin-right: 8px;">foto</div>
+					<div id="editFotoSelectButton" style="width: 23px;height: 23px;border-radius: 50%;border: solid 1px pink; cursor: pointer;"></div> 
+					<div style="width: 20px;"></div>
+					<div id="editVideoSelectButton" style="width: 23px;height: 23px;border-radius: 50%;border: solid 1px pink;background: pink; cursor: pointer;"></div>
+					<div style="color: pink;font-family: 'Urbanist';font-size: 22px;margin-left: 8px;">video</div>
+				</div>
+			</div>
+		</div>
+
+		<video id="backgroundVideoDiv" width="320" height="240" autoplay="" loop="" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover" style="display: none; position: absolute;">
+			<source id="videoSource" src="https://www.w3schools.com/tags/movie.mp4" type="video/mp4" data-wf-ignore="true"> 
+			<!--  * it might be a good idea to add support for all possible video formats, in general (not only here on create.html) *  source id="videoSource" src="/rrrrrr.MOV" type="video/mov" data-wf-ignore="true"> 
+			<source id="videoSource" src="/25564309182.mp4" type="video/mp4" data-wf-ignore="true"-->
+			<source id="videoSourceFallBack" src="https://www.w3schools.com/tags/movie.mp4" type="video/ogg" data-wf-ignore="true">
+			Your browser does not support the video tag.
+		</video>
+
+		<div id="parteSinistra">
+			<div id="titleAndPriceBox">
+				<div id="titleFieldTitle"></div>
+				<input type="text" id="nameDescription" value="Your Title" spellcheck="false"></input>
+
+				<div id="uploadFotoContainer">
+					<div id="uploadText">
+					</div>
+					<div id="upload_symbol">
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+							<rect width="256" height="256" fill="none"/>
+							<polyline class="uploadIconSVG" points="86 82 128 40 170 82" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+							<line class="uploadIconSVG" x1="128" y1="152" x2="128" y2="40" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+							<path class="uploadIconSVG" d="M216,152v56a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V152" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+						</svg>
+					</div>
+				</div>
+
+				<div style="margin-bottom: calc(3*var(--titleDescriptorMarginBottom));"></div>
+
+				<div id="priceTitleContainer" style="position: relative;">
+					<div id="priceTitle"></div>
+					<!--div id="priceInfoIcon" class="infoIcon" style="border: 1px solid pink; top: 0px; right: -15px; color: pink;">
+						<b>i</b>
+					</div-->
+				</div>
+				<div class="slidecontainer2">
+					<div id="lowLimitMain" class="stddiv lowLimitDescriptor">0</div>
+						<input id="euroSlider" type="range" min="0" max="100" value="0" class="slider">
+					<div id="highLimitMain" class="stddiv highLimitDescriptor">100</div>
+				</div>
+				<div class="slidecontainer2">
+					<div class="stddiv lowLimitDescriptor">0</div>
+						<input id="centSlider" type="range" min="0" max="99" value="1" class="slider">
+					<div class="stddiv highLimitDescriptor">99</div>
+				</div>
+				<div id="priceFieldContainer" style="position: relative;">
+					<div id="priceField"></div>
+					<div id="priceInfoIcon" class="infoIcon" style="border: 1px solid white; top: 0px; right: -18px; color: white;">
+						<b>i</b>
+					</div>
+				</div>
+				
+				<!--div id="uploadFotoContainer">
+					<div id="uploadText">
+					</div>
+					<div id="upload_symbol">
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+							<rect width="256" height="256" fill="none"/>
+							<polyline class="uploadIconSVG" points="86 82 128 40 170 82" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+							<line class="uploadIconSVG" x1="128" y1="152" x2="128" y2="40" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+							<path class="uploadIconSVG" d="M216,152v56a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V152" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+						</svg>
+					</div>
+				</div-->
+			</div>
+		</div>
+		<!--div><input type="text" id="nameDescription" value="Your Title"></input></div-->
+	</div>
+	<div id="parteInferiore" style="margin-top: 30px;">
+		<div id="selectPreRequsTitle" style="font-size: var(--titoloMisura); color: pink; font-family: 'Urbanist'; margin-bottom: 25px; text-align: center;">Select<br>Pre-Requisites</div>
+		<div id="parteSearchField">
+			<input id="searchField" type="text" spellcheck="false" placeholder="pass name" oninput="mainSearchFieldInput()"></input>
+			<input id="searchFieldID" type="text" inputmode="numeric" spellcheck="false" placeholder="pass id" oninput="idSearchFieldInput()"></input>
+		</div>
+		<div id="areaPreRequisiti">
+			<!--div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div-->
+		</div>
+		<!--div class="blinkScrollContainerSeparatorStyle" style="width: 70%; height: 1px; margin-bottom: calc(calc(var(--marginSeparator) + var(--marginSeparator)) - 50px); margin-top: 3px; background-color: purple;"></div-->
+		<div class="blinkScrollContainerSeparatorStyle" style="width: 70%; height: 1px; margin-bottom: calc(var(--marginSeparator) - 0px); margin-top: 3px; background-color: purple;"></div>
+		<div id="editPreRequsTitle" style="font-size: var(--titoloMisura); color: pink; font-family: 'Urbanist'; margin-bottom: 25px; text-align: center;">Pre-Requisites</div>
+		<div id="areaPreRequisiti2" style="">
+			<!--div class="areaPreRequisitiDiv2">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv2">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv2">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv2">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv2">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv2">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div-->
+		</div>
+		<div class="blinkScrollContainerSeparatorStyle" style="width: 70%; height: 1px; margin-top: 3px; margin-bottom: var(--marginSeparator); background-color: purple;"></div>
+	</div>
+	<div id="publishButtonContainer" style="position: relative;">
+		<button id="publishButton" class='standardActionButtonStyle' style="margin-top: 0px;/*100px;*/ margin-bottom: 0px; /*200px;*/">publish</button>
+		<div id="videoLoadText" style="position: absolute; display: flex; opacity: 0.0; color: pink; height: 56px; right: -75px; top: 0px; align-items: center; font-size: 30px; font-family: 'Urbanist';">
+			0/0
+		</div>
+	</div>
+
+	<div id="myPopup" class="popup">
+        <div class="popup-content">
+			<div id="popupScrollContainerDiv" class="popupScrollContainer">
+				<p id="popupTitle" style="color:pink; font-size: 30px; font-family: 'Urbanist';">
+					  Popup Title!
+				</p>
+				<div style="width: 90%; height: 1px;"></div>
+				<p id="popupText" style="font-family: 'Urbanist'; color: pink; font-size: 20px; margin: 0;">
+					This is a popup box! Leggi e chiudi quando hai finito.
+				</p>
+			</div>
+            <button id="closePopup">
+				  ok
+            </button>
+        </div>
+    </div>
+
+	<div id="uploadFileBlockPane" class="blockPane">
+		<div id="uploadMenuButtonsContainer" style="width: 300px; height: 400px; background: none; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+			<label id="chooseFileLabel" class="buttonDesignActions" for="uploadImageInputField">Choose Image</label>
+			<input type="file" id="uploadImageInputField" style="display: none" accept="image/png, image/jpg">
+			<div style="height: 52px;"></div>
+			<button id="doneButtonUploadFoto" class="buttonDesignActions2">Done</button>
+		</div>
+	</div>
+
+	<canvas id="imageCompressionCanvas" style="display:none;"></canvas>
+
+    </div>
+    
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+	<script src="/general_code.js"></script>
+    <script>
+    
+    	const root = document.documentElement;
+    
+    	// non avere segreti dalla famiglia
+    	const titleElement = document.getElementById('titleElement');
+	titleElement.textContent = 'Style your Pass';
+	
+	const titleElement2 = document.getElementById('titleFieldTitle');
+	titleElement2.textContent = 'Title';
+	
+	const titleElement3 = document.getElementById('priceTitle');
+	titleElement3.textContent = 'Price';
+	
+	const lowLimitMain = document.getElementById('lowLimitMain');
+	lowLimitMain.textContent = '0';
+	
+	const highLimitMain = document.getElementById('highLimitMain');
+	highLimitMain.textContent = '100';
+	
+	const uploadText = document.getElementById('uploadText');
+	uploadText.textContent = 'Upload Foto';
+
+		const slidersContainerMain = document.getElementById('slidersContainerMainCanvas');
+	
+	var elementsWithMyClass = document.querySelectorAll('.stddiv');
+	    elementsWithMyClass.forEach(function(element) {
+		element.style.color = 'white';
+	    });
+
+	goBackArrow.addEventListener('click', ()=>{
+		// window.location.href = "/";
+		// o meglio magari window.history.back  (o qualcosa del genere) ? 
+		let redirect = localStorage.getItem(fromMainRedirectKey);
+		if (redirect == redirectYes){
+			localStorage.setItem(fromMainRedirectKey, redirectNo);
+			window.history.back();
+		}else{
+			nullifyRedirects();
+			window.location.href = "/";
+		}
+	});
+
+	class TimeoutBlocker {
+		constructor() {
+			this.active = true;
+		}
+	}
+    
+	const publishButtonElement = document.getElementById('publishButton');
+	const publishButtonElementContainer = document.getElementById('publishButtonContainer');
+	const centSlider = document.getElementById("centSlider"); // redeclared to constant 
+	const euroSlider = document.getElementById("euroSlider");
+	const priceField = document.getElementById("priceField");
+	var output = document.getElementById("demo");
+	var currentlySelectedPassImageContainer = null;
+	var currentImageElement = document.getElementById('image');
+
+	var videoSelected = false;
+	var uploadImageText = 'upload image';
+	var uploadVideoText = 'upload video';
+
+	var chooseImageLabelText = "Choose Image";
+	var chooseVideoLabelText = "Choose Video";
+	chooseFileLabel.innerHTML = chooseImageLabelText;
+
+	var priceInfoTitle = "Prezzo";
+	var priceInfoText = "blablabla";
+	var editCanvasInfoTitle = "";
+	var editCanvasInfoText = "";
+	var noVideoText = "";
+	var noFotoText = "";
+
+		var welcomeTitle = "";
+		var welcomeText = "";
+		var loginAlertTitle = "";
+		var loginAlertText = "";
+		var scrollPreRequTitle = "";
+		var scrollPreRequContent = "";
+		var firstPriceSliderTouchTitle = "";
+		var firstPriceSliderTouchContent = "";
+		var foundSearchedPreRequisiteTitle = "";
+		var foundSearchedPreRequisiteContent = "";
+		var publishNoPreRequNoticeTitle = '';
+		var publishNoPreRequNoticeContent = '';
+		var firstTimePublishTitle = '';
+		var firstTimePublishContent = '';
+		var publishButtonPressedForFirstTime = false;
+
+		var sendVideoChunkCounter = 0;
+		var sendVideoChunkAmount = 0;
+
+	// create the video element 
+	/*const videoElement = document.createElement("video");
+	videoElement.controls = false;
+	videoElement.muted = true;
+	videoElement.loop = true;
+	videoElement.autoplay = true;
+	videoElement.playsinline = true;
+	videoElement.webkitplaysinline = true;
+	//videoElement.preload = 'auto';
+	const videoSource = document.createElement("source");
+	const videoSourceFallback = document.createElement("source");
+	videoSource.src = 'https://www.w3schools.com/tags/movie.mp4';
+	videoSource.type = 'video/mp4';
+	videoSourceFallback.src = 'https://www.w3schools.com/tags/movie.mp4';
+	videoSourceFallback.type = 'video/ogg';
+	videoElement.appendChild(videoSource); // in this order 
+	videoElement.appendChild(videoSourceFallback);*/
+
+	/*dispatchAsyncTask(() => {
+		let clickEvent = new Event('click', {
+		  bubbles: true, // Indicates whether the event bubbles up through the DOM or not
+		  cancelable: true, // Indicates whether the event is cancelable or not
+		  // You can add more properties as needed
+		});
+		let testViedeoElement = document.getElementById('testVideo');
+		testViedeoElement.dispatchEvent(clickEvent);
+		dispatchAsyncTask(()=>{
+			try{
+			testViedeoElement.play();
+			}catch(e){
+				document.getElementById('popupTitle').innerHTML = 'Video error';
+				document.getElementById('popupText').innerHTML = e.message;
+				showPopupWindow();
+			}
+		}, 2000, 0);
+	}, 5000, 0);*/
+
+		function createPopup(title, content) {
+            document.getElementById('popupTitle').innerHTML = title;
+            document.getElementById('popupText').innerHTML = content;
+            showPopupWindow();
+		}
+
+		/*
+		dispatchAsyncTask(
+			() => {
+				try {
+					if (localStorage.getItem(loggedInKey) == 'true') { // this should be before 'fistTimeMainSiteKey == true' check
+						if (localStorage.getItem(fistTimeMainSiteKey) === null) {
+							createPopup(welcomeTitle, welcomeText);
+							localStorage.setItem(fistTimeMainSiteKey, false);
+						}
+					} else {
+                        createPopup(loginAlertTitle, loginAlertText);
+					}
+				} catch (e) {
+					// fai qualcosa, o niente
+				}
+			}, 1000, 0
+		);
+		*/
+
+        dispatchAsyncTask(
+            () => {
+                try {
+					if (localStorage.getItem(loggedInKey) == 'true') { // this should be before 'fistTimeMainSiteKey == true' check
+						executeTutorialChainStep(firstCreateSiteIntroductionKey, fromViewToCreateKey, 500, welcomeTitle, welcomeText, () => {});
+                    } else {
+                        createPopup(loginAlertTitle, loginAlertText);
+                    }
+                } catch (e) {
+                    // fai qualcosa, o niente
+                }
+            }, 1000, 0
+		);
+
+        function isScrolledToBottom() {
+            return window.scrollY >= 1200;
+        }
+        window.addEventListener('scroll', () => { // fragole con la panna della Mamma 
+            if ((localStorage.getItem(firstScrollToPreRequsitesCreateKey) === null) && !(localStorage.getItem(firstPriceSliderTouchKey) === null)) {
+                if (isScrolledToBottom()) {
+                    dispatchAsyncTask(
+						() => {
+							createPopup(scrollPreRequTitle, scrollPreRequContent);
+                        }, 1000, 0
+                    );
+                    localStorage.setItem(firstScrollToPreRequsitesCreateKey, false);
+                }
+            }
+        });
+
+		let touchCount = 0;
+
+		slidersContainerMain.addEventListener('touchstart', function (event) {
+			touchCount++;
+			// Allow scroll on the second touch
+			if (touchCount > 1) {
+				return;
+			}
+
+			//event.preventDefault();
+			/*
+			dispatchAsyncTask(
+				() => {
+					if (touchCount < 2) {
+						if (!event.target.classList.contains('slider_vertical')) {
+							slidersContainerMain.classList.add('slidersContainerBlinkStyle');
+							dispatchAsyncTask(
+								() => { slidersContainerMain.classList.remove('slidersContainerBlinkStyle'); }, 1200, 0
+							);
+							//event.preventDefault();
+							body.overflow = 'hidden';
+						}
+					}
+				}, 400, 0
+			);
+			*/
+			//document.body.style.overflow = 'hidden';
+		}/*, { passive: false }*/);
+
+        slidersContainerMain.addEventListener('touchend', function (event) {
+            // Reset touch count on touchend
+			touchCount = 0;
+			//document.body.style.overflow = 'auto';
+		});
+
+	priceInfoIcon.addEventListener('click', ()=>{
+		document.getElementById('popupTitle').innerHTML = priceInfoTitle;
+		document.getElementById('popupText').innerHTML = priceInfoText;
+		showPopupWindow();
+	});
+        editCanvasInfoIcon.addEventListener('click', () => {
+            //document.getElementById('popupTitle').innerHTML = priceInfoTitle;
+            //document.getElementById('popupText').innerHTML = priceInfoText;
+			//showPopupWindow();
+			createPopup(editCanvasInfoTitle, editCanvasInfoText);
+        });
+
+	const videoElement = document.getElementById('backgroundVideoDiv');
+	const videoMaxLengthSeconds = 5;
+	dispatchAsyncTask(
+		() => {
+			videoElement.addEventListener('timeupdate', function() {
+				if (videoElement.currentTime >= videoMaxLengthSeconds) {
+				  videoElement.currentTime = 0; // Restart the video
+				}
+			});
+		}, 1000, 0
+	);
+	const videoSource = document.getElementById('videoSource');
+	const videoSourceFallBack = document.getElementById('videoSourceFallBack');
+	let onLoadVideoMetaData = function(){};
+	videoElement.addEventListener('loadedmetadata', function(){ 
+		onLoadVideoMetaData();
+	});
+	var fotoOptionChosen = false;
+	var videoOptionChosen = true;
+	let videoChunksList = [];
+	const videoChunkSize = 1024 * 1024; // 1MB 
+
+	var imageOriginalWidth = 1.0;
+	const circleImageContainerElement = document.getElementById('circleImageContainer');
+	//output.innerHTML = slider.value;
+	
+	let euroSymbol = `€`;
+	updatePriceField();
+
+	function updatePriceField(valueMain, valueCent){
+		priceField.textContent = `${valueMain},${valueCent}`+euroSymbol;
+		if (valueMain==0 && valueCent==0){
+			priceField.textContent = "for free"
+		}
+	}
+
+	var for_free_text = "for free";
+	function updatePriceField(){
+		priceField.textContent = `${euroSlider.value},${centSlider.value}`+euroSymbol;
+		if (euroSlider.value==0 && centSlider.value==0){
+			priceField.textContent = for_free_text;
+		}
+	}
+
+		function tutorialSearchPreRequisites() {
+            dispatchAsyncTask( // ich könnte auch die anonyme Funktion als async definieren 
+                async () => {
+                    let searchTitleChars = ["b", "e", "a", "c", "h"];
+                    var arrayCount = 0;
+                    var currentSearchContent = "";
+                    while (arrayCount < searchTitleChars.length) {
+                        currentSearchContent += searchTitleChars[arrayCount];
+                        searchField.value = currentSearchContent;
+                        await sleepInBackground(300);
+                        arrayCount++;
+                    }
+                    searchPassProceedure();
+                    searchField.removeAttribute('readonly');
+					searchFieldID.removeAttribute('readonly');
+                    localStorage.setItem(firstCreatePreRequisiteAutoFoundKey, false); // strictly speaking you should set this when you know a pass has actually been found 
+                    dispatchAsyncTask(
+                        () => {
+                            createPopup(foundSearchedPreRequisiteTitle, foundSearchedPreRequisiteContent);
+                        }, 1500, 0
+                    );
+                }, 500, 0
+            );
+		}
+
+		closePopup.addEventListener("click", function () {
+            if ((localStorage.getItem(firstTimePublishPassKey) === null) && !(localStorage.getItem(firstCreatePreRequisiteAutoFoundKey) === null) && publishButtonPressedForFirstTime) {
+                localStorage.setItem(firstTimePublishPassKey, false);
+                dispatchAsyncTask(() => { window.location.href = "/" }, 2000, 0);
+            }
+            if ((localStorage.getItem(firstCreatePreRequisiteAutoFoundKey) === null) && !(localStorage.getItem(firstScrollToPreRequsitesCreateKey) === null)) {
+                //localStorage.setItem(firstCreatePreRequisiteAutoFoundKey, false);
+				tutorialSearchPreRequisites();
+			}
+        });
+
+	centSlider.oninput = function() {
+	  //output.innerHTML = this.value;
+		updatePriceField(euroSlider.value, this.value);
+        executeTutorialChainStep(firstPriceSliderTouchKey, firstCreateSiteIntroductionKey, 500, firstPriceSliderTouchTitle, firstPriceSliderTouchContent, () => { });
+	}
+	euroSlider.oninput = function() {
+		updatePriceField(this.value, centSlider.value);
+        executeTutorialChainStep(firstPriceSliderTouchKey, firstCreateSiteIntroductionKey, 500, firstPriceSliderTouchTitle, firstPriceSliderTouchContent, () => { });
+	}
+	
+	function rgbToHex(red, green, blue) {
+	  // Ensure the input values are within the valid range (0 to 255)
+	  red = Math.min(255, Math.max(0, red));
+	  green = Math.min(255, Math.max(0, green));
+	  blue = Math.min(255, Math.max(0, blue));
+
+	  // Convert the decimal values to hex and concatenate them
+	  const hexRed = red.toString(16).padStart(2, '0');
+	  const hexGreen = green.toString(16).padStart(2, '0');
+	  const hexBlue = blue.toString(16).padStart(2, '0');
+
+	  // Combine the hex values and return the result
+	  return `#${hexRed}${hexGreen}${hexBlue}`;
+	}
+	
+	function hexToRgb(hex) {
+	  // Remove the "#" character if present
+	  hex = hex.replace(/^#/, '');
+
+	  // Parse the hex values for red, green, and blue
+	  const red = parseInt(hex.substring(0, 2), 16);
+	  const green = parseInt(hex.substring(2, 4), 16);
+	  const blue = parseInt(hex.substring(4, 6), 16);
+
+	  // Return the RGB values as an array
+	  return [red, green, blue];
+	}
+
+	const waitBetweenSearchesTimeMillis = 1000; // purpose/absicht shines through 
+	var dispatchSearchOpen = true;
+	var scheduleLockSet = false;
+	var currentImageBase64 = "no data";
+	var preRequisitesList = [];
+
+	const uploadFotoContainer = document.getElementById('uploadFotoContainer');
+	const uploadFileBlockPane = document.getElementById('uploadFileBlockPane');
+	const uploadMenuButtonsContainer = document.getElementById('uploadMenuButtonsContainer');
+	const uploadImageInputField = document.getElementById('uploadImageInputField');
+	const maxUploadVideoDurationSeconds = 30;
+	const maxVideoSizeMBs = 70;
+	var videoUploaded = false;
+	var imageuploaded = false;
+
+	uploadImageInputField.addEventListener('change', function(){
+		console.log('change detected');
+		if (videoSelected && videoOptionChosen){
+			let reader = new FileReader();
+			reader.addEventListener('load', function(){
+				let currentResource = videoSource.src;
+				let base64Data = reader.result;
+				// check for size of base64Data before processing 
+				let base64inMB = parseFloat(base64Data.length) * (3/4) / (1024 * 1024);
+				if (base64inMB > maxVideoSizeMBs && false){
+					document.getElementById('popupTitle').innerHTML = 'Warning';
+					document.getElementById('popupText').innerHTML =`The video you are trying to upload has ${Math.floor(base64inMB)}MB and is too big. Upload a video no bigger than ${maxVideoSizeMBs}MB.`;
+					showPopupWindow();
+				}else{
+					try{
+						videoSource.src = base64Data;
+						videoSourceFallBack.src = base64Data;
+					}catch(e){
+						document.getElementById('popupTitle').innerHTML = 'Error';
+						document.getElementById('popupText').innerHTML =`Could not upload video. Likely the video you tried to upload is too long. Please upload a video with maximal duration of ${maxUploadVideoDurationSeconds} seconds. The video will be trimmed to its initial 5 seconds.`;
+						showPopupWindow();
+					}
+
+					let matches = reader.result.match(/^data:video\/[\w+]+;base64,/);
+					if (matches) {
+						// If a prefix is found, remove it
+						base64Data = reader.result.replace(matches[0], '');
+					} else {
+						// If no prefix is found, use as is
+					}
+
+					onLoadVideoMetaData = function(){ 
+						dispatchAsyncTask(()=>{resizeVideoInCanvas();}, 0, 0);
+						let durationInSeconds = videoElement.duration;
+						if (durationInSeconds > maxUploadVideoDurationSeconds){
+							document.getElementById('popupTitle').innerHTML = 'Warning';
+							document.getElementById('popupText').innerHTML =`The video you are trying to upload exceeds the duration of ${maxUploadVideoDurationSeconds} seconds. Please upload only a video of up to this limit. Remember, any video you upload will be trimmed to its initial 5 seconds.`;
+							showPopupWindow();
+							videoSource.src = currentResource;
+							videoSourceFallBack.src = currentResource;
+							onLoadVideoMetaData = function(){}; // clear the onLaadMetaData function 
+							videoElement.load(); // <-- stops the current loading process by reloading the video anew 
+						}else{
+							uploadFileBlockPane.classList.remove('blockPaneShow');
+							uploadMenuButtonsContainer.classList.remove('uploadMenuButonAnimation');
+							videoChunksList = [];
+							for (let i = 0; i < base64Data.length; i += videoChunkSize) {
+								videoChunksList.push(base64Data.slice(i, i + videoChunkSize));
+							}
+							videoUploaded = true;
+						}
+					};
+					dispatchAsyncTask(
+						()=>{
+							try{
+								videoElement.load();
+							}catch(e){
+								document.getElementById('popupTitle').innerHTML = 'Error';
+								document.getElementById('popupText').innerHTML =`Could not upload video. Likely the video you tried to upload is too long. Please upload a video with maximal duration of ${maxUploadVideoDurationSeconds} seconds. The video will be trimmed to its initial 5 seconds.`;
+								showPopupWindow();
+							}	
+						}, 500, 0
+					);
+				}
+			});
+			let uploadedData = this.files[0];
+			let fileMBs = Math.floor(uploadedData.size / (1024 * 1024));
+			if (fileMBs > maxVideoSizeMBs){
+				document.getElementById('popupTitle').innerHTML = 'Warning';
+				document.getElementById('popupText').innerHTML =`The video you are trying to upload has ${Math.floor(fileMBs)}MB and is too big. Upload a video no bigger than ${maxVideoSizeMBs}MB.`;
+				showPopupWindow();
+			}else{
+				reader.readAsDataURL(uploadedData);
+			}
+		}else{
+			let passImage = document.getElementById('image'); // must be gotten at runtime 
+			let reader = new FileReader();
+			reader.addEventListener('load', function(){
+				//let uploaded_image = reader.result;
+				//passImage.src = `${uploaded_image}`;
+
+				// Check if the reader.result contains a prefix
+				let matches = reader.result.match(/^data:image\/[\w+]+;base64,/);
+				let base64Data;
+				if (matches) {
+					// If a prefix is found, remove it
+					base64Data = reader.result.replace(matches[0], '');
+				} else {
+					// If no prefix is found, use the entire reader.result
+					base64Data = reader.result;
+				}
+				currentImageBase64 = base64Data;
+				/*
+				passImage.removeAttribute('width');
+				passImage.removeAttribute('height');
+				passImage.removeAttribute('naturalWidth');
+				passImage.removeAttribute('naturalHeight');*/
+				passImage.style.top = '0px';
+				passImage.style.left = '0px';
+				//delete passImage.style.width;
+				//delete passImage.style.height;
+				/*Array.from(passImage.attributes).forEach(attr => {
+					passImage.removeAttribute(attr.name);
+				});*/
+
+				//passImage.src = `data:image/png;base64,${base64Data}`;
+				// resizeImageToFitCircleImageContainer(passImage); // dieser aufruf wurde 4 Zeilen weiter unten verlagert, und die Methode ist auch ein bisschen anders 
+				passImage.src = `data:image/jpeg;base64,${base64Data}`;
+
+				passImage.onload = function(event){
+					/*
+					// image resizing 
+					console.log("resize image to fit circular container");
+					resizeLoadedImageToFitCircleImageContainer(passImage);
+					console.log(`natural width after first load: ${passImage.naturalWidth}`);
+					console.log(`normal width after first load: ${passImage.width}`);
+
+					// now the compression stage 
+					console.log("compress image");
+					let compressionCanvas = document.getElementById('imageCompressionCanvas');
+					var currentImageSizeMB = parseFloat(passImage.src.length) * (3/4) / (1024 * 1024);
+					console.log(`original img has ${currentImageSizeMB}MB`);
+					console.log(passImage.src.toString().slice(0, 50)+"...");
+					// yes, a blocking call. In order to prevent the user from editing the image before it has been compressed (I mean you could also allow it and compress in the background, isnt a problem) 
+					var round_count = 0;
+					
+					function recursiveCompressionOnLoad(){
+						if (currentImageSizeMB > 0.5){ // ich kann kleine Kilobyte Fotos (wirklich wenig Speicher) nicht (o. nicht mehr) hochladen. Liegt das hieran? 
+							++round_count;
+							console.log(`round ${round_count}`)
+							compressionCanvas.width = 10*passImage.width;
+							compressionCanvas.height = 10*passImage.height;
+							//compressionCanvas.getContext('2d').drawImage(passImage, 0, 0, passImage.width, passImage.height);
+							compressionCanvas.getContext('2d').drawImage(passImage, 0, 0, compressionCanvas.width, compressionCanvas.height);
+							let compressedData = compressionCanvas.toDataURL('image/jpeg', 0.5); // 0.0 - 1.0 quality
+							currentImageSizeMB = parseFloat(compressedData.length) * (3/4) / (1024 * 1024); // Faktor 3/4 wegen base 64 Format 
+							console.log(`compressed img has ${currentImageSizeMB}MB`);
+							passImage.src = compressedData;
+
+							passImage.onload = function(event){
+								console.log(`natural width after recursive load: ${passImage.naturalWidth}`);
+								recursiveCompressionOnLoad();
+							}
+						}else{
+							// set image source from jpeg to png 
+							let pngData = compressionCanvas.toDataURL('image/png');
+							currentImageSizeMB = parseFloat(pngData.length) * (3/4) / (1024 * 1024);
+							console.log(`png img has ${currentImageSizeMB}MB`);
+							passImage.onload = ()=>{};
+							// passImage.src = pngData; // if you dont want to save it as a png, and leave it as a jpg instead, comment out this line. .. im Server muessen die Bilddateien dann auch im .jpg Format gespeichert werden 
+
+							// set currentImageBase64
+							let imgDataString = passImage.src.toString();
+							let matches = imgDataString.match(/^data:image\/[\w+]+;base64,/);
+							if (matches) {
+								// If a prefix is found, remove it
+								currentImageBase64 = imgDataString.replace(matches[0], ''); // <- this assignment wasnt originally here. Thats why all the ong images are formatted correctly (the compressed data wasnt even used) 
+							} else {
+								// If no prefix is found 
+								console.log("Could not decode base64 image string.");
+								currentImageBase64 = "";
+							}
+
+							if (currentImageSizeMB > 5.0){
+								document.getElementById('popupTitle').innerHTML = 'Warning';
+								document.getElementById('popupText').innerHTML = 'The image you are trying to upload is too big. Please upload an image with a smaller file size.';
+								showPopupWindow();
+							}
+
+							imageuploaded = true;
+							uploadFileBlockPane.classList.remove('blockPaneShow');
+							uploadMenuButtonsContainer.classList.remove('uploadMenuButonAnimation');
+						}
+					}
+					recursiveCompressionOnLoad();
+					*/
+
+					// image resizing 
+					resizeLoadedImageToFitCircleImageContainer(passImage);
+
+					// now the compression stage 
+					console.log("compress image");
+					let compressionCanvas = document.getElementById('imageCompressionCanvas');
+					var currentImageSizeMB = parseFloat(passImage.src.length) * (3/4) / (1024 * 1024);
+					console.log(`original img has ${currentImageSizeMB}MB`);
+					console.log(passImage.src.toString().slice(0, 50)+"...");
+					// yes, a blocking call. In order to prevent the user from editing the image before it has been compressed (I mean you could also allow it and compress in the background, isnt a problem) 
+					var round_count = 0;
+					const round_count_max = 20;
+					const min_byte_difference = 1000;
+					
+					let imgNaturalWidth = parseInt(passImage.naturalWidth);
+					let imgNaturalHeight = parseInt(passImage.naturalHeight);
+					var byte_difference = 1000000;
+					function recursiveCompressionOnLoad(){
+						if (currentImageSizeMB > 0.1 && round_count < round_count_max && byte_difference > min_byte_difference){ // ich kann kleine Kilobyte Fotos (wirklich wenig Speicher) nicht (o. nicht mehr) hochladen. Liegt das hieran? 
+							++round_count;
+							console.log(`round ${round_count}`)
+							compressionCanvas.width = imgNaturalWidth;
+							compressionCanvas.height = imgNaturalHeight;
+							compressionCanvas.getContext('2d').drawImage(passImage, 0, 0, compressionCanvas.width, compressionCanvas.height);
+							let compressedData = compressionCanvas.toDataURL('image/jpeg', 0.5); // 0.0 - 1.0 quality
+							let newImageSizeMB = parseFloat(compressedData.length) * (3/4) / (1024 * 1024); // Faktor 3/4 wegen base 64 Format 
+							byte_difference = currentImageSizeMB - newImageSizeMB;
+							currentImageSizeMB = newImageSizeMB;
+							console.log(`compressed img has ${currentImageSizeMB}MB`);
+							passImage.src = compressedData;
+
+							passImage.onload = function(event){
+								console.log(`natural width after recursive load: ${passImage.naturalWidth}`);
+								recursiveCompressionOnLoad();
+							}
+						}else{
+							passImage.onload = ()=>{};
+							
+							// set currentImageBase64
+							let imgDataString = passImage.src.toString();
+							let matches = imgDataString.match(/^data:image\/[\w+]+;base64,/);
+							if (matches) {
+								// If a prefix is found, remove it
+								currentImageBase64 = imgDataString.replace(matches[0], '');
+							} else {
+								// If no prefix is found 
+								console.log("Could not decode base64 image string.");
+								currentImageBase64 = "";
+							}
+
+							if (currentImageSizeMB > 5.0){
+								document.getElementById('popupTitle').innerHTML = 'Warning';
+								document.getElementById('popupText').innerHTML = 'The image you are trying to upload is too big. Please upload an image with a smaller file size.';
+								showPopupWindow();
+							}
+
+							imageuploaded = true;
+							uploadFileBlockPane.classList.remove('blockPaneShow');
+							uploadMenuButtonsContainer.classList.remove('uploadMenuButonAnimation');
+						}
+					}
+					recursiveCompressionOnLoad();
+
+				}
+
+				// originally this was active and the passImage.onload part didnt exist 
+				//imageuploaded = true;
+
+				//uploadFileBlockPane.classList.remove('blockPaneShow');
+				//uploadMenuButtonsContainer.classList.remove('uploadMenuButonAnimation');
+
+			});
+			reader.readAsDataURL(this.files[0]);
+			// also include a recursive image compression proceedure for images that are too big 
+		}
+	});
+	
+	uploadFotoContainer.addEventListener('click', function(){
+		uploadFileBlockPane.classList.add('blockPaneShow');
+		uploadMenuButtonsContainer.classList.add('uploadMenuButonAnimation');
+	});
+	const doneButtonUploadFoto = document.getElementById('doneButtonUploadFoto');
+	doneButtonUploadFoto.addEventListener('click', function(){
+		uploadFileBlockPane.classList.remove('blockPaneShow');
+		uploadMenuButtonsContainer.classList.remove('uploadMenuButonAnimation');
+	});
+	
+		function getWindowSize() {
+            var width = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+            var height = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
+
+            console.log("Width: " + width + " Height: " + height);
+        }
+
+        // Call the function when the page loads or whenever needed
+        window.onload = getWindowSize;
+        
+        let windowWidth = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+        let windowHeight = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
+        let windowWidthPercent = String(getComputedStyle(root).getPropertyValue('--sezioniPercentualePrincipale'));
+        let searchFieldIDWidth = parseFloat(String(getComputedStyle(root).getPropertyValue('--searchFieldIDWidth')));
+        let midSpace = parseFloat(String(getComputedStyle(root).getPropertyValue('--searchFieldsSpace')));
+        let sezioneWidth = 0.9 * windowWidth; //(parseFloat(windowWidthPercent)/100) * windowWidth; // <- questo semicolon è stato aggiunto(?) dopo
+        let ricercaPrincipale = sezioneWidth - midSpace - searchFieldIDWidth;
+        const searchField = document.getElementById('searchField');
+        const searchFieldID = document.getElementById('searchFieldID');
+        //searchFieldID.style.width = `${searchFieldIDWidth}px`;
+        //searchField.style.width = `${ricercaPrincipale}px`;
+
+		publishButtonElementContainer.style.marginTop = `${windowHeight/2 - 100}px`;
+		publishButtonElementContainer.style.marginBottom = `${windowHeight/2 - 30}px`;
+        
+        function mainSearchFieldInput(){
+            var inputElement = document.getElementById('searchField');
+
+			if (inputElement.value.length > 0) {
+				inputElement.classList.add('input-active');
+			} else {
+				inputElement.classList.remove('input-active');
+			}
+
+			makeSearchRequest();
+        }
+        
+        function idSearchFieldInput(){
+            var inputElement = document.getElementById('searchFieldID');
+
+			var inputValue = inputElement.value;
+
+			// Check if the last entered character is a number
+			if (!isNumeric(inputValue.charAt(inputValue.length - 1))) {
+			// If not a number, remove the last character
+				inputElement.value = inputValue.slice(0, -1);
+			}else{
+				makeSearchRequest();
+			}
+
+			if (inputElement.value.length > 0) {
+				inputElement.classList.add('input-active');
+			} else {
+				inputElement.classList.remove('input-active');
+				makeSearchRequest(); // empty search (for pass id)
+			}
+        }
+        
+        function isNumeric(char) {
+			return /^\d+$/.test(char);
+		}
+
+		function resizeImageToFitCircleImageContainer(image_element){
+			try{
+				image_element.onload = function(){
+					// let rootElement = document.documentElement;
+					let cic = circleImageContainerElement;
+					let frameWidth = parseFloat(cic.offsetWidth); //.replace('px', ''));
+					let frameHeight = parseFloat(cic.offsetHeight); //parseFloat(getComputedStyle(rootElement).getPropertyValue('--imageContainerDimension'));
+					let imgWidth = parseFloat(image_element.naturalWidth);
+					let imgHeight = parseFloat(image_element.naturalHeight);
+					imageOriginalWidth = imgWidth;
+					let scaleFactor = Math.max(frameWidth/imgWidth, frameHeight/imgHeight);
+
+					image_element.width = `${imgWidth * scaleFactor}`;
+					image_element.height = `${imgHeight * scaleFactor}`;
+					image_element.style.width = `${imgWidth * scaleFactor}px`;
+					image_element.style.height = `${imgHeight * scaleFactor}px`;
+
+					/*console.log("RRR 77889");
+					console.log(image_element.naturalWidth);
+					console.log(image_element.width);
+					console.log(image_element.style.width);
+					console.log("222  ff");
+					console.log(`${imgWidth * scaleFactor}px`);
+					console.log(frameWidth);
+					console.log(getComputedStyle(rootElement).getPropertyValue('--imageContainerDimension'));
+					console.log(scaleFactor);*/
+				}
+			}catch(e){
+				console.log(`Something went wrong during resizing of image. \n${e}`);
+			}
+		}
+
+		function resizeLoadedImageToFitCircleImageContainer(image_element){
+			// as the name szggests, this function assumes that the image element passed is already loaded (that the src data is already loaded)
+			try{
+				let cic = circleImageContainerElement;
+				let frameWidth = parseFloat(cic.offsetWidth); //.replace('px', ''));
+				let frameHeight = parseFloat(cic.offsetHeight); //parseFloat(getComputedStyle(rootElement).getPropertyValue('--imageContainerDimension'));
+				let imgWidth = parseFloat(image_element.naturalWidth);
+				let imgHeight = parseFloat(image_element.naturalHeight);
+				imageOriginalWidth = imgWidth;
+				let scaleFactor = Math.max(frameWidth/imgWidth, frameHeight/imgHeight);
+
+				image_element.width = `${imgWidth * scaleFactor}`;
+				image_element.height = `${imgHeight * scaleFactor}`;
+				image_element.style.width = `${imgWidth * scaleFactor}px`;
+				image_element.style.height = `${imgHeight * scaleFactor}px`;
+			}catch(e){
+				console.log(`Something went wrong during resizing of image. \n${e}`);
+			}
+		}
+	
+	
+	
+	const style1 = 1;
+	const style2 = 2;
+	const style3 = 3;
+	const style4 = 4;
+	const style5 = 5;
+	const styleVideo = 4000;
+	var currentStyle = -1;
+
+	function setBackgroundVideoInteractions(){
+
+		// set or create the image element
+		var imageElement = videoElement;	
+
+		// Create the marker div
+		var markerDiv = document.createElement('div');
+		markerDiv.id = 'marker';
+		markerDiv.style.display = 'none';
+		markerDiv.style.left = '283px';
+		markerDiv.style.top = '80px';
+
+		// Create the fgDiv div
+		var fgDiv = document.createElement('div');
+		fgDiv.id = 'fgDiv';
+		
+		$(document).ready(function() {
+		
+		var touchDist;
+		var imageW,imageH;
+		var pinchX,pinchY;
+		var offsetX,offsetY;
+		var o_screenX,o_screenY,o_clientX,o_clientY;	
+		var zooming=false;
+		var mode=0;
+		var touchTime;
+		var imageTranslation = { left: 200, top: 60 };
+		var imageScale = { width: 65, height: 43 };
+		
+		let circleImageBG = circleImageContainerElement;
+		let mainImage = document.getElementById('backgroundVideoDiv');
+		var rootElement = document.documentElement;
+		var factorFrom200 = getComputedStyle(rootElement).getPropertyValue('--factorFrom200');
+		var parsedFactorFrom200 = parseFloat(factorFrom200);
+
+		function touchstart(e){
+			if (videoSelected && videoOptionChosen){
+				mainImage.style.opacity = "0.5";
+				touchTime=new Date().valueOf();
+				if (e.touches.length==1){
+					mode=1;
+				  var imageTop = $('#backgroundVideoDiv').position().top;
+				  var imageLeft = $('#backgroundVideoDiv').position().left;
+				  offsetX = e.touches[0].clientX-imageLeft;
+				  offsetY = e.touches[0].clientY-imageTop;
+				}
+				if (e.touches.length==2){
+					mode=2;
+				  var dx = e.touches[0].screenX-e.touches[1].screenX;
+				  var dy = e.touches[0].screenY-e.touches[1].screenY;
+				  pinchX = e.touches[0].clientX+(e.touches[1].clientX-e.touches[0].clientX)/2; 
+				  pinchY = e.touches[0].clientY+(e.touches[1].clientY-e.touches[0].clientY)/2; 
+				  pinchX = pinchX/window.devicePixelRatio;
+		  		  pinchY = pinchY/window.devicePixelRatio;
+				  var imageTop = $('#backgroundVideoDiv').position().top;
+				  var imageLeft = $('#backgroundVideoDiv').position().left;
+				  offsetX = pinchX-imageLeft;
+				  offsetY = pinchY-imageTop;
+				  touchDist = Math.sqrt((dx*dx)+(dy*dy));
+				  $('#marker').css({left:pinchX+'px',top:pinchY+'px'}).show();
+
+				  imageW=$('#backgroundVideoDiv').width();
+				  imageH=$('#backgroundVideoDiv').height();
+				  e.preventDefault();
+				  e.stopPropagation();		
+			}
+			return false;
+		  }
+		}
+		
+		function touchmove(e){
+			if (videoSelected && videoOptionChosen){
+			if (e.touches.length==1 && mode==1){
+				ox=e.touches[0].clientX-offsetX;
+				oy=e.touches[0].clientY-offsetY;
+				$('#backgroundVideoDiv').css({position:'absolute',left:ox+'px',top:oy+'px'});
+				e.preventDefault();
+				e.stopPropagation();		  
+				return false;
+			}
+		  if (e.touches.length==2 && mode==2){
+			  var dx = e.touches[0].screenX-e.touches[1].screenX;
+			  var dy = e.touches[0].screenY-e.touches[1].screenY;
+			  var touchDist2 = Math.sqrt((dx*dx)+(dy*dy));
+			  var scale = (((touchDist2/touchDist)-1)*1)+1;
+			  var ox=(pinchX)-(offsetX*scale);
+			  var oy=(pinchY)-(offsetY*scale);
+			  
+			  imageTranslation = { left: ox, top: oy };
+			  imageScale = { width: imageW * scale, height: imageH * scale };
+			  
+			  // Update image CSS
+			/*$('#image').css({
+			    position: 'absolute',
+			    left: imageTranslation.left + 'px',
+			    top: imageTranslation.top + 'px',
+			    width: imageScale.width + 'px',
+			    height: imageScale.height + 'px'
+			});*/
+	      
+	      if ((imageW*scale)>50){
+			    $('#backgroundVideoDiv').css({position:'absolute',left:ox+'px',top:oy+'px',width:(imageW*scale)+'px',height:(imageH*scale)+'px'});
+	      }
+			  e.preventDefault();
+			  e.stopPropagation();	
+		  }
+			  return false;
+		  }
+		}
+		
+		function touchend(e){
+			if (videoSelected && videoOptionChosen){
+				circleImageBG.style.border = "none";
+				circleImageBG.style.overflow = "hidden";
+				mainImage.style.opacity = getComputedStyle(root).getPropertyValue('--backgroundVideoShowOpacity');
+				mode=0;
+				imageW=$('#backgroundVideoDiv').width();
+				imageH=$('#backgroundVideoDiv').height();
+	  			$('#marker').hide();	
+			}
+		}
+
+		function mousedown(e){
+			e.touches = new Array(2);
+			e.touches[0] = {};
+			e.touches[1] = {};
+			o_screenX = e.screenX-30;
+			o_screenY = e.screenY;
+			o_clientX = e.clientX-30;
+			o_clientY = e.clientY;
+
+			e.touches[0].screenX = e.screenX-30;
+			e.touches[0].screenY = e.screenY;
+			e.touches[1].screenX = e.screenX+30;
+			e.touches[1].screenY = e.screenY;
+			e.touches[0].clientX = e.clientX-30;
+			e.touches[0].clientY = e.clientY;
+			e.touches[1].clientX = e.clientX+30;
+			e.touches[1].clientY = e.clientY;
+			touchstart(e);
+			zooming=true;
+		}
+		function mousemove(e){
+			if (zooming==true){e.touches = new Array(2);
+				e.touches[0] = {};
+				e.touches[1] = {};
+				e.touches[0].screenX = o_screenX;
+				e.touches[0].screenY = o_screenY;
+				e.touches[1].screenX = e.screenX+30;
+				e.touches[1].screenY = e.screenY;
+				
+				e.touches[0].clientX = o_clientX;
+				e.touches[0].clientY = o_clientY;
+				e.touches[1].clientX = e.clientX+30;
+				e.touches[1].clientY = e.clientY;
+				touchmove(e);
+			}
+		}
+		
+		function mouseup(e){
+			zooming=false;
+			console.log(e);
+			$('#marker').hide();	
+		}
+		
+		
+		$('#marker').hide()
+	    // $('#image').css({position:'absolute',left:'200px',top:'60px',width:'65px',height:'43px'});
+		$('#backgroundVideoDiv').get(0).addEventListener('touchstart', touchstart, false);
+		$('#backgroundVideoDiv').get(0).addEventListener('touchmove', touchmove, false);
+		$('#backgroundVideoDiv').get(0).addEventListener('touchend', touchend, false);
+
+		$('#backgroundVideoDiv').get(0).addEventListener('mousedown', mousedown, false);
+		$('#backgroundVideoDiv').get(0).addEventListener('mousemove', mousemove, false);
+		$('#backgroundVideoDiv').get(0).addEventListener('mouseup', mouseup, false);
+		
+		$('#backgroundVideoDiv').click(function(){
+			var time=new Date().valueOf()-touchTime;
+			if (time<100){
+				// this is the code that resets the image position and dimensions 
+				//	$('#image').css({position:'absolute',left:'0px',top:'60px',width:'65px',height:'43px'});
+	    	}
+		});
+		
+		function sleep(ms) {
+	    		return new Promise(resolve => setTimeout(resolve, ms));
+		}
+		
+		async function resetImageState() {
+		    await sleep(2000);
+		    console.log("Reset image");
+		    imageTranslation = { left: parsedFactorFrom200*30, top: parsedFactorFrom200*30 };
+		    imageScale = { width: parsedFactorFrom200*65, height: parsedFactorFrom200*243 };
+
+		    // Reset image CSS
+		    $('#backgroundVideoDiv').css({
+			position: 'absolute',
+			left: imageTranslation.left + 'px',
+			top: imageTranslation.top + 'px',
+			width: imageScale.width + 'px',
+			height: imageScale.height + 'px'
+		    });
+		}
+		
+		// this always resets the image 
+		// resetImageState();
+		
+		});
+		
+	}
+	setBackgroundVideoInteractions();
+	
+	const canvasContainer = document.getElementById('canvasContainer');
+	
+	function fillImageCircleContainer(ciCont){
+	
+		// Create the container div
+		var containerDiv = document.createElement('div');
+		containerDiv.id = 'container';
+
+		// Create the results div
+		var resultsDiv = document.createElement('div');
+		resultsDiv.id = 'results';
+
+		// set or create the image element
+		var imageElement = currentImageElement;	
+		if(imageElement === null){
+			console.log("image doesnt exist.");
+			imageElement = document.createElement('img');
+			imageElement.id = 'image';
+			imageElement.className = 'innerImageStyle';
+			imageElement.src = 'https://wallpapercave.com/wp/KWtB1Bn.jpg';
+			imageElement.style.left = '0';
+			imageElement.style.top = '0';
+			resizeImageToFitCircleImageContainer(imageElement);
+			// image width and height are just the ones of the source image 
+			currentImageElement = imageElement;
+		}else{
+			console.log("image exists.");
+		}
+
+		// Create the marker div
+		var markerDiv = document.createElement('div');
+		markerDiv.id = 'marker';
+		markerDiv.style.display = 'none';
+		markerDiv.style.left = '283px';
+		markerDiv.style.top = '80px';
+
+		// Append results, image, and marker to the container
+		containerDiv.appendChild(resultsDiv);
+		containerDiv.appendChild(imageElement);
+		containerDiv.appendChild(markerDiv);
+
+		// Create the fgDiv div
+		var fgDiv = document.createElement('div');
+		fgDiv.id = 'fgDiv';
+		
+		ciCont.appendChild(containerDiv);
+		ciCont.appendChild(fgDiv);
+		
+		$(document).ready(function() {
+		
+		var touchDist;
+		var imageW,imageH;
+		var pinchX,pinchY;
+		var offsetX,offsetY;
+		var o_screenX,o_screenY,o_clientX,o_clientY;	
+		var zooming=false;
+		var mode=0;
+		var touchTime;
+		var imageTranslation = { left: 200, top: 60 };
+		var imageScale = { width: 65, height: 43 };
+		
+		let circleImageBG = circleImageContainerElement;
+		let mainImage = document.getElementById('image');
+		var rootElement = document.documentElement;
+		var factorFrom200 = getComputedStyle(rootElement).getPropertyValue('--factorFrom200');
+		var parsedFactorFrom200 = parseFloat(factorFrom200);
+
+		function touchstart(e){
+			if (!videoSelected || !videoOptionChosen){
+				circleImageBG.style.border = "2px solid blue";
+				circleImageBG.style.overflow = "visible";
+				mainImage.style.opacity = "0.5";
+				touchTime=new Date().valueOf();
+				if (e.touches.length==1){
+					mode=1;
+				  var imageTop = $('#image').position().top;
+				  var imageLeft = $('#image').position().left;
+				  offsetX = e.touches[0].clientX-imageLeft;
+				  offsetY = e.touches[0].clientY-imageTop;
+				}
+				if (e.touches.length==2){
+					mode=2;
+				  var dx = e.touches[0].screenX-e.touches[1].screenX;
+				  var dy = e.touches[0].screenY-e.touches[1].screenY;
+				  pinchX = e.touches[0].clientX+(e.touches[1].clientX-e.touches[0].clientX)/2; 
+				  pinchY = e.touches[0].clientY+(e.touches[1].clientY-e.touches[0].clientY)/2; 
+				  pinchX = pinchX/window.devicePixelRatio;
+		  		  pinchY = pinchY/window.devicePixelRatio;
+				  var imageTop = $('#image').position().top;
+				  var imageLeft = $('#image').position().left;
+				  offsetX = pinchX-imageLeft;
+				  offsetY = pinchY-imageTop;
+				  touchDist = Math.sqrt((dx*dx)+(dy*dy));
+				  $('#marker').css({left:pinchX+'px',top:pinchY+'px'}).show();
+
+				  imageW=$('#image').width();
+				  imageH=$('#image').height();
+				  e.preventDefault();
+				  e.stopPropagation();	
+			}
+			return false;
+		  }
+		}
+		
+		function touchmove(e){
+			if (!videoSelected || !videoOptionChosen){
+				if (e.touches.length==1 && mode==1){
+					ox=e.touches[0].clientX-offsetX;
+					oy=e.touches[0].clientY-offsetY;
+					$('#image').css({position:'absolute',left:ox+'px',top:oy+'px'});
+					e.preventDefault();
+					e.stopPropagation();		  
+					return false;
+				}
+			  if (e.touches.length==2 && mode==2){
+				  var dx = e.touches[0].screenX-e.touches[1].screenX;
+				  var dy = e.touches[0].screenY-e.touches[1].screenY;
+				  var touchDist2 = Math.sqrt((dx*dx)+(dy*dy));
+				  var scale = (((touchDist2/touchDist)-1)*1)+1;
+				  var ox=(pinchX)-(offsetX*scale);
+				  var oy=(pinchY)-(offsetY*scale);
+			  
+				  imageTranslation = { left: ox, top: oy };
+				  imageScale = { width: imageW * scale, height: imageH * scale };
+			  
+				  // Update image CSS
+				/*$('#image').css({
+					position: 'absolute',
+					left: imageTranslation.left + 'px',
+					top: imageTranslation.top + 'px',
+					width: imageScale.width + 'px',
+					height: imageScale.height + 'px'
+				});*/
+	      
+			  if ((imageW*scale)>50){
+					$('#image').css({position:'absolute',left:ox+'px',top:oy+'px',width:(imageW*scale)+'px',height:(imageH*scale)+'px'});
+			  }
+				  e.preventDefault();
+				  e.stopPropagation();
+		  }
+			  return false;
+		  }
+		}
+		
+		function touchend(e){
+			if (!videoSelected || !videoOptionChosen){
+				circleImageBG.style.border = "none";
+				circleImageBG.style.overflow = "hidden";
+				mainImage.style.opacity = getComputedStyle(root).getPropertyValue('--imageShowOpacity');
+				mode=0;
+				imageW=$('#image').width();
+				imageH=$('#image').height();
+	  			$('#marker').hide();	
+			}
+		}
+
+		function mousedown(e){
+	/*		zooming=true;
+			e.touches = new Array(1);
+			e.touches[0] = {};
+			e.touches[0].screenX = e.screenX;
+			e.touches[0].screenY = e.screenY;
+			e.touches[0].clientX = e.clientX;
+			e.touches[0].clientY = e.clientY;
+			touchstart(e);
+			return;
+			console.log(e);
+	*/		e.touches = new Array(2);
+			e.touches[0] = {};
+			e.touches[1] = {};
+			o_screenX = e.screenX-30;
+			o_screenY = e.screenY;
+			o_clientX = e.clientX-30;
+			o_clientY = e.clientY;
+
+			e.touches[0].screenX = e.screenX-30;
+			e.touches[0].screenY = e.screenY;
+			e.touches[1].screenX = e.screenX+30;
+			e.touches[1].screenY = e.screenY;
+			e.touches[0].clientX = e.clientX-30;
+			e.touches[0].clientY = e.clientY;
+			e.touches[1].clientX = e.clientX+30;
+			e.touches[1].clientY = e.clientY;
+			touchstart(e);
+			zooming=true;
+		}
+		function mousemove(e){
+			if (zooming==true){
+	/*			e.touches = new Array(1);
+				e.touches[0] = {};
+				e.touches[0].screenX = e.screenX;
+				e.touches[0].screenY = e.screenY;
+				e.touches[0].clientX = e.clientX;
+				e.touches[0].clientY = e.clientY;
+				touchmove(e);
+				return;
+				console.log(e);
+	*/			e.touches = new Array(2);
+				e.touches[0] = {};
+				e.touches[1] = {};
+				e.touches[0].screenX = o_screenX;
+				e.touches[0].screenY = o_screenY;
+				e.touches[1].screenX = e.screenX+30;
+				e.touches[1].screenY = e.screenY;
+				
+				e.touches[0].clientX = o_clientX;
+				e.touches[0].clientY = o_clientY;
+				e.touches[1].clientX = e.clientX+30;
+				e.touches[1].clientY = e.clientY;
+				touchmove(e);
+			}
+		}
+		
+		function mouseup(e){
+			zooming=false;
+			console.log(e);
+			$('#marker').hide();	
+		}
+		
+		
+		$('#marker').hide()
+	    // $('#image').css({position:'absolute',left:'200px',top:'60px',width:'65px',height:'43px'});
+		$('#fgDiv').get(0).addEventListener('touchstart', touchstart, false);
+		$('#fgDiv').get(0).addEventListener('touchmove', touchmove, false);
+		$('#fgDiv').get(0).addEventListener('touchend', touchend, false);
+
+		$('#fgDiv').get(0).addEventListener('mousedown', mousedown, false);
+		$('#fgDiv').get(0).addEventListener('mousemove', mousemove, false);
+		$('#fgDiv').get(0).addEventListener('mouseup', mouseup, false);
+		
+		$('#fgDiv').click(function(){
+			var time=new Date().valueOf()-touchTime;
+			if (time<100){
+				// this is the code that resets the image position and dimensions 
+				//	$('#image').css({position:'absolute',left:'0px',top:'60px',width:'65px',height:'43px'});
+	    	}
+		});
+		
+		function sleep(ms) {
+	    		return new Promise(resolve => setTimeout(resolve, ms));
+		}
+		
+		async function resetImageState() {
+		    await sleep(2000);
+		    console.log("Reset image");
+		    imageTranslation = { left: parsedFactorFrom200*30, top: parsedFactorFrom200*30 };
+		    imageScale = { width: parsedFactorFrom200*65, height: parsedFactorFrom200*243 };
+
+		    // Reset image CSS
+		    $('#image').css({
+			position: 'absolute',
+			left: imageTranslation.left + 'px',
+			top: imageTranslation.top + 'px',
+			width: imageScale.width + 'px',
+			height: imageScale.height + 'px'
+		    });
+		}
+		
+		// this always resets the image 
+		// resetImageState();
+		
+		});
+		
+	}
+	
+	function fillTitleContainer(titleRectangle){
+		titleRectangle.textContent = 'Some Title';
+	}
+	
+	let redSlider = document.getElementById("redSlider");
+	let greenSlider = document.getElementById("greenSlider");
+	let blueSlider = document.getElementById("blueSlider");
+	let layerSlider = document.getElementById("layerSlider");
+	
+	function onLayerChange(){
+		let currentLayer = parseInt(layerSlider.value, 10);
+		
+		if (currentStyle == style1){
+			if (currentLayer == 1){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c1f1'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			} else if (currentLayer == 2){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c2f1'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			} else if (currentLayer == 3){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c3f1'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			} else if (currentLayer == 4){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c4f1'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			}else if (currentLayer == 5){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--coloreTesto1'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			}else if (currentLayer == 6){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--cmeta1'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			}
+		}
+		
+		else if (currentStyle == style2){
+			if (currentLayer == 1){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c1f2'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			} else if (currentLayer == 2){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c2f2'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			} else if (currentLayer == 3){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c3f2'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			} else if (currentLayer == 4){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c4f2'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			}else if (currentLayer == 5){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--coloreTesto2'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			}else if (currentLayer == 6){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--cmeta2'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			}
+		}
+		
+		else if (currentStyle == style3){
+			if (currentLayer == 1){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c1f3'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			} else if (currentLayer == 2){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c2f3'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			} else if (currentLayer == 3){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c3f3'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			} else if (currentLayer == 4){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c4f3'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			}else if (currentLayer == 5){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--coloreTesto3'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			}else if (currentLayer == 6){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--cmeta3'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			}
+		}
+		
+		else if (currentStyle == style4){
+			if (currentLayer == 1){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c1f4'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			} else if (currentLayer == 2){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c2f4'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			} else if (currentLayer == 3){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c3f4'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			} else if (currentLayer == 4){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c4f4'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			}else if (currentLayer == 5){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--coloreTesto4'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			}else if (currentLayer == 6){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--cmeta4'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			}
+		}
+		
+		else if (currentStyle == style5){
+			if (currentLayer == 1){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c1f5'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			} else if (currentLayer == 2){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c2f5'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			} else if (currentLayer == 3){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c3f5'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			} else if (currentLayer == 4){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c4f5'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			}else if (currentLayer == 5){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--coloreTesto5'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			}else if (currentLayer == 6){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--cmeta5'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			}
+		}
+		
+		/*if (currentLayer == 5){
+			let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--coloreTesto'));
+			redSlider.value = arr[0];
+			greenSlider.value = arr[1];
+			blueSlider.value = arr[2];
+		}*/
+
+		else if (currentStyle == styleVideo){
+			if (currentLayer == 5){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--coloreTesto6'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			}else if (currentLayer == 6){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--cmeta6'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			}
+		}
+		
+		let layerDescriptorElement = document.getElementById('currentLayerNumber');
+		layerDescriptorElement.textContent = String(layerSlider.value);
+	}
+	
+	layerSlider.addEventListener("input", onLayerChange);
+	
+	const titleInput = document.getElementById('nameDescription');
+
+	function removeAllChildren(parent) {
+		while (parent.firstChild) {
+			parent.removeChild(parent.firstChild);
+		}
+	}
+	
+	function setMainCanvas(styleID){
+	
+		canvasContainer.innerHTML = ""; // elimina tutto
+		canvasContainer.removeAttribute("style"); // elimina atributi di stile
+		//canvasContainer.style.filter = 'blur(15px)';
+		
+		// Create the outer div with id "metaTextPass"
+		var metaTextDiv = document.createElement("div");
+		metaTextDiv.id = "metaTextPass";
+
+		// Create the first inner div with text "GA"
+		var generativeDiv = document.createElement("div");
+		generativeDiv.textContent = "GA";
+		generativeDiv.style.fontFamily = "var(--fontPassMetaText)";
+		generativeDiv.style.fontSize = "var(--metaTextFontSize)";
+		generativeDiv.style.color = "var(--coloreTesto)";
+
+		// Create the second inner div with text "VA"
+		var verificativeDiv = document.createElement("div");
+		verificativeDiv.textContent = "VA";
+		verificativeDiv.style.marginLeft = "2px";
+		verificativeDiv.style.fontFamily = "var(--fontPassMetaText)";
+		verificativeDiv.style.fontSize = "var(--metaTextFontSize)";
+		verificativeDiv.style.color = "var(--coloreTesto)";
+
+		// Append the inner divs to the outer div
+		metaTextDiv.appendChild(generativeDiv);
+		metaTextDiv.appendChild(verificativeDiv);
+		
+		canvasContainer.appendChild(metaTextDiv)
+		
+		var daCircleImageContainer = circleImageContainerElement;
+		removeAllChildren(daCircleImageContainer);
+		//daCircleImageContainer.setAttribute("id", "circleImageContainer");
+		fillImageCircleContainer(daCircleImageContainer);
+		canvasContainer.appendChild(daCircleImageContainer);
+		
+		var titleRectangle = document.createElement('div');
+		titleRectangle.setAttribute("id", "titleRectRegion");
+		fillTitleContainer(titleRectangle);
+		canvasContainer.appendChild(titleRectangle);
+		titleRectangle.textContent = titleInput.value;
+		titleInput.addEventListener("input", function(){
+			titleRectangle.textContent = titleInput.value;
+		});
+		
+		if (styleID == style1){
+		
+			// Create SVG element
+			var svgElement = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+			svgElement.setAttribute("id", "mainCanvasFondo1");
+			svgElement.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+			svgElement.setAttribute("preserveAspectRatio", "xMidYMid slice");
+			svgElement.setAttribute("viewBox", "-10 -10 120 120");
+
+			// Create defs element
+			var defsElement = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+
+			// Create style element within defs
+			var styleElement = document.createElementNS("http://www.w3.org/2000/svg", "style");
+			styleElement.textContent = `
+			    @keyframes rotate2 {
+				0% {
+				    transform: rotate(0deg);
+				}
+				100% {
+				    transform: rotate(360deg);
+				}
+			    }
+			    .out-top2 {
+				animation: rotate2 20s linear infinite;
+				transform-origin: 13px 25px;
+			    }
+			    .in-top2 {
+				animation: rotate2 10s linear infinite;
+				transform-origin: 13px 25px;
+			    }
+			    .out-bottom2 {
+				animation: rotate2 25s linear infinite;
+				transform-origin: 84px 93px;
+			    }
+			    .in-bottom2 {
+				animation: rotate2 15s linear infinite;
+				transform-origin: 84px 93px;
+			    }
+			`;
+
+			// Append style to defs
+			defsElement.appendChild(styleElement);
+
+			// Append defs to SVG
+			svgElement.appendChild(defsElement);
+
+			// Create path elements
+			var path1 = createPath("var(--c2f1)", "out-top2", "M37-5C25.1-14.7,5.7-19.1-9.2-10-28.5,1.8-32.7,31.1-19.8,49c15.5,21.5,52.6,22,67.2,2.3C59.4,35,53.7,8.5,37-5Z"); // #9b5de5
+			var path2 = createPath("var(--c1f1)", "in-top2", "M20.6,4.1C11.6,1.5-1.9,2.5-8,11.2-16.3,23.1-8.2,45.6,7.4,50S42.1,38.9,41,24.5C40.2,14.1,29.4,6.6,20.6,4.1Z"); // #f15bb5
+			var path3 = createPath("var(--c3f1)", "out-bottom2", "M105.9,48.6c-12.4-8.2-29.3-4.8-39.4.8-23.4,12.8-37.7,51.9-19.1,74.1s63.9,15.3,76-5.6c7.6-13.3,1.8-31.1-2.3-43.8C117.6,63.3,114.7,54.3,105.9,48.6Z"); // #00bbf9
+			var path4 = createPath("var(--c1f1)", "in-bottom2", "M102,67.1c-9.6-6.1-22-3.1-29.5,2-15.4,10.7-19.6,37.5-7.6,47.8s35.9,3.9,44.5-12.5C115.5,92.6,113.9,74.6,102,67.1Z"); // #00f5d4
+
+			// Append paths to SVG
+			svgElement.appendChild(path1);
+			svgElement.appendChild(path2);
+			svgElement.appendChild(path3);
+			svgElement.appendChild(path4);
+
+			// Append SVG to the document body
+			canvasContainer.appendChild(svgElement);
+
+			// Function to create path element
+			function createPath(fill, className, d) {
+			    var pathElement = document.createElementNS("http://www.w3.org/2000/svg", "path");
+			    pathElement.setAttribute("fill", fill);
+			    pathElement.setAttribute("class", className);
+			    pathElement.setAttribute("d", d);
+			    return pathElement;
+			}
+			
+			titleRectangle.style.color = "var(--coloreTesto1)"
+			generativeDiv.style.color = "var(--cmeta1)";
+			verificativeDiv.style.color = "var(--cmeta1)";
+		
+		}else if (styleID == style2){
+		
+			//canvasContainer.style.backgroundImage = 'linear-gradient(to top left, #a18cd1 0%, #fbc2eb 100%)';
+			canvasContainer.style.backgroundImage = 'linear-gradient(to top left, var(--c3f2) 0%, var(--c4f2) 100%)';
+		
+			// Create SVG element
+			var svgElement = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+			svgElement.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+			svgElement.setAttribute("x", "0px");
+			svgElement.setAttribute("y", "0px");
+			svgElement.setAttribute("viewBox", "0 0 288 288");
+
+			// Create linear gradient
+			var linearGradient = document.createElementNS("http://www.w3.org/2000/svg", "linearGradient");
+			linearGradient.setAttribute("id", "PSgrad_1");
+			linearGradient.setAttribute("x1", "70.711%");
+			linearGradient.setAttribute("x2", "0%");
+			linearGradient.setAttribute("y1", "70.711%");
+			linearGradient.setAttribute("y2", "0%");
+
+			// Create gradient stops
+			var stop1 = document.createElementNS("http://www.w3.org/2000/svg", "stop");
+			stop1.setAttribute("offset", "0%");
+			stop1.setAttribute("stop-color", "var(--c1f2)"); //"rgb(95,54,152)");
+			stop1.setAttribute("stop-opacity", "1");
+
+			var stop2 = document.createElementNS("http://www.w3.org/2000/svg", "stop");
+			stop2.setAttribute("offset", "100%");
+			stop2.setAttribute("stop-color", "var(--c2f2)"); // "rgb(247,109,138)");
+			stop2.setAttribute("stop-opacity", "1");
+
+			// Append gradient stops to linear gradient
+			linearGradient.appendChild(stop1);
+			linearGradient.appendChild(stop2);
+			
+			var defsElement = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+			
+			defsElement.appendChild(linearGradient);
+
+			// Append linear gradient to SVG
+			// svgElement.appendChild(linearGradient);
+			svgElement.appendChild(defsElement);
+
+			// Create path element
+			var pathElement = document.createElementNS("http://www.w3.org/2000/svg", "path");
+			pathElement.setAttribute("fill", "url(#PSgrad_1)");
+
+			// Create animate element
+			var animateElement = document.createElementNS("http://www.w3.org/2000/svg", "animate");
+			animateElement.setAttribute("repeatCount", "indefinite");
+			animateElement.setAttribute("attributeName", "d");
+			animateElement.setAttribute("dur", "10s");
+			animateElement.setAttribute("values", "M37.5,186c-12.1-10.5-11.8-32.3-7.2-46.7c4.8-15,13.1-17.8,30.1-36.7C91,68.8,83.5,56.7,103.4,45 c22.2-13.1,51.1-9.5,69.6-1.6c18.1,7.8,15.7,15.3,43.3,33.2c28.8,18.8,37.2,14.3,46.7,27.9c15.6,22.3,6.4,53.3,4.4,60.2 c-3.3,11.2-7.1,23.9-18.5,32c-16.3,11.5-29.5,0.7-48.6,11c-16.2,8.7-12.6,19.7-28.2,33.2c-22.7,19.7-63.8,25.7-79.9,9.7 c-15.2-15.1,0.3-41.7-16.6-54.9C63,186,49.7,196.7,37.5,186z; M51,171.3c-6.1-17.7-15.3-17.2-20.7-32c-8-21.9,0.7-54.6,20.7-67.1c19.5-12.3,32.8,5.5,67.7-3.4C145.2,62,145,49.9,173,43.4 c12-2.8,41.4-9.6,60.2,6.6c19,16.4,16.7,47.5,16,57.7c-1.7,22.8-10.3,25.5-9.4,46.4c1,22.5,11.2,25.8,9.1,42.6 c-2.2,17.6-16.3,37.5-33.5,40.8c-22,4.1-29.4-22.4-54.9-22.6c-31-0.2-40.8,39-68.3,35.7c-17.3-2-32.2-19.8-37.3-34.8 C48.9,198.6,57.8,191,51,171.3z; M37.5,186c-12.1-10.5-11.8-32.3-7.2-46.7c4.8-15,13.1-17.8,30.1-36.7C91,68.8,83.5,56.7,103.4,45 c22.2-13.1,51.1-9.5,69.6-1.6c18.1,7.8,15.7,15.3,43.3,33.2c28.8,18.8,37.2,14.3,46.7,27.9c15.6,22.3,6.4,53.3,4.4,60.2 c-3.3,11.2-7.1,23.9-18.5,32c-16.3,11.5-29.5,0.7-48.6,11c-16.2,8.7-12.6,19.7-28.2,33.2c-22.7,19.7-63.8,25.7-79.9,9.7 c-15.2-15.1,0.3-41.7-16.6-54.9C63,186,49.7,196.7,37.5,186z");
+
+			// Append animate element to path
+			pathElement.appendChild(animateElement);
+
+			// Append path to SVG
+			svgElement.appendChild(pathElement);
+			
+			canvasContainer.appendChild(svgElement);
+			
+			titleRectangle.style.color = "var(--coloreTesto2)"
+			generativeDiv.style.color = "var(--cmeta2)";
+			verificativeDiv.style.color = "var(--cmeta2)";
+		
+		}else if (styleID == style3){
+		
+			canvasContainer.style.backgroundColor = 'var(--c4f3)';
+			//canvasContainer.style.display = 'flex';
+			//canvasContainer.style.justifyContent = 'center';
+			
+			const pulsareContainerContainer_stupid_I_know = document.createElement('div');
+			pulsareContainerContainer_stupid_I_know.width = "100%";
+			pulsareContainerContainer_stupid_I_know.height = "100%";
+			pulsareContainerContainer_stupid_I_know.style.display = 'flex';
+			pulsareContainerContainer_stupid_I_know.style.justifyContent = 'center';
+
+			const pulsareContainer = document.createElement('span');
+			pulsareContainer.id = 'pulsare2';
+
+			const styleElement = document.createElement('style');
+			styleElement.textContent = `
+			    #pulsare2 {
+			      filter: blur(0px);
+			      margin-top: var(--marginTopPulsareMain);
+			      animation: bottom-ripple2 1s ease-in-out infinite -50ms;
+			      background-color: var(--c3f3);
+			      border-radius: 50%;
+			      box-shadow: 0 calc(var(--pulsare_factor2)*0.25em) calc(var(--pulsare_factor2)*0.25em) rgba(0, 0, 0, 0.4);
+			      height: calc(var(--pulsare_factor2)*6em);
+			      position: relative;
+			      width: calc(var(--pulsare_factor2)*6em);
+			    }
+
+			    #pulsare2::before,
+			    #pulsare2::after {
+			      border-radius: inherit;
+			      box-shadow: 0 calc(var(--pulsare_factor2)*0.25em) calc(var(--pulsare_factor2)*0.25em) rgba(0, 0, 0, 0.4);
+			      content: "";
+			      left: 50%;
+			      position: absolute;
+			      top: 50%;
+			    }
+
+			    #pulsare2::before {
+			      animation: middle-ripple2 1s ease-in-out infinite -25ms;
+			      background-color: var(--c2f3);
+			      height: calc(var(--pulsare_factor2)*4em);
+			      margin: calc(var(--pulsare_factor2)*(-2em)) 0 0 calc(var(--pulsare_factor2)*(-2em));
+			      width: calc(var(--pulsare_factor2)*4em);
+			    }
+
+			    #pulsare2::after {
+			      animation: top-ripple2 1s ease-in-out infinite;
+			      background-color: var(--c1f3);
+			      height: calc(var(--pulsare_factor2)*2em);
+			      margin: calc(var(--pulsare_factor2)*(-1em)) 0 0 calc(var(--pulsare_factor2)*(-1em));
+			      width: calc(var(--pulsare_factor2)*2em);
+			    }
+
+			    @keyframes bottom-ripple2 {
+			      0% {
+				box-shadow: 0 calc(var(--pulsare_factor2)*0.25em) calc(var(--pulsare_factor2)*0.25em) rgba(0, 0, 0, 0.4);
+				transform: scale(1);
+			      }
+
+			      50% {
+				box-shadow: 0 calc(var(--pulsare_factor2)*0.75em) calc(var(--pulsare_factor2)*0.75em) rgba(0, 0, 0, 0.4);
+				transform: scale(1.25);
+			      }
+			    }
+
+			    @keyframes middle-ripple2 {
+			      0% {
+				box-shadow: 0 calc(var(--pulsare_factor2)*0.25em) calc(var(--pulsare_factor2)*0.25em) rgba(0, 0, 0, 0.4);
+				transform: scale(1);
+			      }
+
+			      50% {
+				box-shadow: 0 calc(var(--pulsare_factor2)*0.75em) calc(var(--pulsare_factor2)*0.75em) rgba(0, 0, 0, 0.4);
+				transform: scale(1.1);
+			      }
+			    }
+
+			    @keyframes top-ripple2 {
+			      0% {
+				box-shadow: 0 calc(var(--pulsare_factor2)*0.25em) calc(var(--pulsare_factor2)*0.25em) rgba(0, 0, 0, 0.4);
+				transform: scale(1);
+			      }
+
+			      50% {
+				box-shadow: 0 calc(var(--pulsare_factor2)*0.75em) calc(var(--pulsare_factor2)*0.75em) rgba(0, 0, 0, 0.4);
+				transform: scale(1.4);
+			      }
+			    }
+			`;
+			
+			canvasContainer.appendChild(styleElement);
+			pulsareContainerContainer_stupid_I_know.appendChild(pulsareContainer);
+			canvasContainer.appendChild(pulsareContainerContainer_stupid_I_know);
+			
+			titleRectangle.style.color = "var(--coloreTesto3)"
+			generativeDiv.style.color = "var(--cmeta3)";
+			verificativeDiv.style.color = "var(--cmeta3)";
+		
+		}else if (styleID == style4){
+			
+			// Create a style element and set its content
+			var styleElement = document.createElement('style');
+			styleElement.textContent = `
+			    .wrapG {
+				position: relative;
+				width: 100px;
+				height: 200px;
+				left: 50%;
+				margin-left: -50px;
+				top: 50%;
+				margin-top: -105px;
+			    }
+
+			    #contenuto_gocciaG {
+				transform: scale(var(--gocciaScaleMainCanvas));
+			    }
+
+			    .dropG {
+				width: 40px;
+				height: 40px;
+				left: 50%;
+				margin-left: -20px;
+				position: absolute;
+				animation: dropG var(--durata_goccia) cubic-bezier(0.55, 0.085, 0.68, 0.53) 0s infinite;
+			    }
+
+			    .dropG circle {
+				fill: var(--c1f4);
+			    }
+
+			    .drop-outerG {
+				position: absolute;
+				box-sizing: border-box;
+				width: 100px;
+				height: 200px;
+				overflow: hidden;
+				border-bottom-right-radius: 50px;
+				border-bottom-left-radius: 50px;
+				backface-visibility: hidden;
+				transform: translate3d(0, 0, 0);
+				background-clip: padding-box;
+				-webkit-mask-image: -webkit-radial-gradient(circle, white 100%, black 100%);
+			    }
+
+			    .rippleG {
+				position: absolute;
+				box-sizing: border-box;
+				width: 240px;
+				height: 240px;
+				top: 68px;
+				left: -70px;
+				perspective: 100;
+				transform: rotateX(65deg);
+			    }
+
+			    .rippleG .ripple-svgG {
+				position: absolute;
+				width: 240px;
+				height: 240px;
+				opacity: 0;
+			    }
+
+			    .rippleG .ripple-svgG circle {
+				fill: none;
+				stroke: var(--c2f4);
+				stroke-width: 10px;
+				stroke-alignment: inner;
+			    }
+
+			    .ripple-1G {
+				animation: rippleG var(--durata_goccia) cubic-bezier(0.25, 0.46, 0.45, 0.94) 0s infinite;
+			    }
+
+			    .ripple-1G .ripple-svgG {
+				animation: fade-in-out var(--durata_goccia) linear 0s infinite;
+			    }
+
+			    .ripple-1G .ripple-svgG circle {
+				animation: border var(--durata_goccia) cubic-bezier(0.25, 0.46, 0.45, 0.94) 0s infinite;
+			    }
+
+			    .ripple-2G {
+				animation: rippleG var(--durata_goccia) cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s infinite;
+			    }
+
+			    .ripple-2G .ripple-svgG {
+				animation: fade-in-out var(--durata_goccia) linear 0.2s infinite;
+			    }
+
+			    .ripple-2G .ripple-svgG circle {
+				animation: border var(--durata_goccia) cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s infinite;
+			    }
+
+			    .ripple-3G {
+				animation: rippleG var(--durata_goccia) cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.35s infinite;
+			    }
+
+			    .ripple-3G .ripple-svgG {
+				animation: fade-in-out var(--durata_goccia) linear 0.35s infinite;
+			    }
+
+			    .ripple-3G .ripple-svgG circle {
+				animation: border var(--durata_goccia) cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.35s infinite;
+			    }
+
+			    @keyframes dropG {
+				0% {
+				    transform: scale3d(0.01, 0.01, 0.01) translateY(0);
+				}
+				10% {
+				    transform: scale3d(1, 1, 1);
+				}
+				44% {
+				    transform: scale3d(1, 1, 1) translateY(200px);
+				}
+				100% {
+				    transform: scale3d(1, 1, 1) translateY(200px);
+				}
+			    }
+
+			    @keyframes fade-in-out {
+				0% {
+				    opacity: 0;
+				}
+				42% {
+				    opacity: 0;
+				}
+				52% {
+				    opacity: 1;
+				}
+				65% {
+				    opacity: 1;
+				}
+				100% {
+				    opacity: 0;
+				}
+			    }
+
+			    @keyframes rippleG {
+				0% {
+				    transform: rotateX(65deg) scale3d(0.2, 0.2, 0.2);
+				}
+				42% {
+				    transform: rotateX(65deg) scale3d(0.2, 0.2, 0.2);
+				}
+				100% {
+				    transform: rotateX(65deg) scale3d(0.9, 0.9, 0.9);
+				}
+			    }
+
+			    @keyframes border {
+				0% {
+				    stroke-width: 6px;
+				}
+				42% {
+				    stroke-width: 2px;
+				}
+				100% {
+				    stroke-width: 1px;
+				}
+			    }
+			`;
+
+			// Create the wrap div and its contents
+			var wrapDiv = document.createElement('div');
+			wrapDiv.classList.add('wrapG');
+			wrapDiv.id = 'contenuto_gocciaG';
+
+			var dropOuterDiv = document.createElement('div');
+			dropOuterDiv.classList.add('drop-outerG');
+
+			var dropSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+			dropSvg.classList.add('dropG');
+			dropSvg.setAttribute('viewBox', '0 0 40 40');
+
+			var dropCircle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+			dropCircle.setAttribute('cx', '20');
+			dropCircle.setAttribute('cy', '20');
+			dropCircle.setAttribute('r', '20');
+
+			dropSvg.appendChild(dropCircle);
+			dropOuterDiv.appendChild(dropSvg);
+
+			var rippleDiv1 = createRippleDiv('ripple-1G');
+			var rippleDiv2 = createRippleDiv('ripple-2G');
+			var rippleDiv3 = createRippleDiv('ripple-3G');
+
+			wrapDiv.appendChild(dropOuterDiv);
+			wrapDiv.appendChild(rippleDiv1);
+			wrapDiv.appendChild(rippleDiv2);
+			wrapDiv.appendChild(rippleDiv3);
+
+			// Append the style element and wrap div to gocciaDiv
+			canvasContainer.appendChild(styleElement);
+			canvasContainer.appendChild(wrapDiv);
+			canvasContainer.style.backgroundImage = 'linear-gradient(to top left, var(--c3f4) 0%, var(--c4f4) 100%)';
+
+			// Function to create ripple div
+			function createRippleDiv(className) {
+			    var rippleDiv = document.createElement('div');
+			    rippleDiv.classList.add('rippleG', className);
+
+			    var rippleSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+			    rippleSvg.classList.add('ripple-svgG');
+			    rippleSvg.setAttribute('viewBox', '0 0 60 60');
+
+			    var rippleCircle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+			    rippleCircle.setAttribute('cx', '30');
+			    rippleCircle.setAttribute('cy', '30');
+			    rippleCircle.setAttribute('r', '24');
+
+			    rippleSvg.appendChild(rippleCircle);
+			    rippleDiv.appendChild(rippleSvg);
+
+			    return rippleDiv;
+			}
+			
+			titleRectangle.style.color = "var(--coloreTesto4)"
+			generativeDiv.style.color = "var(--cmeta4)";
+			verificativeDiv.style.color = "var(--cmeta4)";
+			
+		}else if (styleID == style5){
+			// Create the SVG element
+			var svgElement = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+			//svgElement.id = "canvas_fondo_forme";
+			svgElement.setAttribute("id", "canvas_fondo_forme");
+			//svgElement.style.filter = 'blur(15px)';
+			svgElement.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+			svgElement.setAttribute("preserveAspectRatio", "xMidYMid slice");
+			svgElement.setAttribute("viewBox", "-80 -30 300 300");// 10 10 220 220
+
+			// Create the <defs> element
+			var defsElement = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+
+			// Create the <style> element inside <defs>
+			var styleElement = document.createElementNS("http://www.w3.org/2000/svg", "style");
+			styleElement.textContent = `
+			    @keyframes translate1 {
+				0%{ transform: translate(10px, 20px) rotate(0deg); }
+				33%{ transform: translate(110px, -50px) rotate(120deg); }
+				66%{ transform: translate(70px, 120px) rotate(240deg); }
+				100%{ transform: translate(10px, 20px) rotate(360deg); }
+			    }
+			    
+			    @keyframes rotate1 {
+				0%{ transform: rotate(0deg); }
+				100%{ transform: rotate(360deg); }
+			    }
+			    
+			    @keyframes translate2 {
+				0%{ transform: translate(-50px, 150px) rotate(0deg); }
+				33%{ transform: translate(50px, 130px) rotate(-120deg); }
+				66%{ transform: translate(95px, 60px) rotate(-150deg); }
+				100%{ transform: translate(-50px, 150px) rotate(0deg); }
+			    }
+			    
+			    @keyframes translate3 {
+				0%{ transform: translate(0px, 150px) rotate(0deg); }
+				33%{ transform: translate(60px, -40px) rotate(-120deg); }
+				66%{ transform: translate(30px, -60px) rotate(-240deg); }
+				100%{ transform: translate(0px, 150px) rotate(-360deg); }
+			    }
+
+			    .t1class { animation: translate1 30s linear infinite; }
+			    .t2class { animation: translate2 20s linear infinite; }
+			    .t3class { animation: translate3 40s linear infinite; transform-origin: 84px 93px; }
+			`;
+
+			// Append <style> to <defs>
+			defsElement.appendChild(styleElement);
+			
+			// Function to create <path> elements
+			function createPath(className, fillColor) {
+			    var pathElement = document.createElementNS("http://www.w3.org/2000/svg", "path");
+			    pathElement.setAttribute("class", className);
+			    
+			    // Set the path data based on the class
+			    switch (className) {
+				case "t1class":
+				    pathElement.setAttribute("d", "M100 10 C160 10, 190 50, 160 100 C130 150, 70 150, 40 100 C10 50, 40 10, 100 10");
+				    break;
+				case "t2class":
+				    pathElement.setAttribute("d", "M100 10 C130 10, 160 30, 180 60 Q160 80, 140 90 C120 100, 100 120, 70 100 Q40 80, 30 60 C20 40, 40 20, 60 20 Q80 20, 90 30 C100 40, 110 60, 120 90 Q130 120, 140 140 C160 150, 150 160, 100 190 Q80 180, 60 160 C40 140, 20 100, 60 70 Q80 50, 100 10");
+				    break;
+				case "t3class":
+				    pathElement.setAttribute("d", "M100 10 C160 10, 190 50, 160 100 C130 150, 70 150, 40 100 C10 50, 40 10, 100 10");
+				    break;
+				default:
+				    break;
+			    }
+    
+			    pathElement.setAttribute("fill", fillColor);
+			    return pathElement;
+			}
+
+			// Create the <path> elements
+			var path1 = createPath("t1class", "var(--c2f5)");
+			var path2 = createPath("t2class", "var(--c2f5)");
+			var path3 = createPath("t3class", "var(--c1f5)");
+
+			// Append <path> elements to the SVG
+			svgElement.appendChild(defsElement);
+			svgElement.appendChild(path1);
+			svgElement.appendChild(path2);
+			svgElement.appendChild(path3);
+
+			// Append <svg> to the main container
+			canvasContainer.appendChild(svgElement);
+			
+			titleRectangle.style.color = "var(--coloreTesto5)"
+			generativeDiv.style.color = "var(--cmeta5)";
+			verificativeDiv.style.color = "var(--cmeta5)";
+		}else if (styleID == styleVideo){
+			let video_content = document.createElement("div");
+			video_content.style.width = '100%';
+			video_content.style.height = '100%';
+			video_content.style.background = 'black';
+			video_content.style.position = 'relative';
+			video_content.style.overflow = 'hiden';
+			video_content.appendChild(videoElement);
+			videoElement.play();
+			canvasContainer.appendChild(video_content);
+
+			titleRectangle.style.color = "var(--coloreTesto6)"
+			generativeDiv.style.color = "var(--cmeta6)";
+			verificativeDiv.style.color = "var(--cmeta6)";
+		}
+
+		if (styleID == styleVideo){
+			clickVideoProcedure();
+		}else{
+			leaveVideoProcedure();
+		}
+		
+		onLayerChange();
+		
+	}
+
+	function resizeVideoInCanvas(){
+		let canvas_width = canvasContainer.offsetWidth;
+		let canvas_height = canvasContainer.offsetHeight;
+		let resize_factor = Math.max(canvas_width / videoElement.videoWidth, canvas_height / videoElement.videoHeight);
+		videoElement.style.width = (resize_factor*videoElement.videoWidth) + 'px';
+		videoElement.style.height = (resize_factor*videoElement.videoHeight) + 'px';
+		videoElement.style.left = -(((resize_factor*videoElement.videoWidth) - canvas_width)/2) + 'px';
+		videoElement.style.top = -(((resize_factor*videoElement.videoHeight) - canvas_height)/2) + 'px';
+	}
+
+	editFotoSelectButton.addEventListener('click', function(){
+		console.log("clicked on foto option");
+		if (!fotoOptionChosen){
+			try{
+			editFotoSelectButton.classList.remove('chooseOptionFadeOutStyle');
+			editFotoSelectButton.classList.add('chooseOptionFadeInStyle');
+			}catch(e){}
+			try{
+			editVideoSelectButton.classList.remove('chooseOptionFadeInStyle');
+			editVideoSelectButton.classList.add('chooseOptionFadeOutStyle');
+			}catch(e){}
+			root.style.setProperty('--imageShowOpacity', '1.0');
+			root.style.setProperty('--backgroundVideoShowOpacity', '0.5');
+			videoElement.style.opacity = '0.5';
+			document.getElementById('image').style.opacity = '1.0';
+
+			uploadImageInputField.accept = 'image/png, image/jpg';
+			uploadText.innerHTML = uploadImageText;
+			chooseFileLabel.innerHTML = chooseImageLabelText;
+
+			fotoOptionChosen = true;
+			videoOptionChosen = false;
+		}
+	});
+
+	editVideoSelectButton.addEventListener('click', function(){
+		console.log("clicked on video option");
+		if (!videoOptionChosen){
+			try{
+			editFotoSelectButton.classList.remove('chooseOptionFadeInStyle');
+			editFotoSelectButton.classList.add('chooseOptionFadeOutStyle');
+			}catch(e){}
+			try{
+			editVideoSelectButton.classList.remove('chooseOptionFadeOutStyle');
+			editVideoSelectButton.classList.add('chooseOptionFadeInStyle');
+			}catch(e){}
+			root.style.setProperty('--imageShowOpacity', '0.5');
+			root.style.setProperty('--backgroundVideoShowOpacity', '1.0');
+			videoElement.style.opacity = '1.0';
+			document.getElementById('image').style.opacity = '0.5';
+
+			uploadImageInputField.accept = 'video/mp4, video/avi, video/quicktime';
+			uploadText.innerHTML = uploadVideoText;
+			chooseFileLabel.innerHTML = chooseVideoLabelText;
+
+			fotoOptionChosen = false;
+			videoOptionChosen = true;
+		}
+	});
+
+	function clickVideoProcedure(){
+		if (!videoSelected){
+			videoElement.style.display = 'block'; // <-- only actually necessary once, at the beginning. Because of the position of the video element in the html document. Ich habe sowieso immer eine Referenz auf dieses Objekt.
+			let chooseEditContainer = document.getElementById('chooseEditContainer');
+			let chooseEditContainerContainer = document.getElementById('chooseEditContainerContainer');
+
+			chooseEditContainerContainer.classList.remove('chooseContainerContainerFadeOutStyle');
+			chooseEditContainerContainer.classList.add('chooseContainerContainerFadeInStyle');
+			dispatchAsyncTask(
+				()=>{
+					chooseEditContainer.style.display = 'block';
+					chooseEditContainer.classList.remove('chooseFadeOutStyle');
+					chooseEditContainer.classList.add('chooseFadeInStyle');
+				}, 700, 0
+			);
+			videoSelected = true;
+
+			if (fotoOptionChosen){
+				root.style.setProperty('--imageShowOpacity', '1.0');
+				root.style.setProperty('--backgroundVideoShowOpacity', '0.5');
+				videoElement.style.opacity = '0.5';
+				document.getElementById('image').style.opacity = '1.0';
+
+				uploadImageInputField.accept = 'image/png, image/jpg';
+				uploadText.innerHTML = uploadImageText;
+				chooseFileLabel.innerHTML = chooseImageLabelText;
+
+			}else if (videoOptionChosen){
+				root.style.setProperty('--imageShowOpacity', '0.5');
+				root.style.setProperty('--backgroundVideoShowOpacity', '1.0');
+				videoElement.style.opacity = '1.0';
+				document.getElementById('image').style.opacity = '0.5';
+
+				uploadImageInputField.accept = 'video/mp4, video/avi, video/quicktime';
+				uploadText.innerHTML = uploadVideoText;
+				chooseFileLabel.innerHTML = chooseVideoLabelText;
+			}
+		}
+	}
+
+	function leaveVideoProcedure(){
+		if (videoSelected){
+			let chooseEditContainer = document.getElementById('chooseEditContainer');
+			let chooseEditContainerContainer = document.getElementById('chooseEditContainerContainer');
+
+			chooseEditContainer.classList.remove('chooseFadeInStyle');
+			chooseEditContainer.classList.add('chooseFadeOutStyle');
+			dispatchAsyncTask(
+				()=>{
+					chooseEditContainer.style.display = 'none';
+					chooseEditContainerContainer.classList.remove('chooseContainerContainerFadeInStyle');
+					chooseEditContainerContainer.classList.add('chooseContainerContainerFadeOutStyle');
+				}, 700, 0
+			)
+			videoSelected = false;
+			root.style.setProperty('--imageShowOpacity', '1.0');
+			document.getElementById('image').style.opacity = '1.0';
+
+			uploadImageInputField.accept = 'image/png, image/jpg';
+			uploadText.innerHTML = uploadImageText;
+			chooseFileLabel.innerHTML = chooseImageLabelText;
+		}
+	}
+	
+	let sample1 = document.getElementById('fondo1');
+	sample1.addEventListener("click", function() {
+	    currentStyle = style1;
+	    setMainCanvas(style1);
+	});
+	
+	let sample2 = document.getElementById('fondo2');
+	sample2.addEventListener("click", function() {
+	    currentStyle = style2;
+	    setMainCanvas(style2);
+	});
+	
+	let sample3 = document.getElementById('pulsare_settings');
+	sample3.addEventListener("click", function() {
+	    currentStyle = style3;
+	    setMainCanvas(style3);
+	});
+	
+	let sample4 = document.getElementById('fondo_goccia');
+	sample4.addEventListener("click", function() {
+	    currentStyle = style4;
+	    setMainCanvas(style4);
+	});
+	
+	let sample5 = document.getElementById('fondo_forme');
+	sample5.addEventListener("click", function() {
+	    // Your click event handling code here
+	    currentStyle = style5;
+	    setMainCanvas(style5);
+	});
+
+	let video_placeholder = document.getElementById('video_placeholder');
+	video_placeholder.addEventListener("click", function() {
+	    currentStyle = styleVideo;
+		if (!videoUploaded){
+			resizeVideoInCanvas();
+		}
+	    setMainCanvas(styleVideo);
+	});
+	
+	function sleepStall(ms) {
+		console.log("Stalling out.");
+	    return new Promise(resolve => setTimeout(resolve, ms));
+	}
+	currentStyle = style1;
+	async function initiateMainCanvas(){
+		await sleepStall(1000);
+		setMainCanvas(style1);
+	}
+
+	initiateMainCanvas();
+	
+	
+	function getRGBArray(){
+		return [parseInt(redSlider.value, 10), parseInt(greenSlider.value, 10), parseInt(blueSlider.value, 10)];
+	}
+	
+	function updateColorOnMove(){
+	
+		let currentLayer = parseInt(layerSlider.value, 10);
+		let arr = getRGBArray();
+		let hexString = rgbToHex(arr[0], arr[1], arr[2]);
+	
+		if (currentStyle == style1){
+			if (currentLayer == 1){
+				root.style.setProperty('--c1f1', hexString);
+			}else if (currentLayer == 2){
+				root.style.setProperty('--c2f1', hexString);
+			}else if (currentLayer == 3){
+				root.style.setProperty('--c3f1', hexString);
+			}else if (currentLayer == 4){
+				root.style.setProperty('--c4f1', hexString);
+			}else if (currentLayer == 5){
+				root.style.setProperty('--coloreTesto1', hexString);
+			}else if (currentLayer == 6){
+				root.style.setProperty('--cmeta1', hexString);
+			}
+		}else if (currentStyle == style2){
+			if (currentLayer == 1){
+				root.style.setProperty('--c1f2', hexString);
+			}else if (currentLayer == 2){
+				root.style.setProperty('--c2f2', hexString);
+			}else if (currentLayer == 3){
+				root.style.setProperty('--c3f2', hexString);
+			}else if (currentLayer == 4){
+				root.style.setProperty('--c4f2', hexString);
+			}else if (currentLayer == 5){
+				root.style.setProperty('--coloreTesto2', hexString);
+			}else if (currentLayer == 6){
+				root.style.setProperty('--cmeta2', hexString);
+			}
+		}else if (currentStyle == style3){
+			if (currentLayer == 1){
+				root.style.setProperty('--c1f3', hexString);
+			}else if (currentLayer == 2){
+				root.style.setProperty('--c2f3', hexString);
+			}else if (currentLayer == 3){
+				root.style.setProperty('--c3f3', hexString);
+			}else if (currentLayer == 4){
+				root.style.setProperty('--c4f3', hexString);
+			}else if (currentLayer == 5){
+				root.style.setProperty('--coloreTesto3', hexString);
+			}else if (currentLayer == 6){
+				root.style.setProperty('--cmeta3', hexString);
+			}
+		}else if (currentStyle == style4){
+			if (currentLayer == 1){
+				root.style.setProperty('--c1f4', hexString);
+			}else if (currentLayer == 2){
+				root.style.setProperty('--c2f4', hexString);
+			}else if (currentLayer == 3){
+				root.style.setProperty('--c3f4', hexString);
+			}else if (currentLayer == 4){
+				root.style.setProperty('--c4f4', hexString);
+			}else if (currentLayer == 5){
+				root.style.setProperty('--coloreTesto4', hexString);
+			}else if (currentLayer == 6){
+				root.style.setProperty('--cmeta4', hexString);
+			}
+		}else if (currentStyle == style5){
+			if (currentLayer == 1){
+				root.style.setProperty('--c1f5', hexString);
+			}else if (currentLayer == 2){
+				root.style.setProperty('--c2f5', hexString);
+			}else if (currentLayer == 3){
+				root.style.setProperty('--c3f5', hexString);
+			}else if (currentLayer == 4){
+				root.style.setProperty('--c4f5', hexString);
+			}else if (currentLayer == 5){
+				root.style.setProperty('--coloreTesto5', hexString);
+			}else if (currentLayer == 6){
+				root.style.setProperty('--cmeta5', hexString);
+			}
+		}else if (currentStyle == styleVideo){
+			if (currentLayer == 5){
+				root.style.setProperty('--coloreTesto6', hexString);
+			}else if (currentLayer == 6){
+				root.style.setProperty('--cmeta6', hexString);
+			}
+			console.log("update video colore");
+		}
+		
+	}
+	
+	redSlider.addEventListener("input", updateColorOnMove);
+	greenSlider.addEventListener("input", updateColorOnMove);
+	blueSlider.addEventListener("input", updateColorOnMove);
+
+	function getCurrentColorPallet(){
+		var color1 = '#000000';
+		var color2 = '#000000';
+		var color3 = '#000000';
+		var color4 = '#000000';
+		var coloreTesto = '#000000';
+		var colorMeta = '#000000';
+
+		if (currentStyle == style1){
+			color1 = getComputedStyle(root).getPropertyValue('--c1f1');
+			color2 = getComputedStyle(root).getPropertyValue('--c2f1');
+			color3 = getComputedStyle(root).getPropertyValue('--c3f1');
+			color4 = getComputedStyle(root).getPropertyValue('--c4f1');
+			coloreTesto = getComputedStyle(root).getPropertyValue('--coloreTesto1');
+			colorMeta = getComputedStyle(root).getPropertyValue('--cmeta1');
+
+		}else if (currentStyle == style2){
+			color1 = getComputedStyle(root).getPropertyValue('--c1f2');
+			color2 = getComputedStyle(root).getPropertyValue('--c2f2');
+			color3 = getComputedStyle(root).getPropertyValue('--c3f2');
+			color4 = getComputedStyle(root).getPropertyValue('--c4f2');
+			coloreTesto = getComputedStyle(root).getPropertyValue('--coloreTesto2');
+			colorMeta = getComputedStyle(root).getPropertyValue('--cmeta2');
+
+		}else if (currentStyle == style3){
+			color1 = getComputedStyle(root).getPropertyValue('--c1f3');
+			color2 = getComputedStyle(root).getPropertyValue('--c2f3');
+			color3 = getComputedStyle(root).getPropertyValue('--c3f3');
+			color4 = getComputedStyle(root).getPropertyValue('--c4f3');
+			coloreTesto = getComputedStyle(root).getPropertyValue('--coloreTesto3');
+			colorMeta = getComputedStyle(root).getPropertyValue('--cmeta3');
+
+		}else if (currentStyle == style4){
+			color1 = getComputedStyle(root).getPropertyValue('--c1f4');
+			color2 = getComputedStyle(root).getPropertyValue('--c2f4');
+			color3 = getComputedStyle(root).getPropertyValue('--c3f4');
+			color4 = getComputedStyle(root).getPropertyValue('--c4f4');
+			coloreTesto = getComputedStyle(root).getPropertyValue('--coloreTesto4');
+			colorMeta = getComputedStyle(root).getPropertyValue('--cmeta4');
+
+		}else if (currentStyle == style5){
+			color1 = getComputedStyle(root).getPropertyValue('--c1f5');
+			color2 = getComputedStyle(root).getPropertyValue('--c2f5');
+			color3 = getComputedStyle(root).getPropertyValue('--c3f5');
+			color4 = getComputedStyle(root).getPropertyValue('--c4f5');
+			coloreTesto = getComputedStyle(root).getPropertyValue('--coloreTesto5');
+			colorMeta = getComputedStyle(root).getPropertyValue('--cmeta5');
+
+		}else if (currentStyle == styleVideo){
+			color1 = getComputedStyle(root).getPropertyValue('--c1f5'); // no color / default 
+			color2 = getComputedStyle(root).getPropertyValue('--c2f5'); // no color / default 
+			color3 = getComputedStyle(root).getPropertyValue('--c3f5'); // no color / default 
+			color4 = getComputedStyle(root).getPropertyValue('--c4f5'); // no color / default 
+			coloreTesto = getComputedStyle(root).getPropertyValue('--coloreTesto6');
+			colorMeta = getComputedStyle(root).getPropertyValue('--cmeta6');
+
+		}
+
+		return [color1, color2, color3, color4, coloreTesto, colorMeta];
+	}
+	
+	
+	// calcola larghezza di areaPrerequisiti
+	let marginRightRequItem = parseInt(String(getComputedStyle(root).getPropertyValue('--marinRightPreRequItem')));
+	let quadrDimPreRequItem = parseInt(String(getComputedStyle(root).getPropertyValue('--quadrDimPreRequItem')));
+	let areaPreRequ = document.getElementById('areaPreRequisiti');
+	let moduloRest = sezioneWidth % (quadrDimPreRequItem + marginRightRequItem);
+	let newAreaPreRequWidth = sezioneWidth - moduloRest + 5;
+	areaPreRequ.style.width = String(`${newAreaPreRequWidth}`) + "px";
+	
+	let areaPreRequ2 = document.getElementById('areaPreRequisiti2');
+	areaPreRequ2.style.width = String(`${newAreaPreRequWidth}`) + "px";
+	
+	function sleepInitial(ms) {
+	    return new Promise(resolve => setTimeout(resolve, ms));
+	}
+
+		
+	const popupContentElement = document.querySelector('.popup-content');
+
+		function showPopupWindow() {
+			popupContentElement.classList.remove('popup-content-fadeout');
+			myPopup.classList.add("show");
+            popupScrollContainerDiv.scrollTop = 0;
+			popupContentElement.classList.toggle('animate');
+		}
+
+	/* original implementation of closePopupWindow() 
+	function closePopupWindow(){
+		dispatchAsyncTask(
+			()=>{
+				myPopup.classList.remove("show");
+			},
+			parseInt(getComputedStyle(root).getPropertyValue('--popupAnimationDurationMillis')), 
+			0
+		);
+		popupContentElement.classList.add('popup-content-fadeout');
+		popupContentElement.classList.toggle('animate');
+	}
+	*/
+
+	function closePopupWindow(){
+		dispatchAsyncTask(
+			()=>{
+				myPopup.classList.remove("show");
+			},
+			parseInt(getComputedStyle(root).getPropertyValue('--popupAnimationDurationMillis')), 
+			0
+		);
+		dispatchAsyncTask(
+			()=>{
+				myPopup.classList.add('showFadeOutStyle');
+				dispatchAsyncTask(()=>{myPopup.classList.remove('showFadeOutStyle');}, 300, 0);
+			},
+			200, 
+			0
+		);
+		popupContentElement.classList.add('popup-content-fadeout');
+		popupContentElement.classList.toggle('animate');
+	}
+
+    closePopup.addEventListener("click", function () {
+        closePopupWindow();
+    });
+    window.addEventListener("click", function (event) {
+        if (event.target == myPopup) {
+            closePopupWindow();
+        }
+    });
+
+	const langItaliano = '1';
+		const langDeutsch = '2';
+		const langEnglish = '3';
+		const languagePreferenceKey = 'languageMPSite';
+		var currentLanguage = localStorage.getItem(languagePreferenceKey);
+
+        function setLanguage(language){
+
+			let titleElement = document.getElementById('titleElement');
+			let titleFieldTitle = document.getElementById('titleFieldTitle');
+			let nameDescription = document.getElementById('nameDescription');
+			let priceTitle = document.getElementById('priceTitle');
+			let uploadText = document.getElementById('uploadText');
+			let selectPreRequsTitle = document.getElementById('selectPreRequsTitle');
+			let editPreRequsTitle = document.getElementById('editPreRequsTitle');
+			let searchField = document.getElementById('searchField');
+
+			if (language == langItaliano){
+				titleElement.innerHTML = 'Crea il tuo Pass';
+				titleFieldTitle.innerHTML = 'Titolo';
+				nameDescription.value = "Mio Titolo";
+				priceTitle.innerHTML = 'Prezzo';
+				uploadText.innerHTML = 'carica foto';
+				uploadImageText = 'carica immagine';
+				uploadVideoText = 'carica video';
+				chooseImageLabelText = 'Scegli img.';
+				chooseVideoLabelText = 'Scegli video';
+				chooseFileLabel.innerHTML = chooseImageLabelText;
+				selectPreRequsTitle.innerHTML = 'Scegli pre-requisiti';
+				editPreRequsTitle.innerHTML = 'pre-requisiti';
+				searchField.placeholder = "nome pass";
+				for_free_text = "gratuito";
+				publishButton.innerHTML = 'pubblicare';
+				document.title = 'Creare';
+				priceInfoTitle = "Prezzo";
+				priceInfoText = "Questo &eacute; il prezzo che sar&agrave; visibile al pubblico.<br><br>Tuttavia riceverai solo 99% del prezzo qui dimostrato.<br><br>Il restante 1% va a MemberPass (al meno che il Pass sia gratuito).";
+				warningTitle = "Attenzione";
+				noVideoText = 'Non hai ancora caricato un video.';
+				noFotoText = 'Non hai ancora caricato una foto.';
+				newPassTitle = 'Pubblicato';
+				welcomeTitle = 'Creare';
+				welcomeText = 'Qui puoi creare un pass personalizzato.<br><br>Scegli<br>1. una foto<br>2. un fondo o un video<br>3. un titolo<br>4. un prezzo<br>5. e dei pre-requisiti<br><br>Pre-Requisito:<br>Sono pass che l&apos;interessato dovr&agrave; gi&agrave; avere prima di poter aquistare il tuo pass.';
+				loginAlertTitle = 'Login';
+				loginAlertText = 'Devi fare il login o registrati per usare le funzionalit&agrave;.';
+				editCanvasInfoTitle = 'Editore';
+				editCanvasInfoText = 'Come stilizzare il tuo pass?<br><br>Fondo:<br>Sopra vedi una scelta di 5 stili diversi. Scegli il tipo di fondo che preferisci.<br><br>L:<br>Ogni fondo consiste da 5 strati che possono essere colorati indivudualmente. Sullo &apos;slider&apos; L puoi scegliere un valore tra 1 e 5.<br><br>RGB:<br>Scelto uno strato, ora puoi colorarlo a piacimento. Con i valori di R,G,B puoi creare ogni colore.<br><br>Foto:<br>Ogni pass ha una foto rappresentativa. Questa sar&agrave; visible come &apos;icon&apos; per chiunque cerchi questo pass.<br><br>Video:<br>Oltre i 5 fondi predefiniti, c&apos;&eacute; l&apos;opzione di usare un video di 5s come fondo personalizzato.';
+                scrollPreRequTitle = "";
+				scrollPreRequContent = "";
+				foundSearchedPreRequisiteTitle = '';
+                foundSearchedPreRequisiteContent = '';
+                firstPriceSliderTouchTitle = "";
+				firstPriceSliderTouchContent = "";
+                publishNoPreRequNoticeTitle = '';
+				publishNoPreRequNoticeContent = '';
+                firstTimePublishTitle = '';
+                firstTimePublishContent = '';
+			} else if (language == langDeutsch) { // der Kern muss stimmen, der Rest ist egal. Und hier stimmt der Kern nicht 
+				titleElement.innerHTML = 'Erstelle deinen Pass';
+				titleFieldTitle.innerHTML = 'Titel';
+				nameDescription.value = "Mein Titel";
+				priceTitle.innerHTML = 'Preis';
+				uploadText.innerHTML = 'Bild hochladen';
+				uploadImageText = 'Bild hochladen';
+				uploadVideoText = 'Video hochladen';
+				chooseImageLabelText = 'W&auml;hle Bild';
+				chooseVideoLabelText = 'W&auml;hle Video';
+				chooseFileLabel.innerHTML = chooseImageLabelText;
+				selectPreRequsTitle.innerHTML = 'Vorbedingungen setzen';
+				editPreRequsTitle.innerHTML = 'Vorbedingungen';
+				searchField.placeholder = "pass name";
+				for_free_text = "umsonst";
+				publishButton.innerHTML = 'erstellen';
+				document.title = 'Erstellen';
+				priceInfoTitle = "Preis";
+				priceInfoText = "Dies ist der Preis, der f&uuml;r einen Interessenten dieses Passes zu sehen sein wird.<br><br>Allerdings wirst du nur 99% des hier dargestellten Preises erhalten.<br><br>Das restliche 1% geht an MemberPass (es sei denn der Pass ist umsonst erh&auml;ltlich).";
+                warningTitle = "Achtung";
+				noVideoText = 'Du hast noch kein Video hochgeladen.';
+				noFotoText = 'Du hast noch kein Foto hochgeladen.';
+				newPassTitle = 'Erstellt';
+                welcomeTitle = 'Erstellen';
+                welcomeText = 'Hier kannst du deinen eigenen Pass zusammenstellen.<br><br>W&auml;hle:<br>1. ein Foto<br>2. einen Hintergrund oder ein Video<br>3. einen Titel<br>4. einen Preis<br>5. weitere P&auml;sse als Vorbedingungen<br><br>Vorbedingung:<br>Dies ist ein Pass, den der Interessent bereits besitzen muss um deinen Pass erwerben zu k&ouml;nnen.';
+                loginAlertTitle = 'Login';
+				loginAlertText = 'Du musst dich einloggen oder dich registrieren, um alle Funktionen zu benutzen.';
+                editCanvasInfoTitle = 'Editor';
+                editCanvasInfoText = 'Wie kannst du deinen Pass zusammenstellen?<br><br>Hintergrund:<br>Du kannst zwischen 5 Hintergr&uuml;nden f&uuml;r deinen Pass w&auml;hlen. Such dir einen aus.<br><br>L:<br>Jeder Hintergrund besteht aus 5 Schichten, denen jeweils eine Farbe zugeordnet ist. Auf dem Balken &apos;L&apos; kannst du aus den Werten 1 bis 5 die jeweilige Schicht ausw&auml;hlen.<br><br>RGB:<br>Nachdem du eine Schicht ausgesucht hast, kannst du diese nun nach Wunsch f&auml;rben. Mit den &apos;RGB&apos;-Werten kannst du jede beliebige Farbe generieren.<br><br>Foto:<br>Jeder Pass hat ein representatives Foto. Das Foto wird f&uuml;r einen Interessenten dieses Passes als Icon im Suchfeld sichtbar sein.<br><br>Video:<br>Ausser den 5 vordefinierten Hintergr&uuml;nden gibt es auch die M&ouml;glichkeit ein 5s Video als personalisierten Hintergrund hochzuladen.';
+                scrollPreRequTitle = "Vorbedingungen";
+				scrollPreRequContent = "Was ist darunter zu verstehen?<br><br>Ein Pass kann, muss aber nicht, &uuml;ber eine beliebige Anzahl von Vorbedingungen (o. Pre-Requisiten) verf&uuml;gen.<br><br>Ein Pre-Requisit ist selbst auch nur ein Pass, den aber ein Interessent bereits besitzen muss, bevor er deinen Pass erwerben kann.<br><br>Mit diesem Mechanismus kann, nach Belieben, eine Abh&auml;ngigkeits-struktur zwischen P&auml;ssen eingebracht werden.<br><br>Schau zu.";
+                foundSearchedPreRequisiteTitle = 'Gefunden';
+                foundSearchedPreRequisiteContent = 'Der Pass den du zu Beginn erworben hast kann hier als Vorbedingung gesetzt werden.<br><br>Dieser Pass wird dann Voraussetzung f&uuml;r jeden Interessenten sein.<br><br>Tippe drauf und tippe anschliessend unten auf &apos;erstellen&apos;.';
+                firstPriceSliderTouchTitle = "Preis";
+                firstPriceSliderTouchContent = "Gib an wie viel du f&uuml;r deinen Pass erhalten m&ouml;chtest.<br><br>Behalte aber im Kopf, dass das kein definitiver Preis ist. Wie du wei&szlig;t werden P&auml;sse auf der Stelle erworben und erst sp&auml;ter bezahlt bzw. verhandelt.<br><br>Aus diesem Grund sollte der hier angegebene Preis eher als Indikator verstanden werden<br><br>Als Herausgeber hast du nat&uuml;rlich die Freiheit w&auml;hrend der Verhandlung diesen Preis zu behalten oder herabzusetzen.<br><br>Auch wichtig:<br>F&uuml;r alle Einnahmen die du erh&auml;ltst geht 1% an MemberPass. D.h. du beh&auml;tst nicht 100%, sondern nur 99% aller Einnahmen.";
+                publishNoPreRequNoticeTitle = 'Noch nicht';
+				publishNoPreRequNoticeContent = 'Schau dir vorher noch den Teil zu &apos;Vorbedingungen&apos; an.';
+                firstTimePublishTitle = 'Erfolg';
+                firstTimePublishContent = 'Super!<br><br>Du hast deinen ersten Pass ver&ouml;ffentlicht. Du kannst ihn nun auch im Men&uuml; &apos;zeigen&apos; anzeigen lassen.<br><br>Das ist alles zur Erstellung eigener P&auml;sse. Wir kehren nun noch einmal zur&uuml;ck ins Hauptmen&uuml;.';
+			} else if (language == langEnglish) {
+				titleElement.innerHTML = 'Style your Pass';
+				titleFieldTitle.innerHTML = 'Title';
+				nameDescription.value = "My Title";
+				priceTitle.innerHTML = 'Price';
+				uploadText.innerHTML = 'Upload photo';
+				uploadImageText = 'upload image';
+				uploadVideoText = 'upload video';
+				chooseImageLabelText = 'Choose Image';
+				chooseVideoLabelText = 'Choose Video';
+				chooseFileLabel.innerHTML = chooseImageLabelText;
+				selectPreRequsTitle.innerHTML = 'Select Pre-Requisites';
+				editPreRequsTitle.innerHTML = 'Pre-Requisites';
+				searchField.placeholder = "pass name";
+				for_free_text = "for free";
+				publishButton.innerHTML = 'publish';
+				document.title = 'Create';
+				priceInfoTitle = "Price";
+				priceInfoText = "This is the price that will be visible to the public.<br><br>However, you will only receive 99% of the here represented amount.<br><br>The remaining 1% goes to MemberPass (unless the pass is for free).";
+                warningTitle = "Warning";
+				noVideoText = 'You haven&apos;t uploaded a video yet.';
+				noFotoText = 'You haven&apos;t uploaded a foto yet.';
+				newPassTitle = 'Published';
+                welcomeTitle = 'Create';
+                welcomeText = 'Here is where you create a new pass, and make it available to the public.<br><br>A pass has the following components:<br><br>1. a photo<br>2. a background or a video<br>3. a title<br>4. a price and<br>5. pre-requisites<br><br>Start by selecting one of the 5 backgrounds shown here, or alternatively upload a video as background.<br><br>Then scroll further down to set &apos;title&apos;, &apos;image&apos; and &apos;price&apos;.';
+                loginAlertTitle = 'Login';
+				loginAlertText = 'You need to login or register in order to use all the functions.';
+                editCanvasInfoTitle = 'Canvas';
+                editCanvasInfoText = 'How to style your own pass.<br><br>Background:<br>You can choose one out of 5 different background styles.<br><br>L:<br>Each background consists of 5 layers, which can be individually colored. On the &apos;L&apos;-slider you can choose a value from 1 to 5 for the current layer you wish to edit.<br><br>RGB:<br>Once a layer is chosen, you can color it any way you like. Using the &apos;RGB&apos;-sliders you can generate every possible color.<br><br>Photo:<br>Each pass has a representative photo. This image will be visible as an icon for anyone who searches this pass.<br><br>Video:<br>Besides the 5 pre-defined backgrounds there is also the option to upload a 5s video as a custom background for your pass.';
+                scrollPreRequTitle = "Pre-Requisites";
+                scrollPreRequContent = "What are they?<br><br>You can choose any number of pre-requisite passes for the pass you are currently creating.<br><br>A pre-requisite is a pass that someone who wants to acquire your pass, must already have.<br><br>With this a structure of dependency can be introduced.<br><br>Sit back and watch.";
+                foundSearchedPreRequisiteTitle = 'Found';
+                foundSearchedPreRequisiteContent = 'The pass you priviously acquired can be set as a pre-requisite for the pass you are creating.<br><br>Users who wish to acquire your pass, must have already acquired the pre-requisite.<br><br>Tap on it, and then tap on &apos;publish&apos;.';
+				firstPriceSliderTouchTitle = "Price";
+                firstPriceSliderTouchContent = "Choose how much you want to receive for your pass.<br><br>But note, this is not a fixed price. As you now know, passes can be acquired, but payed for later.<br><br>Therefor the price you set here serves rather as an indication.<br><br>The actual price is negotiated later with the buyer.<br><br>Note: for any paid amount<br>&#9679; 99% go to you<br>&#9679; 1% goes to MemberPass"; // Note: 99% of any payed amount goes to you, 1% goes to MemberPass.
+                publishNoPreRequNoticeTitle = 'Not Yet';
+				publishNoPreRequNoticeContent = 'Check out the Pre-Requisites area first.';
+                firstTimePublishTitle = 'Success';
+                firstTimePublishContent = 'Congratulations!<br><br>You have published your first pass. You can check it out in the &apos;view&apos; menu as before if you wish.<br><br>This is all there is to know about creating a pass. I will now take you back once more to the main page.';
+			} else {
+				titleElement.innerHTML = 'Style your Pass';
+				titleFieldTitle.innerHTML = 'Title';
+				nameDescription.value = "My Title";
+				priceTitle.innerHTML = 'Price';
+				uploadText.innerHTML = 'Upload photo';
+				uploadImageText = 'upload image';
+				uploadVideoText = 'upload video';
+				chooseImageLabelText = 'Choose Image';
+				chooseVideoLabelText = 'Choose Video';
+				chooseFileLabel.innerHTML = chooseImageLabelText;
+				selectPreRequsTitle.innerHTML = 'Select Pre-Requisites';
+				editPreRequsTitle.innerHTML = 'Pre-Requisites';
+				searchField.placeholder = "pass name";
+				for_free_text = "for free";
+				publishButton.innerHTML = 'publish';
+				document.title = 'Create';
+				priceInfoTitle = "Price";
+				priceInfoText = "This is the price that will be visible to the public.<br><br>However, you will only receive 99% of the here represented amount.<br><br>The remaining 1% goes to me MemberPass (unless the pass is for free).";
+                warningTitle = "Warning";
+				noVideoText = 'You haven&apos;t uploaded a video yet.';
+				noFotoText = 'You haven&apos;t uploaded a foto yet.';
+				newPassTitle = 'Published';
+                welcomeTitle = 'Create';
+                welcomeText = 'Here you can customize your own pass.<br><br>Choose:<br>1. a photo<br>2. a background or a video<br>3. a title<br>4. a price and<br>5. pre-requisites<br><br>Pre-Requisite:<br>this is a pass that someone interested already has to own before acquiring your pass.';
+                loginAlertTitle = 'Login';
+				loginAlertText = 'You need to login or register in order to use all the functions.';
+                editCanvasInfoTitle = 'Canvas';
+                editCanvasInfoText = 'How to style your own pass.<br><br>Background:<br>You can choose one out of 5 different background styles.<br><br>L:<br>Each background consists of 5 layers, which can be individually colored. On the &apos;L&apos;-slider you can choose a value from 1 to 5 for the current layer you wish to edit.<br><br>RGB:<br>Once a layer is chosen, you can color it any way you like. Using the &apos;RGB&apos;-sliders you can generate every possible color.<br><br>Photo:<br>Each pass has a representative photo. This image will be visible as an icon for anyone who searches this pass.<br><br>Video:<br>Besides the 5 pre-defined backgrounds there is also the option to upload a 5s video as a custom background for your pass.';
+                scrollPreRequTitle = "";
+				scrollPreRequContent = "";
+                foundSearchedPreRequisiteTitle = '';
+                foundSearchedPreRequisiteContent = '';
+                firstPriceSliderTouchTitle = "";
+				firstPriceSliderTouchContent = "";
+                publishNoPreRequNoticeTitle = '';
+				publishNoPreRequNoticeContent = '';
+                firstTimePublishTitle = '';
+                firstTimePublishContent = '';
+			}
+		}
+
+		function setLanguageAuto(){
+			setLanguage(currentLanguage);
+		}
+
+		setLanguage(currentLanguage);
+
+		function removeAllChildren(parent) {
+			while (parent.firstChild) {
+				parent.removeChild(parent.firstChild);
+			}
+		}
+
+	// socket communication
+	establishSocketConnection();
+
+	async function sendVideoData(){
+		let repetitionAmount = 10;
+		var chunk_counter = 0;
+		var repetition_counter = 0;
+		var is_end_chunk = false;
+		let responseTimeLimitMillis = 1000; // <-- 1MB sind viele Daten, da kann man schon mal geduldig sein   // 100;
+		var data_transmitted = false;
+		var finished_execution = false;
+		var current_dialog_number = generateRandomDialogNumber();
+		//sendVideoChunkAmount = videoChunksList.length;
+
+		function showVideoTransferError(err_number){
+			document.getElementById('popupTitle').innerHTML = 'Error';
+			document.getElementById('popupText').innerHTML = 'A mistake occured while trasfering the video to the server.';
+			console.log(`Error number: ${err_number}`);
+			showPopupWindow();
+		}
+
+		// recursive function 
+		function sendChunkChain(){
+			console.log(`Call for chunk ${chunk_counter}.`);
+			let iterationTimeoutBlocker = new TimeoutBlocker();
+			var transfer_task_active = true;
+
+			dispatchAsyncTask(
+				()=>{
+					if (iterationTimeoutBlocker.active){
+						// repreat chunk transmission 
+						transfer_task_active = false;
+						repetition_counter++;
+						if (repetition_counter < repetitionAmount){
+							sendChunkChain();
+						}else{
+							showVideoTransferError(0);
+							console.log(`Chunk counter: ${chunk_counter}, chunks amount: ${videoChunksList.length}`);
+							finished_execution = true;
+						}
+					}
+				},
+				responseTimeLimitMillis, 0
+			);
+
+			if (repetition_counter == 0){
+				current_dialog_number = generateRandomDialogNumber();
+				console.log("send new chunk.");
+			} // else: keep the same dialog number for the same chunk you are trying t send 
+
+			on_message_receive = function(data){
+				if (transfer_task_active){
+					//iterationTimeoutBlocker.active = false; // <-- on_message_receive takes over from here 
+					try{
+						dict_object = JSON.parse(data);
+						if (dict_object.dialog_number == current_dialog_number + 1){
+							iterationTimeoutBlocker.active = false;
+							if (dict_object.status == true){
+								if (is_end_chunk){
+									var end_chunk_verify = false;
+									try{
+										end_chunk_verify = dict_object.end_chunk;
+									}catch(e){
+										end_chunk_verify = false;
+									}
+									if (end_chunk_verify){
+										// end_chunk has been received by the server 
+										if (transfer_task_active){
+											data_transmitted = true;
+											finished_execution = true;
+											console.log('Video file fully transmitted.');
+										}
+									}else{
+										repetition_counter++;
+										if (repetition_counter < repetitionAmount){
+											// repeat 
+											if (transfer_task_active){
+												sendChunkChain();
+											}
+										}else{
+											showVideoTransferError(1);
+											finished_execution = true;
+										}
+									}
+								}else{
+									repetition_counter = 0;
+									++chunk_counter;
+									videoLoadText.innerHTML = `${chunk_counter}/${videoChunksList.length}`;
+									//sendVideoChunkCounter = chunk_counter;
+									if (chunk_counter < videoChunksList.length){
+										// continue 
+										if (transfer_task_active){
+											sendChunkChain();
+										}
+									}else{
+										showVideoTransferError(2);
+										finished_execution = true;
+									}
+								}
+							}else if (dict_object.status == false){ // <-- for chunk transfer a response should always be true, cause it's an acknowledge that the chunk has been received. But ok. 
+								repetition_counter++;
+								if (repetition_counter < repetitionAmount){
+									// repeat 
+									if (transfer_task_active){
+										sendChunkChain();
+									}
+								}else{
+									showVideoTransferError(3);
+									finished_execution = true;
+								}
+							}
+						}else{
+							console.log("Received wrong dialog number.");
+							/*repetition_counter++;
+							if (repetition_counter < repetitionAmount){
+								// repeat 
+								if (transfer_task_active){
+									sendChunkChain();
+								}
+							}else{
+								showVideoTransferError(4);
+								finished_execution = true;
+							}*/
+						}
+					}catch(e){
+						console.log("Qualcosa durante trasmissione di chunk è andato storto.");
+						console.error(e.message);
+						finished_execution = true;
+					}
+				}
+			};
+
+			let message_body = 
+			{
+				credentials: { 
+		  			username: memorizedUserName,
+					password: memorizedUserPassword
+		  		},
+				transfer_video: {
+					chunk_number: chunk_counter,
+					chunk_amount: videoChunksList.length,
+					chunk_data: videoChunksList[chunk_counter],
+				},
+				dialog_number: current_dialog_number
+			};
+
+			if (chunk_counter == videoChunksList.length - 1){
+				message_body.transfer_video.end_chunk = true;
+				is_end_chunk = true;
+			}
+
+			socket_send_message(message_body);
+
+		}
+
+		try {
+            try {
+                videoLoadText.classList.remove('videoTextFadeOut');
+                videoLoadText.classList.add('videoTextFadeIn');
+            } catch (e) { }
+			sendChunkChain();
+		}catch(e){
+			console.log(`Sth happend during sedChunkChain():\n${e.message}`);
+			data_transmitted = false;
+		}
+
+		while (!finished_execution){
+			await sleepInBackground(200); // because JS is single-threaded, thread-blocking can only be achieved like this, by awaiting async contexts (.. which only works inside of async contexts .. deshalb ist auch sendVideoData() als async definiert) 
+		}
+		try {
+			videoLoadText.classList.remove('videoTextFadeIn');
+            videoLoadText.classList.add('videoTextFadeOut');
+		} catch (e) {}
+
+		return data_transmitted;
+	}
+
+		publishButtonElement.addEventListener('click', function () {
+			if (localStorage.getItem(loggedInKey) == 'true') {
+				// should put evth in an asyncTask, because sending the video is a blocking action and takes some time 
+				dispatchAsyncTask(
+					async () => {
+						var continueExecution = true;
+						if (currentStyle == styleVideo && !videoUploaded) {
+							document.getElementById('popupTitle').innerHTML = warningTitle;
+							document.getElementById('popupText').innerHTML = noVideoText;
+							showPopupWindow();
+							continueExecution = false;
+						} else if (!imageuploaded) {
+							document.getElementById('popupTitle').innerHTML = warningTitle;
+							document.getElementById('popupText').innerHTML = noFotoText;
+							showPopupWindow();
+							continueExecution = false;
+						}
+						if (continueExecution) {
+							continueExecution = !(localStorage.getItem(firstCreatePreRequisiteAutoFoundKey) === null);
+							if (!continueExecution) {
+								createPopup(publishNoPreRequNoticeTitle, publishNoPreRequNoticeContent);
+							}
+                        }
+						if (continueExecution) {
+							// maybe I should only send when the user is logged in .. so check for login state first. And if not logged in, show popup. 
+							// actually fade out publish button here 
+							if (currentStyle == styleVideo) {
+								continueExecution = await sendVideoData();
+							}
+						}
+						if (continueExecution) {
+							let current_dialog_number = generateRandomDialogNumber();
+
+							on_message_receive = function (data) {
+								publishButton.classList.remove('publishButtonFadeIOutStyle');
+								publishButton.classList.add('publishButtonFadeInStyle');
+								try {
+									dict_object = JSON.parse(data);
+									if (dict_object.dialog_number == current_dialog_number + 1) {
+										if (dict_object.status == true) {
+											let firstTimePublish = ((localStorage.getItem(firstTimePublishPassKey) === null) && !(localStorage.getItem(firstCreatePreRequisiteAutoFoundKey) === null));
+											if (firstTimePublish) {
+												createPopup(firstTimePublishTitle, firstTimePublishContent);
+												publishButtonPressedForFirstTime = true;
+											} else {
+                                                document.getElementById('popupTitle').innerHTML = newPassTitle;
+                                                document.getElementById('popupText').innerHTML = dict_object.message;//'Pass created.';
+                                                showPopupWindow();
+                                                dispatchAsyncTask(() => { window.location.href = "/" }, 1000, 0);
+											}
+										} else if (dict_object.status == false) {
+											document.getElementById('popupTitle').innerHTML = 'Error';
+											document.getElementById('popupText').innerHTML = 'Pass has not been created. Try again or try again later.';
+											console.log(String(dict_object));
+											showPopupWindow();
+										}
+									} else {
+										console.log("Received wrong dialog number.");
+									}
+								} catch (e) {
+									console.log("Qualcosa durante creazione è andato male.");
+									console.error(e.message);
+								}
+							};
+
+							var pass_price = 0.0;
+							try {
+								pass_price = parseFloat(parseInt(euroSlider.value, 10)) + parseFloat(parseInt(centSlider.value, 10)) / 100; // in euro 
+								// or should I do sth like  parseInt(centSlider.value, 10) ?
+								console.log(`pass price is: ${pass_price}`);
+							} catch (e) {
+								console.log(`EEEEEE  MA che CAZZO: ${e.message}`);
+							}
+
+							let passImage = document.getElementById('image');
+
+							let json_body = {
+								credentials: {
+									username: memorizedUserName,
+									password: memorizedUserPassword
+								},
+								create: {
+									ga: true,
+									va: true,
+									pre_requisites: preRequisitesList,
+									price: pass_price,
+									style: currentStyle,
+									layers: getCurrentColorPallet(),
+									title: titleInput.value,
+									image: currentImageBase64, // no trimming (so for ex, not just the base64 data), but the full string
+									img_settings: {
+										scale: parseFloat(passImage.style.width.replace('px', '')) / parseFloat(imageOriginalWidth),
+										translate_x: passImage.style.left,
+										translate_y: passImage.style.top
+									},
+								},
+								dialog_number: current_dialog_number
+							};
+							console.log(`current style: ${currentStyle}`);
+							console.log(`video style: ${styleVideo}`);
+							if (currentStyle == styleVideo) {
+								json_body.create.video_settings = {
+									scale: parseFloat(videoElement.style.width.replace('px', '')) / parseFloat(videoElement.videoWidth),
+									translate_x: videoElement.style.left,
+									translate_y: videoElement.style.top
+								}
+							}
+							socket_send_message(json_body);
+							publishButton.classList.remove('publishButtonFadeInStyle');
+							publishButton.classList.add('publishButtonFadeOutStyle');
+						}
+
+					}, 0, 0
+				);
+			} else {
+				createPopup(loginAlertTitle, loginAlertText);
+			}
+		});
+
+	function searchPassProceedure(){
+			let current_dialog_number = generateRandomDialogNumber();
+
+			on_message_receive = function(data){
+					try{
+						dict_object = JSON.parse(data);
+						if (dict_object.dialog_number == current_dialog_number + 1){
+							let found_passes = dict_object.pass_data;
+							console.log("Received pass data:\n" + JSON.stringify(found_passes));
+
+							let areaPreRequisiti = document.getElementById('areaPreRequisiti');
+							removeAllChildren(areaPreRequisiti);
+							for (var i = 0; i < found_passes.length; i++){
+								let pass_entry = found_passes[i];
+
+								var scaling = 1.0;
+								var trans_x = "0px";
+								var trans_y = "0px";
+								try{
+									scaling = pass_entry.img_settings.scale;
+									trans_x = String(pass_entry.img_settings.translate_x);
+									trans_y = String(pass_entry.img_settings.translate_y);
+								}
+								catch(e){
+									console.log(`Error reading image settings. ${e}`);
+								}
+								let passTitle = pass_entry.title;
+								areaPreRequisiti.appendChild(createScrollPaneImageContainer(pass_entry.pass_id, pass_entry.image, scaling, trans_x, trans_y, passTitle));
+							}
+						}else{
+							console.log("Received wrong dialog number.");
+						}
+					}catch(e){
+						console.log("Qualcosa durante interpretazione della risposta di ricerca è andato male.");
+						console.error(e.message);
+					}
+			};
+
+			var pass_price = 0.0;
+			try{
+				pass_price = Float(euroSlider.value) + Float(centSlider.value)/100; // in euro 
+				// or should I do sth like  parseInt(centSlider.value, 10) ?
+			}catch(e){}
+
+			socket_send_message(
+					{
+		  				credentials: { 
+		  					username: memorizedUserName,
+							password: memorizedUserPassword
+		  				},
+						search: {
+							source_pass:  searchFieldID.value, // pass id is only the one of the source pass 
+							title: searchField.value,
+						},
+						dialog_number: current_dialog_number
+					}
+			);
+	}
+
+	/*const waitBetweenSearchesTimeMillis = 1000; // purpose/absicht shines through 
+	console.log("defining vars");
+	var dispatchSearchOpen = true;
+	console.log(`erer ${dispatchSearchOpen}.`);
+	var scheduleLockSet = false;*/
+
+	async function waitoutPause(){
+		dispatchSearchOpen = false;
+		await sleepInBackground(waitBetweenSearchesTimeMillis);
+		dispatchSearchOpen = true;
+	}
+
+	async function makeSearchRequest(){ // works as a scheduler / dispatcher; will be called on input 
+		if (!scheduleLockSet){
+			if (!dispatchSearchOpen){
+				console.log(String(dispatchSearchOpen));
+				scheduleLockSet = true;
+			}
+			while (!dispatchSearchOpen){
+				await sleepInBackground(200);
+			}
+			waitoutPause();
+			console.log("Sudden after input."); // this wouldn't be sudden if waitoutPause() werent async -> test it out 
+			searchPassProceedure();
+			scheduleLockSet = false;
+		}
+	}
+
+	function createScrollPaneImageContainer(pass_id, imageSource, scaleFactor, trans_x_left, trans_y_top, passTitle) {
+		// Create the outermost div
+		let evenOuterDiv = document.createElement("div");
+		var outerDiv = document.createElement("div");
+		outerDiv.classList.add('areaPreRequisitiDiv');
+		outerDiv.style.position = "relative";
+
+		// image container div
+		var imgElementContainer = document.createElement("div");
+		imgElementContainer.classList.add('innerImageContainerStyle');
+		imgElementContainer.style.width = "100%";
+		imgElementContainer.style.height = "100%";
+		imgElementContainer.style.borderRadius = "50%";
+		imgElementContainer.style.overflow = "hidden";
+		imgElementContainer.style.position = "relative";
+
+		// Create the img element
+		var imgElement = document.createElement("img");
+		imgElement.id = "image";
+		imgElement.className = "innerImageStyle";
+		imgElement.src = imageSource;
+		imgElement.style.position = "absolute";
+		imgElement.style.left = trans_x_left;
+		imgElement.style.top = trans_y_top;
+		imgElement.style.width = "84.9226px";
+		imgElement.style.height = "56.1795px";
+		imgElement.style.opacity = "1";
+		imgElement.onload = function(){
+			try{
+				localScaleFactor = (outerDiv.offsetWidth / parseFloat(getComputedStyle(root).getPropertyValue('--imageDimensionReferenceInPixelUnits')));
+				scaleFactorTotal = localScaleFactor * scaleFactor;
+				imgElement.style.width = `${parseFloat(imgElement.naturalWidth)*scaleFactorTotal}px`;
+				imgElement.style.height = `${parseFloat(imgElement.naturalHeight)*scaleFactorTotal}px`;
+				imgElement.style.left = `${parseFloat(imgElement.style.left.replace('px', '')) * localScaleFactor}px`;
+				imgElement.style.top = `${parseFloat(imgElement.style.top.replace('px', '')) * localScaleFactor}px`;
+			}catch(e){
+				console.log(`Dimension conversion failed. ${e}`);
+			}
+		}
+
+		// Append the img element to the image container
+		imgElementContainer.appendChild(imgElement);
+		outerDiv.appendChild(imgElementContainer);
+
+		imgElementContainer.addEventListener('click', function(){
+			try{
+				currentlySelectedPassImageContainer.style.opacity = '0.99';
+			}catch(e){}
+			imgElementContainer.style.opacity = '0.7';
+			currentlySelectedPassImageContainer = imgElementContainer;
+			createScrollPaneImageContainerRemovable(pass_id, passTitle, imgElement);
+		});
+
+		let titleDescriptionDiv = document.createElement("div");
+		titleDescriptionDiv.classList.add('areaPreRequisitiDivBottomTextDiv');
+		titleDescriptionDiv.innerHTML = passTitle;
+
+		evenOuterDiv.appendChild(outerDiv);
+		evenOuterDiv.appendChild(titleDescriptionDiv);
+		return evenOuterDiv;
+	}
+
+	function createScrollPaneImageContainerRemovable(pass_id, passTitle, sourceImageElement) {
+		let areaPreRequisiti2 = document.getElementById('areaPreRequisiti2');
+		//let pass_id = sourceImageElement.src.replace(/\D/g, '');
+		if (!preRequisitesList.includes(pass_id)){
+			console.log("EEERRR   OPOPO");
+			console.log(pass_id);
+			// Create the outermost div
+			let evenOuterDiv = document.createElement("div");
+			var outerDiv = document.createElement("div");
+			outerDiv.classList.add('areaPreRequisitiDiv');
+			outerDiv.style.position = "relative";
+
+			// image container div
+			var imgElementContainer = document.createElement("div");
+			imgElementContainer.classList.add('innerImageContainerStyle');
+			imgElementContainer.style.width = "100%";
+			imgElementContainer.style.height = "100%";
+			imgElementContainer.style.borderRadius = "50%";
+			imgElementContainer.style.overflow = "hidden";
+			imgElementContainer.style.position = "relative";
+
+			// Create the img element
+			var imgElement = document.createElement("img");
+			imgElement.id = "image";
+			imgElement.className = "innerImageStyle";
+			imgElement.src = sourceImageElement.src;
+			imgElement.onload = function(){
+				imgElement.style.position = sourceImageElement.style.position;
+				imgElement.style.left = sourceImageElement.style.left;
+				imgElement.style.top = sourceImageElement.style.top;
+				imgElement.style.width = sourceImageElement.style.width;
+				imgElement.style.height = sourceImageElement.style.height;
+				imgElement.style.opacity = sourceImageElement.style.opacity;
+			}
+
+			preRequisitesList.push(pass_id);
+
+			// Append the img element to the image container
+			imgElementContainer.appendChild(imgElement);
+			outerDiv.appendChild(imgElementContainer);
+
+			// Create the first inner div with class "eliminareElemento"
+			var firstInnerDiv = document.createElement("div");
+			firstInnerDiv.className = "eliminareElemento";
+
+			// Create the second inner div with class "minusSign"
+			var secondInnerDiv = document.createElement("div");
+			secondInnerDiv.className = "minusSign";
+
+			firstInnerDiv.addEventListener('click', function(){
+				evenOuterDiv.classList.add('removePreRequisiteAnimationStyle');
+				dispatchAsyncTask(
+					function(){
+						evenOuterDiv.parentNode.removeChild(evenOuterDiv);
+					}, 
+					getComputedStyle(root).getPropertyValue('--removalDurationInMillis'), 
+					0
+				);
+				var indexToRemove = preRequisitesList.indexOf(pass_id);
+				if (indexToRemove !== -1) {
+					preRequisitesList.splice(indexToRemove, 1);
+				}
+			});
+
+			let titleDescriptionDiv = document.createElement("div");
+			titleDescriptionDiv.classList.add('areaPreRequisitiDivBottomTextDiv');
+			titleDescriptionDiv.innerHTML = passTitle;
+
+			// Append the second inner div to the first inner div
+			firstInnerDiv.appendChild(secondInnerDiv);
+
+			// Append the first inner div to the outer div
+			outerDiv.appendChild(firstInnerDiv);
+
+			evenOuterDiv.appendChild(outerDiv);
+			evenOuterDiv.appendChild(titleDescriptionDiv);
+
+			areaPreRequisiti2.appendChild(evenOuterDiv);
+		}
+	}
+
+	dispatchAsyncTask(
+		function(){
+			document.querySelectorAll('*').forEach(element => {
+				element.style.webkitTapHighlightColor = 'transparent';
+			});
+		},
+		1000,
+		0
+	);
+	
+    </script>
+    
+</body>
+</html>
+
+<!--
+I am not the creator of the entire art, most of it I just used from other creators.
+
+Copyright (c) 2023  - https://www.cssvg.co/Cool%20SVG%20Animations%20On%20Codepen/
+
+Permission is hereby granted, free of charge, to any person 
+obtaining a copy of this software and associated documentation 
+files (the "Software"), to deal in the Software without restriction,
+ including without limitation the rights to use, copy, modify, 
+merge, publish, distribute, sublicense, and/or sell copies of 
+the Software, and to permit persons to whom the Software is 
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall 
+be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, 
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES 
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND 
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT 
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, 
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, 
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER 
+DEALINGS IN THE SOFTWARE.
+
+-->

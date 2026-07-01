@@ -1,0 +1,1 @@
+https://www.geeksforgeeks.org/generate-qr-code-using-qrcode-in-python/

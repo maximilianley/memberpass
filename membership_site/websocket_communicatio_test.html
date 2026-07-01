@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+	
+	<style>
+	
+		body{
+			background-color: black;
+		}
+	
+	</style>
+	
+    </head>
+    <body>
+
+	
+	<script>
+		// Specify the WebSocket URL
+		//const socket = new WebSocket("ws://[2a02:8070:6388:8860:efe8:726c:5549:dc4d]:480");
+		const socket = new WebSocket("ws://torcik.dynv6.net:480");
+
+		// Event listener for when the connection is established
+		socket.addEventListener("open", (event) => {
+		  console.log("WebSocket connection opened");
+		  
+		  // Send a message to the server
+		  socket.send("Hello, server!");
+		});
+
+		// Event listener for incoming messages
+		socket.addEventListener("message", (event) => {
+		  console.log(`Server says: ${event.data}`);
+		  
+		  // You can add your logic to handle the received message here
+		});
+
+		// Event listener for when the connection is closed
+		socket.addEventListener("close", (event) => {
+		  console.log("WebSocket connection closed");
+		});
+
+		// Event listener for errors
+		socket.addEventListener("error", (event) => {
+		  console.error("WebSocket error:", event);
+		});
+
+	</script>
+	  
+    </body>
+</html>

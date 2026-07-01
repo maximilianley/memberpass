@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+	    <meta charset="UTF-8">
+	    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="theme-color" content="#574601">
+	    <link href='https://fonts.googleapis.com/css?family=Urbanist' rel='stylesheet'>
+	    <link href='https://fonts.googleapis.com/css?family=Roboto Mono' rel='stylesheet'>
+	    
+	    <style>
+	    	:root{
+				--descrizioneTitoloMisura: 25px;
+				--subTitoloMisura: 30px;
+				--font1: 'Urbanist';
+				--font2: 'Roboto Mono';
+				--color1: rgba(150, 120, 0, 1.0); /*rgba(200, 160, 0, 1.0);*/ /*rgba(150, 120, 0, 1.0);*/
+				--color2: purple;
+				--color3: rgba(225, 200, 100, 1.0);
+				--grigioStd: rgba(0, 0, 0, 0.4);
+				--fieldPercent: 85%;
+				--myRadius: 30px;
+			
+				--iconContainerWidth: 40px;
+				--iconContainerHeight: 40px;
+				--occhioFill: none;
+				--occhioFillLogin: none;
+
+				--popupButtonRadius: 30px;
+				--popupAnimationDurationMillis: 500;
+	    	}
+	    	
+	    	html{
+	    		min-height: 100%;
+	  		margin: 0;
+	  		padding: 0;
+	    	}
+	    
+		body {
+		    margin: 0;
+		    background: linear-gradient(to top left, #442200 0%, #221100 20%, black 100%);
+			background-color: #574601;
+		}
+		
+		header {
+			height: 0;
+		}
+
+		input:-webkit-autofill,
+		input:-webkit-autofill:hover, 
+		input:-webkit-autofill:focus, 
+		input:-webkit-autofill:active  {
+			transition: background-color 5000s;
+			-webkit-text-fill-color: lightgrey !important;
+		}
+		
+		#contenuto {
+			display: flex;
+			flex: 1;
+			flex-direction: column;
+			justify-content: central;
+		    	align-items: center;
+        	}
+        	
+        	#usernameField{}
+        	
+        	#usernameField::placeholder {
+		    opacity: 1;
+		    transition: opacity 0.8s ease-in-out;
+		}
+
+		#usernameField.input-active::placeholder {
+		    opacity: 0;
+		}
+		
+		#passwordField{}
+        	
+        	#passwordField::placeholder {
+		    opacity: 1;
+		    transition: opacity 0.8s ease-in-out;
+		}
+
+		#passwordField.input-active::placeholder {
+		    opacity: 0;
+		}
+		
+		#oldPasswordField{}
+        	
+        	#oldPasswordField::placeholder {
+		    opacity: 1;
+		    transition: opacity 0.8s ease-in-out;
+		}
+
+		#oldPasswordField.input-active::placeholder {
+		    opacity: 0;
+		}
+		
+		#newPasswordField{}
+        	
+        	#newPasswordField::placeholder {
+		    opacity: 1;
+		    transition: opacity 0.8s ease-in-out;
+		}
+
+		#newPasswordField.input-active::placeholder {
+		    opacity: 0;
+		}
+		
+		#newUsernameField{}
+        	
+        	#newUsernameField::placeholder {
+		    opacity: 1;
+		    transition: opacity 0.8s ease-in-out;
+		}
+
+		#newUsernameField.input-active::placeholder {
+		    opacity: 0;
+		}
+		
+		#emailField{}
+        	
+        	#emailField::placeholder {
+		    opacity: 1;
+		    transition: opacity 0.8s ease-in-out;
+		}
+
+		#emailField.input-active::placeholder {
+		    opacity: 0;
+		}
+		
+		#ibanField{}
+        	
+        	#ibanField::placeholder {
+		    opacity: 1;
+		    transition: opacity 0.8s ease-in-out;
+		}
+
+		#ibanField.input-active::placeholder {
+		    opacity: 0;
+		}
+		
+		#screenLogin{
+		}
+		
+		#screenLoggedin{
+		}
+		
+		.credButton{
+			transition: filter 0.3s;
+			-webkit-tap-highlight-color: transparent;
+		}
+		
+		.credButton:hover{
+			filter: brightness(150%);
+		}
+
+		.containerDiv{
+			position: relative;
+			width:100%;
+			display: flex;
+			flex: 1;
+			flex-direction: column;
+			justify-content: center;
+	    	align-items: center;
+		}
+
+		.infoIcon{
+			position: absolute;
+			/* margin-left: calc(var(--fieldPercent) - 3%); */
+			right: 21px;
+			top: -11px;
+			width: 12px;
+			height: 12px;
+			color: grey;
+			border: 1px solid grey;
+			border-radius: 50%;
+			background: none;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 10px;
+			font-family: var(--font1);
+			cursor: pointer;
+		}
+
+		.popup {
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4); /*puoi cambiare il colore di fondo come vuoi*/
+            display: none;
+        }
+
+	    @keyframes fadeInPopup{
+		    0%{
+			    opacity: 0.0;
+		    }
+		    100%{
+			    opacity: 1.0;
+		    }
+	    }
+
+		@keyframes fadeOutPopup{
+			0%{
+				opacity: 1.0;
+			}
+			100%{
+				opacity: 0.0;
+			}
+		}
+
+            .popup-content {
+                position: relative;
+                background-color: #140a00; /*#2f0640;*/
+                /*margin: 30% auto;*/
+                left: calc(50% - 120px);
+                top: calc(50% - 170px);
+                padding: 20px;
+                border-radius: var(--popupButtonRadius);
+                width: 200px;
+                height: 300px;
+            }
+
+		.popup-content.animate {
+			animation: fadeInPopup 0.5s ease 1;
+		}
+
+		.popup-content-fadeout {
+			animation: fadeOutPopup 0.5s ease 1;
+		}
+
+		.popup-content button {
+			position: absolute;
+			bottom: var(--popupButtonRadius);
+			right: var(--popupButtonRadius);
+			color: var(--color3);
+			font-size: 20px;
+			background: none;
+			font-family: 'Urbanist';
+			outline: none;
+			border: none;
+        }
+        .show {
+            display: block;
+        }
+
+		.popupScrollContainer{
+			width: 100%;
+			max-height: 250px;
+			overflow: auto;
+			display: flex;
+			flex-wrap: wrap;
+		}
+
+		.popupScrollContainer::-webkit-scrollbar {
+			width: 0;
+			height: 0;
+		}
+
+		.inputMoreStyle{
+			box-sizing: border-box;
+		}
+
+		 @keyframes ibanValidFlashAnimation{
+		    0%{
+			    color: lightgrey;
+		    }
+		    33%{
+			     color: #009900;
+		    }
+			66%{
+			     color: #009900;
+		    }
+			100%{
+			    color: lightgrey;
+		    }
+	    }
+
+		.ibanValidFlash {
+			animation: ibanValidFlashAnimation 1.0s linear 1;
+		}
+
+		@keyframes aquistiButtonFlashAnimation{
+		    0%{
+			    background: var(--color1);
+		    }
+		    6%{
+			     background: #0acf6c;
+		    }
+			12%{
+			    background: var(--color1);
+		    }
+			100%{
+			    background: var(--color1);
+		    }
+	    }
+
+		.aquistiButtonFlash {
+			animation: aquistiButtonFlashAnimation 10.0s ease-in-out infinite;
+		}
+
+		@keyframes controlloButtonFlashAnimation{
+		    0%{
+			    background: var(--color1);
+		    }
+		    6%{
+			     background: #FF0000;
+		    }
+			12%{
+			    background: var(--color1);
+		    }
+			100%{
+			    background: var(--color1);
+		    }
+	    }
+
+		.controlloButtonFlash {
+			animation: controlloButtonFlashAnimation 10.0s ease-in-out infinite;
+		}
+
+		@keyframes buttonFadeOut{
+		    0%{
+			    opacity: 1.0;
+		    }
+		    100%{
+			    opacity: 0.3;
+		    }
+	    }
+
+		@keyframes buttonFadeIn{
+		    0%{
+			    opacity: 0.3;
+		    }
+		    100%{
+			    opacity: 1.0;
+		    }
+	    }
+
+		.buttonFadeOutStyle{
+			animation: buttonFadeOut 0.5s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		.buttonFadeInStyle{
+			animation: buttonFadeIn 0.5s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		.showFadeOutStyle{
+			animation: showFadeOut 0.3s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		@keyframes showFadeOut{
+		    0%{
+			    opacity: 1.0;
+		    }
+		    100%{
+			    opacity: 0.0;
+		    }
+	    }
+		
+	    </style>
+	</head>
+	<body>
+	    <div id="contenuto">
+			<div id="goBackArrow" style="position: absolute; left: 10px; cursor: pointer;">
+				<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--color1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down" style="transform: rotate(90deg); margin-bottom: 0px; margin-top: 10px; -webkit-tap-highlight-color: transparent;">    
+					<line x1="12" y1="5" x2="12" y2="19" style="-webkit-tap-highlight-color: transparent;"></line>
+					<polyline points="19 12 12 19 5 12" style="-webkit-tap-highlight-color: transparent;"></polyline>    
+				</svg>
+			</div>
+	    	<div id="siteTitleText" style="font-size: 50px; color: var(--color1); font-family: var(--font1); margin-top: 70px; margin-bottom: 100px;">
+	    	Account
+	    	</div>
+	    	<div id="screenLogin" style="width: 100%;
+	    		display: flex;
+	    		display: none;
+			flex: 1;
+			flex-direction: column;
+			justify-content: central;
+		    	align-items: center;">
+		    	<input id="usernameField" class="inputMoreStyle" type="text" spellcheck="false" placeholder="username or eMail" oninput="usernameFieldInput()" style="
+		    	    width: var(--fieldPercent);
+			    height: 46px;
+			    border: none;
+			    outline: 0px solid rgba(0, 0, 0, 0.4);
+			    border: 3px solid var(--color1);
+			    border-radius: var(--myRadius);
+			    padding-left: 20px;
+			    font-size: var(--descrizioneTitoloMisura);
+			    font-family: var(--font1);
+			    background: none;
+			    color: lightgrey;
+			    margin-bottom: 10px;">
+			<input id="passwordField" class="inputMoreStyle" type="text" spellcheck="false" placeholder="password" autocomplete="off" oninput="passwordFieldInputLogin(event)" style="
+		    	    width: var(--fieldPercent);
+			    height: 46px;
+			    outline: 0px solid rgba(0, 0, 0, 0.4);
+			    border: 3px solid var(--color1);
+			    border-radius: var(--myRadius);
+			    padding-left: 20px;
+			    font-size: var(--descrizioneTitoloMisura);
+			    font-family: var(--font1);
+			    background: none;
+			    color: lightgrey;
+			    margin-bottom: 10px;">
+			    <div id="occhioLogin" onclick="showPasswordLogin()" style="
+					position: absolute;
+					/*left: 11px;*/
+					margin-left: calc(var(--fieldPercent) - 10%);
+					margin-top: 55px; /* keine gute L�sung, aber es funktioniert */
+					/* - 6% */
+					/*right: 10px;*/
+					margin-bottom: calc(6px + 6px);
+					width: var(--iconContainerWidth);
+					height: var(--iconContainerHeight);
+					border: 3px solid rgba(0, 0, 0, 0);
+					border-radius: var(--myRadius);
+					background: none;
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					cursor: pointer;">
+						<svg xmlns="http://www.w3.org/2000/svg" width="30px" height="30px" class="svg-icon" viewBox="0 0 20 20" style="margin-top: 4px; margin-right: 5px;">
+							<path fill="var(--occhioFillLogin)" d="M19.471,8.934L18.883,8.34c-2.096-2.14-4.707-4.804-8.903-4.804c-4.171,0-6.959,2.83-8.996,4.897L0.488,8.934c-0.307,0.307-0.307,0.803,0,1.109l0.401,0.403c2.052,2.072,4.862,4.909,9.091,4.909c4.25,0,6.88-2.666,8.988-4.807l0.503-0.506C19.778,9.737,19.778,9.241,19.471,8.934z
+							" stroke="#999"></path>
+							<!-- M9.98,13.787c-3.493,0-5.804-2.254-7.833-4.3C4.182,7.424,6.493,5.105,9.98,5.105c3.536,0,5.792,2.301,7.784,4.332l0.049,0.051C15.818,11.511,13.551,13.787,9.98,13.787z -->
+							<circle fill="black" cx="9.98" cy="9.446" r="2.629" stroke="#999"></circle>
+						</svg>
+				</div>
+			</input>
+			<button id="loginButt" class="credButton" style="
+		    	    width: var(--fieldPercent);
+			    height: 46px;
+			    border: none;
+			    border-radius: var(--myRadius);
+			    font-size: var(--descrizioneTitoloMisura);
+			    font-family: var(--font1);
+			    background: var(--color1);
+			    color: black;
+			    cursor: pointer;
+			    margin-bottom: 10px;">
+			    Login
+			</button>
+			<button id="registerButt" class="credButton" style="
+		    	    width: var(--fieldPercent);
+			    height: 46px;
+			    border: none;
+			    border-radius: var(--myRadius);
+			    font-size: var(--descrizioneTitoloMisura);
+			    font-family: var(--font1);
+			    background: var(--color1);
+			    color: black;
+			    cursor: pointer;
+			    margin-bottom: 10px;">
+			    Register
+			</button>
+		</div>
+		<div id="screenLoggedin" style="width: 100%;
+	    		display: flex;
+	    		display: flex;
+			flex: 1;
+			flex-direction: column;
+			justify-content: central;
+		    	align-items: center;">
+		    	<input id="oldPasswordField" class="inputMoreStyle" type="text" spellcheck="false" placeholder="current password" oninput="oldPasswordFieldInput()" style="
+		    	    width: var(--fieldPercent);
+			    height: 46px;
+			    border: none;
+			    outline: 0px solid rgba(0, 0, 0, 0.4);
+			    border: 3px solid var(--color1);
+			    border-radius: var(--myRadius);
+			    padding-left: 20px;
+			    font-size: var(--descrizioneTitoloMisura);
+			    font-family: var(--font1);
+			    background: none;
+			    color: lightgrey;
+			    margin-bottom: 10px;
+			    display: none;">
+			<div class="containerDiv">
+			<input id="newPasswordField" class="inputMoreStyle" type="text" spellcheck="false" placeholder="new password" autocomplete="off" oninput="passwordFieldInput(event)" style="
+		    	width: var(--fieldPercent);
+			    height: 46px;
+			    outline: none;/*0px solid rgba(0, 0, 0, 0.4);*/
+			    border: 3px solid var(--color1);
+			    border-radius: var(--myRadius);
+			    padding-left: 20px;
+			    font-size: var(--descrizioneTitoloMisura);
+			    font-family: var(--font1);
+			    background: none;
+			    color: lightgrey;
+			    margin-bottom: 10px;">
+			    <!--div style="position: absolute; color: red;">WWDDJKDJ</div-->
+			    <div id="occhio" onclick="showPassword()" style="
+					position: absolute;
+					/*left: 11px;*/
+					margin-left: calc(var(--fieldPercent) - 10%);
+					/* - 6% */
+					/*right: 10px;*/
+					margin-bottom: calc(6px + 6px);
+					width: var(--iconContainerWidth);
+					height: var(--iconContainerHeight);
+					border: 3px solid rgba(0, 0, 0, 0);
+					border-radius: var(--myRadius);
+					background: none;
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					cursor: pointer;">
+						<svg xmlns="http://www.w3.org/2000/svg" width="30px" height="30px" class="svg-icon" viewBox="0 0 20 20" style="margin-top: 4px; margin-right: 5px;">
+							<path fill="var(--occhioFill)" d="M19.471,8.934L18.883,8.34c-2.096-2.14-4.707-4.804-8.903-4.804c-4.171,0-6.959,2.83-8.996,4.897L0.488,8.934c-0.307,0.307-0.307,0.803,0,1.109l0.401,0.403c2.052,2.072,4.862,4.909,9.091,4.909c4.25,0,6.88-2.666,8.988-4.807l0.503-0.506C19.778,9.737,19.778,9.241,19.471,8.934z
+							" stroke="#999"></path>
+							<!-- M9.98,13.787c-3.493,0-5.804-2.254-7.833-4.3C4.182,7.424,6.493,5.105,9.98,5.105c3.536,0,5.792,2.301,7.784,4.332l0.049,0.051C15.818,11.511,13.551,13.787,9.98,13.787z -->
+							<circle fill="black" cx="9.98" cy="9.446" r="2.629" stroke="#999"></circle>
+						</svg>
+				</div>
+			</div>
+			<button id="changePasswordButt" class="credButton" style="
+		    	    width: var(--fieldPercent);
+			    height: 46px;
+			    border: none;
+			    border-radius: var(--myRadius);
+			    font-size: var(--descrizioneTitoloMisura);
+			    font-family: var(--font1);
+			    background: var(--color1);
+			    color: black;
+			    cursor: pointer;
+			    margin-bottom: 10px;">
+			    Change Password
+			</button>
+			<div style="width: 70%; height: 0px; margin-bottom: 50px; margin-top: 40px; background-color: var(--color1);"></div>
+			<input id="newUsernameField" class="inputMoreStyle" type="text" spellcheck="false" placeholder="new username" oninput="usernameFieldInput()" style="
+		    	    width: var(--fieldPercent);
+			    height: 46px;
+			    outline: 0px solid rgba(0, 0, 0, 0.4);
+			    border: 3px solid var(--color1);
+			    border-radius: var(--myRadius);
+			    padding-left: 20px;
+			    font-size: var(--descrizioneTitoloMisura);
+			    font-family: var(--font1);
+			    background: none;
+			    color: lightgrey;
+			    margin-bottom: 10px;">
+			<button id="changeUsernameButt" class="credButton" style="
+		    	    width: var(--fieldPercent);
+			    height: 46px;
+			    border: none;
+			    border-radius: var(--myRadius);
+			    font-size: var(--descrizioneTitoloMisura);
+			    font-family: var(--font1);
+			    background: var(--color1);
+			    color: black;
+			    cursor: pointer;
+			    margin-bottom: 10px;">
+			    Change Username
+			</button>
+			<div style="width: 70%; height: 0px; margin-bottom: 10px; margin-top: 40px; background-color: var(--color1);"></div>
+			<input id="emailField" class="inputMoreStyle" type="text" spellcheck="false" placeholder="eMail" oninput="usernameFieldInput()" style="
+		    	    width: var(--fieldPercent);
+			    height: 46px;
+			    border: none;
+			    outline: 0px solid rgba(0, 0, 0, 0.4);
+			    border: 3px solid var(--color1);
+			    border-radius: var(--myRadius);
+			    padding-left: 20px;
+			    font-size: var(--descrizioneTitoloMisura);
+			    font-family: var(--font1);
+			    background: none;
+			    color: lightgrey;
+			    margin-top: 40px;
+			    margin-bottom: 10px;">
+			<button id="emailButt" class="credButton" style="
+		    	    width: var(--fieldPercent);
+			    height: 46px;
+			    border: none;
+			    border-radius: var(--myRadius);
+			    font-size: var(--descrizioneTitoloMisura);
+			    font-family: var(--font1);
+			    background: var(--color1);
+			    color: black;
+			    cursor: pointer;
+			    margin-bottom: 10px;">
+			    Add e-Mail
+			</button>
+			<div style="width: 70%; height: 0px; margin-bottom: 50px; margin-top: 40px; background-color: var(--color1);"></div>
+			<div style="width: var(--fieldPercent); margin-left: 45px; margin-bottom: 0px;">
+				<div id="currentIBANText" style="font-size: 17px; color: grey; font-family: var(--font2);">
+				Current IBAN:
+				</div>
+			</div>
+			<div style="width: var(--fieldPercent); margin-left: 45px; margin-bottom: 10px;">
+				<div style="font-size: 17px; color: grey; font-family: var(--font2);">
+					<a>DE89 3704 0044 0532 0130 00</a>
+				</div>
+			</div>
+			<div class="containerDiv">
+				<input id="ibanField" class="inputMoreStyle" type="text" spellcheck="false" placeholder="new IBAN" style="
+					position: relative;
+		    		width: var(--fieldPercent);
+					height: 46px;
+					border: none;
+					outline: 0px solid rgba(0, 0, 0, 0.4);
+					border: 3px solid var(--color1);
+					border-radius: var(--myRadius);
+					padding-left: 20px;
+					font-size: 17px;
+					font-family: var(--font2);
+					background: none;
+					color: lightgrey;
+					margin-top: 0px;
+					margin-bottom: 10px;">
+					<!-- oninput="usernameFieldInput()" -->
+				<div id="ibanInfoIcon" class="infoIcon">
+					<b>i</b>
+				</div>
+			</div>
+			<button id="changeIBANButt" class="credButton" style="
+		    	    width: var(--fieldPercent);
+			    height: 46px;
+			    border: none;
+			    border-radius: var(--myRadius);
+			    font-size: var(--descrizioneTitoloMisura);
+			    font-family: var(--font1);
+			    background: var(--color1);
+			    color: black;
+			    cursor: pointer;
+			    margin-bottom: 10px;">
+			    Change IBAN
+			</button>
+			<div style="width: 70%; height: 0px; margin-bottom: 50px; margin-top: 40px; background-color: var(--color1);"></div>
+			<div class="containerDiv">
+				<button id="acquisitionsButt" class="credButton" style="
+		    			width: var(--fieldPercent);
+					height: 46px;
+					border: none;
+					border-radius: var(--myRadius);
+					font-size: var(--descrizioneTitoloMisura);
+					font-family: var(--font1);
+					background: var(--color1);
+					color: black;
+					cursor: pointer;
+					margin-bottom: 10px;">
+					Acquisitions
+				</button>
+				<div id="acquisitionsInfoIcon" class="infoIcon">
+					<b>i</b>
+				</div>
+			</div>
+			<div style="width: 70%; height: 0px; margin-bottom: 0px; margin-top: 0px; background-color: var(--color1);"></div>
+			<div class="containerDiv">
+				<button id="passControllButt" class="credButton" style="
+		    		width: var(--fieldPercent);
+					height: 46px;
+					border: none;
+					border-radius: var(--myRadius);
+					font-size: var(--descrizioneTitoloMisura);
+					font-family: var(--font1);
+					background: var(--color1);
+					color: black;
+					cursor: pointer;
+					margin-bottom: 10px;">
+					Pass Controll
+				</button>
+				<!--div id="acquisitionsInfoIcon" class="infoIcon">
+					<b>i</b>
+				</div-->
+			</div>
+			<div style="width: 70%; height: 0px; margin-bottom: 50px; margin-top: 40px; background-color: var(--color1);"></div>
+			<button id="languageButt" class="credButton" style="
+		    	    width: var(--fieldPercent);
+			    height: 46px;
+			    border: none;
+			    border-radius: var(--myRadius);
+			    font-size: var(--descrizioneTitoloMisura);
+			    font-family: var(--font1);
+			    background: var(--color1);
+			    color: black;
+			    cursor: pointer;
+			    margin-bottom: 10px;">
+			    Change Language
+			</button>
+			<div style="width: 70%; height: 0px; margin-bottom: 50px; margin-top: 40px; background-color: var(--color1);"></div>
+			<button id="logoutButt" class="credButton" style="
+		    	    width: var(--fieldPercent);
+			    height: 46px;
+			    border: none;
+			    border-radius: var(--myRadius);
+			    font-size: var(--descrizioneTitoloMisura);
+			    font-family: var(--font1);
+			    background: var(--color1);
+			    color: black;
+			    cursor: pointer;
+			    margin-bottom: 10px;">
+			    Logout
+			</button>
+		</div>
+		<div style="width: 70%; height: 0px; margin-bottom: 50px; margin-top: 40px; background-color: var(--color1);"></div>
+		<button id="doneButt" class="credButton" style="
+		    	width: var(--fieldPercent);
+			height: 46px;
+			border: none;
+		        border-radius: var(--myRadius);
+		        font-size: var(--descrizioneTitoloMisura);
+		        font-family: var(--font1);
+		        background: var(--color2);
+		        color: black;
+		        cursor: pointer;
+		        margin-bottom: 100px;">
+		        Done
+		</button>
+	    <div>
+
+		<div id="myPopup" class="popup">
+            <div class="popup-content">
+				<div id="popupScrollContainerDiv" class="popupScrollContainer">
+					<p id="popupTitle" style="color: var(--color3); font-size: 30px; font-family: 'Urbanist';">
+						  Popup Title!
+					</p>
+					<div style="width: 90%; height: 1px;"></div>
+					<p id="popupText" style="font-family: 'Urbanist'; color: var(--color3); font-size: 20px; margin: 0;">
+						This is a popup box! Leggi e chiudi quando hai finito.
+					</p>
+				</div>
+                <button id="closePopup">
+				      ok
+                </button>
+            </div>
+        </div>
+
+	</body>
+	<script src="/general_code.js"></script>
+	<!--script src="C:/Users/dietm/Documents/win11_elitebook_files/ideen/membership_site/general_code.js"></script-->
+	<script>
+		const root = document.documentElement;
+		
+		let windowWidth = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+		let windowWidthPercent = String(getComputedStyle(root).getPropertyValue('--fieldPercent'));
+		let sezioneWidth = (parseFloat(windowWidthPercent)/100) * windowWidth + 0*5*3;//3 is the margin thicknes in px// + 1*parseInt(String(getComputedStyle(root).getPropertyValue('--myRadius'))) - 0;
+
+		const screenLoginElement = document.getElementById('screenLogin');
+		const screenLoggedinElement = document.getElementById('screenLoggedin');
+
+		const loginButt = document.getElementById('loginButt');
+		loginButt.style.width = `${sezioneWidth}px`;
+		
+		const registerButt = document.getElementById('registerButt');
+		registerButt.style.width = `${sezioneWidth}px`;
+		
+		const changePasswordButt = document.getElementById('changePasswordButt');
+		changePasswordButt.style.width = `${sezioneWidth}px`;
+		
+		const changeUsernameButt = document.getElementById('changeUsernameButt');
+		changeUsernameButt.style.width = `${sezioneWidth}px`;
+		
+		const emailButt = document.getElementById('emailButt');
+		emailButt.style.width = `${sezioneWidth}px`;
+		
+		const logoutButt = document.getElementById('logoutButt');
+		logoutButt.style.width = `${sezioneWidth}px`;
+		
+		const changeIBANButt = document.getElementById('changeIBANButt');
+		changeIBANButt.style.width = `${sezioneWidth}px`;
+
+		var successTitle = "success";
+		var errorTitle = "error";
+		var serverTooLongToRespondText = "";
+		var serverTooLongToRespondTitle = "";
+
+		var ibanInfoText = "You need your IBAN i.o. to receive payments for each pass someone acquires from you. You may add an IBAN if you haven't added one before, or change it if you added one in the past.";
+		const ibanInfoIcon = document.getElementById('ibanInfoIcon');
+		ibanInfoIcon.addEventListener('click', function(){
+			document.getElementById('popupTitle').innerHTML = "IBAN";
+			document.getElementById('popupText').innerHTML = ibanInfoText;
+			showPopupWindow();
+		});
+
+		const acquisitionsButt = document.getElementById('acquisitionsButt');
+		acquisitionsButt.style.width = `${sezioneWidth}px`;
+		acquisitionsButt.addEventListener('click', function() {
+			localStorage.setItem(fromSettingsRedirectKey, redirectYes);
+  			window.location.href = "acquisitions_2.html";
+		});
+		acquisitionsButt.classList.add('aquistiButtonFlash');
+
+		const passControllButt = document.getElementById('passControllButt');
+		passControllButt.style.width = `${sezioneWidth}px`;
+		passControllButt.addEventListener('click', function() {
+			localStorage.setItem(fromSettingsRedirectKey, redirectYes);
+  			window.location.href = "pass_controll.html";
+		});
+		dispatchAsyncTask(()=>{
+			passControllButt.classList.add('controlloButtonFlash');
+		}, 700, 0);
+
+		goBackArrow.addEventListener('click', ()=>{
+			//window.location.href = "/";
+			let redirect = localStorage.getItem(fromMainRedirectKey);
+			if (redirect == redirectYes){
+				localStorage.setItem(fromMainRedirectKey, redirectNo);
+				window.history.back();
+			}else{
+				nullifyRedirects();
+				window.location.href = "/";
+			}
+		});
+
+		var acquisitionsInfoTitle = "Acquisitions";
+		var acquisitionsInfoText = "Manage payments for the passes you acquired.";
+		const acquisitionsInfoIcon = document.getElementById('acquisitionsInfoIcon');
+		acquisitionsInfoIcon.addEventListener('click', function(){
+			document.getElementById('popupTitle').innerHTML = acquisitionsInfoTitle;
+			document.getElementById('popupText').innerHTML = acquisitionsInfoText;
+			showPopupWindow();
+		});
+		
+		const languageButt = document.getElementById('languageButt');
+		languageButt.style.width = `${sezioneWidth}px`;
+		languageButt.addEventListener('click', function() {
+			localStorage.setItem(fromSettingsRedirectKey, redirectYes);
+  			window.location.href = "language.html";
+		});
+		
+		
+		
+		const doneButt = document.getElementById('doneButt');
+		doneButt.style.width = `${sezioneWidth}px`;
+		doneButt.addEventListener('click', function(){
+			//window.location.href = main_site_href;
+			let redirect = localStorage.getItem(fromMainRedirectKey);
+			if (redirect == redirectYes){
+				localStorage.setItem(fromMainRedirectKey, redirectNo);
+				window.history.back();
+			}else{
+				nullifyRedirects();
+				window.location.href = "/";
+			}
+		});
+		
+        function createPopup(title, content) {
+            document.getElementById('popupTitle').innerHTML = title;
+            document.getElementById('popupText').innerHTML = content;
+            showPopupWindow();
+		}
+
+
+		
+		function usernameFieldInput(){
+		    var inputElement = document.getElementById('usernameField');
+		    if (inputElement.value.length > 0) {
+			inputElement.classList.add('input-active');
+		    } else {
+			inputElement.classList.remove('input-active');
+		    }
+		    
+		    inputElement = document.getElementById('emailField');
+		    if (inputElement.value.length > 0) {
+			inputElement.classList.add('input-active');
+		    } else {
+			inputElement.classList.remove('input-active');
+		    }
+		    
+		    inputElement = document.getElementById('ibanField');
+		    if (inputElement.value.length > 0) {
+			inputElement.classList.add('input-active');
+		    } else {
+			inputElement.classList.remove('input-active');
+		    }
+		    
+		    inputElement = document.getElementById('newUsernameField');
+		    if (inputElement.value.length > 0) {
+			inputElement.classList.add('input-active');
+		    } else {
+			inputElement.classList.remove('input-active');
+		    }
+		}
+
+		var previousIBANfieldValue = "";
+		var ibanValid = false;
+		const ibanSize = 22;
+		const ibanEditField = document.getElementById('ibanField');
+        // Add event listener for input
+		ibanEditField.addEventListener("input", function() {
+            // Get the current value of the input field
+            var value = ibanEditField.value;
+            
+            // Remove all spaces from the current value
+            var valueWithoutSpaces = value.replace(/ /g, "");
+            
+            // Remove all non-alphanumeric characters from the current value
+            var valueWithoutSpecialChars = valueWithoutSpaces.replace(/\W/g, "");
+			valueWithoutSpecialChars = valueWithoutSpecialChars.toUpperCase();
+			
+			if (valueWithoutSpecialChars.length < 3){
+				console.log("TINY");
+				if (!isNaN(parseInt(valueWithoutSpecialChars.charAt(valueWithoutSpecialChars.length -1)))){
+					valueWithoutSpecialChars = valueWithoutSpecialChars.slice(0, valueWithoutSpecialChars.length - 1);
+				}
+			}else{
+				if (isNaN(parseInt(valueWithoutSpecialChars.charAt(valueWithoutSpecialChars.length -1)))){
+					valueWithoutSpecialChars = valueWithoutSpecialChars.slice(0, valueWithoutSpecialChars.length - 1);
+				}
+			}
+			if (valueWithoutSpecialChars.length > ibanSize){
+				valueWithoutSpecialChars = valueWithoutSpecialChars.slice(0, valueWithoutSpecialChars.length - 1);
+				ibanValid = true;
+			}else if (valueWithoutSpecialChars.length == ibanSize){
+				ibanValid = true;
+				//ibanEditField.style.color = "#00FF00";
+				ibanEditField.classList.remove('ibanValidFlash');
+				dispatchAsyncTask(()=>{ibanEditField.classList.add('ibanValidFlash');}, 100, 0);
+			}else{
+				ibanValid = false;
+				ibanEditField.style.color = "lightgrey";
+			}
+			
+			/*if (previousIBANfieldValue.length > value.length && previousIBANfieldValue.length > 0 && valueWithoutSpecialChars.length%4 == 0){
+				valueWithoutSpecialChars = valueWithoutSpecialChars.slice(0, -1);
+			}*/
+			
+			var formattedValue = "";
+			if (valueWithoutSpecialChars.length > 0){
+				// Add a space after every fourth character
+				formattedValue = valueWithoutSpecialChars.replace(/(.{4})/g, "$1 ");
+				//console.log(formattedValue.charAt(formattedValue.length - 1));
+				let last = formattedValue.charAt(formattedValue.length - 1);
+				if (last === ' '){
+					//console.log("TRUE");
+					//console.log(`${formattedValue} has ${formattedValue.length}`);
+					//console.log(`${formattedValue.slice(0, formattedValue.length - 1)} has ${formattedValue.slice(0, formattedValue.length - 1).length}`);
+					formattedValue = formattedValue.slice(0, formattedValue.length - 1);
+				}
+			}
+            
+            // Update the value of the input field
+            ibanEditField.value = formattedValue;
+			previousIBANfieldValue = formattedValue;
+        });
+
+		document.getElementById('newPasswordField').addEventListener('paste', function(event) {
+			event.preventDefault();
+		});
+		
+		var newTypedInPwd = ""
+		var hiddenText = "";
+		var showing = false;
+		
+		function passwordFieldInput(event){
+		    var inputElement = document.getElementById('passwordField');
+		    if (inputElement.value.length > 0) {
+			inputElement.classList.add('input-active');
+		    } else {
+			inputElement.classList.remove('input-active');
+		    }
+		    
+		    inputElement = document.getElementById('newPasswordField');
+		    if (inputElement.value.length > 0) {
+				inputElement.classList.add('input-active');
+				var inputValue = inputElement.value;
+		    	var lastChar = inputValue.slice(-1);
+		    	var cursorPosition = inputElement.selectionStart;
+		    	inputElement.value = newTypedInPwd;
+		    	//console.log(cursorPosition);
+		    	
+		    	if (event.inputType=='deleteContentForward' || event.inputType=='deleteContentBackward'){
+		    		//newTypedInPwd += lastChar;
+		    		//console.log("whatup");
+		    		inputElement.value = inputValue;
+		    		newTypedInPwd = newTypedInPwd.substring(0, cursorPosition) + newTypedInPwd.substring(cursorPosition+1);
+		    	}else{
+		    		//newTypedInPwd += lastChar;
+		    		lastChar = inputValue.slice(cursorPosition-1, cursorPosition);
+		    		let positionToInsert = cursorPosition-1;
+		    		newTypedInPwd = newTypedInPwd.substring(0, positionToInsert) + lastChar + newTypedInPwd.substring(positionToInsert);
+		    		//newTypedInPwd = inputValue
+		    		inputElement.value = newTypedInPwd;
+		    	}
+		    	
+		    	var maskedValue = '';
+				for (var i = 0; i <= inputValue.length - 1; i++) {
+				  maskedValue += '&#x25CF;';
+				}
+				
+				var dummyElement = document.createElement('div');
+    			dummyElement.innerHTML = maskedValue;
+    			hiddenText = dummyElement.innerText;
+    			if (showing){
+    				//inputElement.value = newTypedInPwd;
+    			}else{
+					inputElement.value = dummyElement.innerText;
+				}
+				
+				inputElement.setSelectionRange(cursorPosition, cursorPosition);
+		    	
+		    } else {
+				inputElement.classList.remove('input-active');
+				newTypedInPwd = "";
+				hiddenText = "";
+		    }
+		    
+		}
+		
+		function showPassword(){
+			inputElement = document.getElementById('newPasswordField');
+			var inputValue = inputElement.value;
+			
+			if (!showing){
+				//hiddenText = inputValue;
+				inputElement.value = newTypedInPwd;
+				showing = true;
+				root.style.setProperty('--occhioFill', '#999');
+			}else{
+				inputElement.value = hiddenText;
+				showing = false;
+				root.style.setProperty('--occhioFill', 'none');
+			}
+		}
+
+		document.getElementById('passwordField').addEventListener('paste', function(event) {
+			event.preventDefault();
+		});
+
+		var newTypedInPwd_forLogin = ""
+		var hiddenText_forLogin = "";
+		var showing_forLogin = false;
+
+		function passwordFieldInputLogin(event){
+		    
+		    inputElement = document.getElementById('passwordField');
+		    if (inputElement.value.length > 0) {
+				inputElement.classList.add('input-active');
+				var inputValue = inputElement.value;
+		    	var lastChar = inputValue.slice(-1);
+		    	var cursorPosition = inputElement.selectionStart;
+		    	inputElement.value = newTypedInPwd_forLogin;
+		    	//console.log(cursorPosition);
+		    	
+		    	if (event.inputType=='deleteContentForward' || event.inputType=='deleteContentBackward'){
+		    		inputElement.value = inputValue;
+		    		newTypedInPwd_forLogin = newTypedInPwd_forLogin.substring(0, cursorPosition) + newTypedInPwd_forLogin.substring(cursorPosition+1);
+		    	}else{
+		    		lastChar = inputValue.slice(cursorPosition-1, cursorPosition);
+		    		let positionToInsert = cursorPosition-1;
+		    		newTypedInPwd_forLogin = newTypedInPwd_forLogin.substring(0, positionToInsert) + lastChar + newTypedInPwd_forLogin.substring(positionToInsert);
+		    		inputElement.value = newTypedInPwd_forLogin;
+		    	}
+		    	
+		    	var maskedValue = '';
+				for (var i = 0; i <= inputValue.length - 1; i++) {
+				  maskedValue += '&#x25CF;';
+				}
+				
+				var dummyElement = document.createElement('div');
+    			dummyElement.innerHTML = maskedValue;
+    			hiddenText_forLogin = dummyElement.innerText;
+    			if (showing_forLogin){
+					
+    			}else{
+					inputElement.value = dummyElement.innerText;
+				}
+				
+				inputElement.setSelectionRange(cursorPosition, cursorPosition);
+		    	
+		    } else {
+				inputElement.classList.remove('input-active');
+				newTypedInPwd_forLogin = "";
+				hiddenText_forLogin = "";
+		    }
+		    
+		}
+
+		function showPasswordLogin(){
+			inputElement = document.getElementById('passwordField');
+			var inputValue = inputElement.value;
+			
+			if (!showing_forLogin){
+				inputElement.value = newTypedInPwd_forLogin;
+				showing_forLogin = true;
+				root.style.setProperty('--occhioFillLogin', '#999');
+			}else{
+				inputElement.value = hiddenText_forLogin;
+				showing_forLogin = false;
+				root.style.setProperty('--occhioFillLogin', 'none');
+			}
+		}
+		
+		function oldPasswordFieldInput(){
+		    var inputElement = document.getElementById('oldPasswordField');
+		    if (inputElement.value.length > 0) {
+			inputElement.classList.add('input-active');
+		    } else {
+			inputElement.classList.remove('input-active');
+		    }
+		}
+
+		const popupContentElement = document.querySelector('.popup-content');
+
+		function showPopupWindow(){
+			popupContentElement.classList.remove('popup-content-fadeout');
+			myPopup.classList.add("show");
+            popupScrollContainerDiv.scrollTop = 0;
+			popupContentElement.classList.toggle('animate');
+		}
+
+		function closePopupWindow(){
+			dispatchAsyncTask(
+				()=>{
+					myPopup.classList.remove("show");
+				},
+				parseInt(getComputedStyle(root).getPropertyValue('--popupAnimationDurationMillis')), 
+				0
+			);
+			dispatchAsyncTask(
+				()=>{
+					myPopup.classList.add('showFadeOutStyle');
+					dispatchAsyncTask(()=>{myPopup.classList.remove('showFadeOutStyle');}, 300, 0);
+				},
+				200, 
+				0
+			);
+			popupContentElement.classList.add('popup-content-fadeout');
+			popupContentElement.classList.toggle('animate');
+		}
+
+		closePopup.addEventListener("click", function () {
+			closePopupWindow();
+		});
+		window.addEventListener("click", function (event) {
+			if (event.target == myPopup) {
+				closePopupWindow();
+			}
+		});
+
+		var loginSuccessMessage = 'Login success';
+		var loginFailedMessage = 'Login failed';
+
+		var serverProblemMessageTitle = 'Problem';
+		var serverProblemMessageText = 'The server seems to be offline.';
+
+		const langItaliano = '1';
+		const langDeutsch = '2';
+		const langEnglish = '3';
+		const languagePreferenceKey = 'languageMPSite';
+		var currentLanguage = localStorage.getItem(languagePreferenceKey);
+
+        function setLanguage(language){
+
+			let newPasswordField = document.getElementById('newPasswordField');
+			let changePasswordButt = document.getElementById('changePasswordButt');
+			let newUsernameField = document.getElementById('newUsernameField');
+			let changeUsernameButt = document.getElementById('changeUsernameButt');
+			let emailButt = document.getElementById('emailButt');
+			let currentIBANText = document.getElementById('currentIBANText');
+			let ibanField = document.getElementById('ibanField');
+			let changeIBANButt = document.getElementById('changeIBANButt');
+			let acquisitionsButt = document.getElementById('acquisitionsButt');
+			let passControllButt = document.getElementById('passControllButt');
+			let languageButt = document.getElementById('languageButt');
+			let doneButt = document.getElementById('doneButt');
+			let siteTitleText = document.getElementById('siteTitleText');
+			let usernameField = document.getElementById('usernameField');
+			let registerButt = document.getElementById('registerButt');
+
+			if (language == langItaliano){
+				newPasswordField.placeholder = "nuova password";
+				changePasswordButt.innerHTML = 'cambia password';
+				newUsernameField.placeholder = 'nuovo nome';
+				changeUsernameButt.innerHTML = 'cambia nome';
+				emailButt.innerHTML = 'aggiungi e-Mail';
+				currentIBANText.innerHTML = 'IBAN corrente:';
+				ibanField.placeholder = "IBAN nuovo";
+				changeIBANButt.innerHTML = 'cambia IBAN';
+				ibanInfoText = "Sul conto associato con questo IBAN ricevi pagamenti dei Pass che altri aquistano da te. Qui puoi specificare un nuovo IBAN o attualizare l'IBAN corrente.";
+				acquisitionsButt.innerHTML = 'aquisti';
+				passControllButt.innerHTML = 'controllo pass';
+				acquisitionsInfoTitle = "Aquisti";
+				acquisitionsInfoText = "Gestisci i pagamenti per i Pass che hai aquistato.";
+				languageButt.innerHTML = 'cambiare lingua';
+				doneButt.innerHTML = 'finito';
+				siteTitleText.innerHTML = 'Profilo';
+				usernameField.placeholder = 'usuario'; //'usuario o eMail'; // lo implementi dopo 
+				registerButt.innerHTML = 'registrare';
+				loginSuccessMessage = 'Login successo.';
+				loginFailedMessage = 'Dati invalidi. Accertati che usuario / e-Mail e password sono corretti.';
+				serverProblemMessageTitle = 'Problema';
+				serverProblemMessageText = 'Il servitore non &eacute; online.';
+				successTitle = "Successo";
+				errorTitle = "Errore";
+				serverTooLongToRespondTitle = 'Servitore';
+				serverTooLongToRespondText = 'Il servitore impiegha troppo tempo per rispondere.<br><br>Perfavore riprovaci.';
+				document.title = 'Profilo';
+
+			}else if (language == langDeutsch){
+				newPasswordField.placeholder = "neues Passwort";
+				changePasswordButt.innerHTML = 'Passwort &auml;ndern';
+				newUsernameField.placeholder = 'neuer Benutzername';
+				changeUsernameButt.innerHTML = 'Name &auml;ndern';
+				emailButt.innerHTML = 'e-Mail hinzuf&uuml;gen';
+				currentIBANText.innerHTML = 'aktuelle IBAN:';
+				ibanField.placeholder = "neue IBAN";
+				changeIBANButt.innerHTML = 'IBAN &auml;ndern';
+				ibanInfoText = "Auf das Konto deiner IBAN erh&auml;ltst du Zahlungen der P&auml;sse die andere von dir kaufen. Du kannst hier eine neue IBAN erstmalig setzen oder deine IBAN aktualisieren.";
+				acquisitionsButt.innerHTML = 'erworbene P&auml;sse';
+				passControllButt.innerHTML = 'Kontroll&uuml;bersicht';
+				acquisitionsInfoTitle = "Erworbene P&auml;sse";
+				acquisitionsInfoText = "Verwalte ausstehende Zahlungen f&uuml;r P&auml;sse die du erworben hast.";
+				languageButt.innerHTML = 'Sprache wechseln';
+				doneButt.innerHTML = 'Fertig';
+				siteTitleText.innerHTML = 'Konto';
+				usernameField.placeholder = 'Benutzername'; //'Benutzername / eMail';
+				registerButt.innerHTML = 'Registrieren';
+				loginSuccessMessage = 'Login erfolgreich.';
+				loginFailedMessage = 'Logindaten ung&uuml;ltig. Vergewissere dich, dass Benutzername / e-Mail und Passwort korrekt sind.';
+				serverProblemMessageTitle = 'Problem';
+				serverProblemMessageText = 'Der Server ist offline.';
+				successTitle = "Erfolg";
+				errorTitle = "Fehler";
+				serverTooLongToRespondTitle = 'Server';
+				serverTooLongToRespondText = 'Der Server braucht zu lange zum Antworten.<br><br>Bitte probiers nochmal.';
+				document.title = 'Konto';
+
+			}else if (language == langEnglish){
+				newPasswordField.placeholder = "new password";
+				changePasswordButt.innerHTML = 'Change Password';
+				newUsernameField.placeholder = 'new username';
+				changeUsernameButt.innerHTML = 'Change Username';
+				emailButt.innerHTML = 'Add e-Mail';
+				currentIBANText.innerHTML = 'current IBAN:';
+				ibanField.placeholder = "new IBAN";
+				changeIBANButt.innerHTML = 'change IBAN';
+				ibanInfoText = "You need your IBAN i.o. to receive payments for each pass someone acquires from you. You may add an IBAN if you haven't added one before, or change it if you added one in the past.";
+				acquisitionsButt.innerHTML = 'Acquisitions';
+				acquisitionsInfoTitle = "Acquisitions";
+				passControllButt.innerHTML = 'Pass Control';
+				acquisitionsInfoText = "Manage payments for the passes you acquired.";
+				languageButt.innerHTML = 'Change Language';
+				doneButt.innerHTML = 'Done';
+				siteTitleText.innerHTML = 'Account';
+				usernameField.placeholder = 'username'; // 'username or eMail';
+				registerButt.innerHTML = 'Register';
+				loginSuccessMessage = 'Login success.';
+				loginFailedMessage = 'Credentials invalid. Make sure username / e-Mail and password are correct.';
+				serverProblemMessageTitle = 'Problem';
+				serverProblemMessageText = 'The server seems to be offline.';
+				successTitle = "Success";
+				errorTitle = "Error";
+				serverTooLongToRespondTitle = 'Server';
+				serverTooLongToRespondText = 'The server took too long to respond.<br><br>Please try again.';
+				document.title = 'Account';
+
+			}else{
+				newPasswordField.placeholder = "new password";
+				changePasswordButt.innerHTML = 'Change Password';
+				newUsernameField.placeholder = 'new username';
+				changeUsernameButt.innerHTML = 'Change Username';
+				emailButt.innerHTML = 'Add e-Mail';
+				currentIBANText.innerHTML = 'current IBAN:';
+				ibanField.placeholder = "new IBAN";
+				changeIBANButt.innerHTML = 'change IBAN';
+				ibanInfoText = "You need your IBAN i.o. to receive payments for each pass someone acquires from you. You may add an IBAN if you haven't added one before, or change it if you added one in the past.";
+				acquisitionsButt.innerHTML = 'Acquisitions';
+				acquisitionsInfoTitle = "Acquisitions";
+				passControllButt.innerHTML = 'Pass Control';
+				acquisitionsInfoText = "Manage payments for the passes you acquired.";
+				languageButt.innerHTML = 'Change Language';
+				doneButt.innerHTML = 'Done';
+				siteTitleText.innerHTML = 'Account';
+				usernameField.placeholder = 'username'; // 'username or eMail';
+				registerButt.innerHTML = 'Register';
+				loginSuccessMessage = 'Login success.';
+				loginFailedMessage = 'Credentials invalid. Make sure username / e-Mail and password are correct.';
+				serverProblemMessageTitle = 'Problem';
+				serverProblemMessageText = 'The server seems to be offline.';
+				successTitle = "Success";
+				errorTitle = "Error";
+				serverTooLongToRespondTitle = 'Server';
+				serverTooLongToRespondText = 'The server took too long to respond.<br><br>Please try again.';
+				document.title = 'Account';
+
+			}
+		}
+
+		function setLanguageAuto(){
+			setLanguage(currentLanguage);
+		}
+
+		setLanguage(currentLanguage);
+
+		// socket communication
+
+		screenLoginElement.style.display = 'flex';
+		screenLoggedinElement.style.display = 'none';
+
+		// const loggedInKey = 'loggedInMPSite';
+		var savedUsername = localStorage.getItem(savedUsernameKey); 
+		var savedPassword = localStorage.getItem(savedPasswordKey);
+		if (localStorage.getItem(loggedInKey) === null){
+			localStorage.setItem(loggedInKey, false);
+		}
+
+		var keep_trying = true;
+		async function attemptLogin(){
+			while (keep_trying){
+				console.log("sending message");
+				let current_dialog_number = generateRandomDialogNumber();
+				on_message_receive = function(data){
+					try{
+						dict_object = JSON.parse(data);
+						if (dict_object.dialog_number == current_dialog_number + 1){
+							if (dict_object.status == true){
+								localStorage.setItem(loggedInKey, true);
+								screenLoginElement.style.display = 'none';
+								screenLoggedinElement.style.display = 'flex';
+								console.log(dict_object.message);
+								keep_trying = false;
+							}else if (dict_object.status == false){
+								console.log(dict_object.message);
+								keep_trying = false;
+							}
+						}else{
+							console.log("Received wrong dialog number.");
+						}
+					}catch(e){
+						console.log("Qualcosa � andato male.");
+						console.error(e.message);
+					}
+				};
+				socket_send_message(
+					{
+		  				credentials: {
+		  					password: savedPassword,
+		  					username: savedUsername
+		  				},
+						dialog_number: current_dialog_number
+					}
+				);
+				console.log("savedPassword "+savedPassword);
+				await sleepInBackground(3000);
+			}
+		}
+
+		establishSocketConnection();
+		if (localStorage.getItem(loggedInKey) == String(true)){
+			screenLoginElement.style.display = 'none';
+			screenLoggedinElement.style.display = 'flex';
+			keep_trying = false;
+		}else if ((savedUsername === null) && (savedPassword === null)){
+			console.log("No credentials saved yet.");
+			keep_trying = false;
+		}else{
+			attemptLogin();
+		}
+
+		var writtenUserName = "";
+		var writtenUserPassword = "";
+		let usernameFieldElement = document.getElementById('usernameField');
+		let passwordFieldElement = document.getElementById('passwordField');
+		function readCredentialData(){
+			writtenUserName = usernameFieldElement.value;
+			writtenUserPassword = newTypedInPwd_forLogin; //passwordFieldElement.value;
+		}
+
+		let loginButtElement = document.getElementById('loginButt');
+		let registerButtElement = document.getElementById('registerButt');
+		let logoutButtElement = document.getElementById('logoutButt');
+		let waitForResponseTimeoutMillis = 3000;
+		var timeoutTimerRunning = false;
+		var throwTimeout = false;
+
+		async function runTimeoutAction(){
+			if (!timeoutTimerRunning){
+				timeoutTimerRunning = true;
+				throwTimeout = true;
+				await sleepInBackground(waitForResponseTimeoutMillis);
+				if (throwTimeout){
+					document.getElementById('popupTitle').innerHTML = serverProblemMessageTitle;
+					document.getElementById('popupText').innerHTML = serverProblemMessageText;
+					showPopupWindow();
+					throwTimeout = false;
+				}
+				timeoutTimerRunning = false;
+			}
+		}
+
+		loginButtElement.addEventListener('click', function(){
+			readCredentialData();
+			let current_dialog_number = generateRandomDialogNumber();
+			runTimeoutAction();
+
+			on_message_receive = function(data){
+					throwTimeout = false
+					try{
+						dict_object = JSON.parse(data);
+						if (dict_object.dialog_number == current_dialog_number + 1){
+							if (dict_object.status == true){
+								localStorage.setItem(savedUsernameKey, writtenUserName);
+								localStorage.setItem(savedPasswordKey, writtenUserPassword);
+								updateMemorizedUserCredentials();
+								localStorage.setItem(loggedInKey, true);
+								screenLoginElement.style.display = 'none';
+								screenLoggedinElement.style.display = 'flex';
+								document.getElementById('popupTitle').innerHTML = 'Login';
+								document.getElementById('popupText').innerHTML = loginSuccessMessage;
+								showPopupWindow();
+							}else if (dict_object.status == false){
+								document.getElementById('popupTitle').innerHTML = 'Login';
+								document.getElementById('popupText').innerHTML = loginFailedMessage;
+								showPopupWindow();
+							}
+						}else{
+							console.log("Received wrong dialog number.");
+						}
+					}catch(e){
+						console.log("Qualcosa durante login � andato storto.");
+						console.error(e.message);
+					}
+			};
+
+			socket_send_message(
+				{
+					credentials: {
+						password: writtenUserPassword,
+						username: writtenUserName
+					},
+					dialog_number: current_dialog_number
+				}
+			);
+
+		});
+
+		registerButtElement.addEventListener('click', function(){
+			readCredentialData();
+			let current_dialog_number = generateRandomDialogNumber();
+			//runTimeoutAction();
+
+			on_message_receive = function(data){
+					throwTimeout = false;
+					try{
+						dict_object = JSON.parse(data);
+						if (dict_object.dialog_number == current_dialog_number + 1){
+							if (dict_object.status == true){
+								localStorage.setItem(savedUsernameKey, writtenUserName);
+								localStorage.setItem(savedPasswordKey, writtenUserPassword);
+								updateMemorizedUserCredentials();
+								localStorage.setItem(loggedInKey, true);
+								screenLoginElement.style.display = 'none';
+								screenLoggedinElement.style.display = 'flex';
+								document.getElementById('popupTitle').innerHTML = 'Register';
+								document.getElementById('popupText').innerHTML = dict_object.message;
+								showPopupWindow();
+								dispatchAsyncTask(
+									() => {
+										if (localStorage.getItem(firstTimeLandingLoginKey) === null) {
+                                            window.location.href = "/";
+                                        }
+									}, 3000, 0
+								);
+							}else if (dict_object.status == false){
+								document.getElementById('popupTitle').innerHTML = 'Register';
+								document.getElementById('popupText').innerHTML = dict_object.message;
+								showPopupWindow();
+							}
+						}else{
+							console.log("Received wrong dialog number.");
+						}
+					}catch(e){
+						console.log("Qualcosa durante login � andato male.");
+						console.error(e.message);
+					}
+			};
+
+			if (writtenUserName.length > 0) {
+                runTimeoutAction();
+				// I could easily implement to recognize whether user has written username, email-address, or user id, and then login with each respective attribute (specified in the JSON to be sent) 
+				socket_send_message(
+					{
+						registration: {
+							password: writtenUserPassword,
+							username: writtenUserName
+						},
+						dialog_number: current_dialog_number
+					}
+				);
+			} else {
+                document.getElementById('popupTitle').innerHTML = 'Warning';
+                document.getElementById('popupText').innerHTML = 'The username can&apos;t be empty.';
+                showPopupWindow();
+			}
+		});
+
+		function fadeOutButton(button_element){
+			try{
+				button_element.classList.remove('buttonFadeInStyle');
+				button_element.classList.add('buttonFadeOutStyle');
+			}catch{}
+		}
+
+		function fadeInButton(button_element){
+			try{
+				button_element.classList.remove('buttonFadeOutStyle');
+				button_element.classList.add('buttonFadeInStyle');
+			}catch{}
+		}
+
+		changePasswordButt.addEventListener('click', ()=>{
+
+			changePasswordButt.classList.remove('buttonFadeInStyle');
+			changePasswordButt.classList.add('buttonFadeOutStyle');
+
+			let current_dialog_number = generateRandomDialogNumber();
+
+			on_message_receive = function(data){
+				try{
+					changePasswordButt.classList.remove('buttonFadeOutStyle');
+					changePasswordButt.classList.add('buttonFadeInStyle');
+
+					dict_object = JSON.parse(data);
+					if (dict_object.dialog_number == current_dialog_number + 1){
+						console.log("Received change passwordt response:\n" + JSON.stringify(dict_object));
+						if (dict_object.status == true){
+
+							localStorage.setItem(savedPasswordKey, newTypedInPwd);
+							memorizedUserPassword = localStorage.getItem(savedPasswordKey);
+
+							document.getElementById('popupTitle').innerHTML = successTitle;
+							document.getElementById('popupText').innerHTML = dict_object.message;
+							showPopupWindow();
+						}else if (dict_object.status == false){
+							document.getElementById('popupTitle').innerHTML = errorTitle;
+							document.getElementById('popupText').innerHTML = dict_object.message;
+							showPopupWindow();
+						}
+					}else{
+						console.log("Received wrong dialog number.");
+					}
+				}catch(e){
+					console.log("Qualcosa durante richiesta di attualizzazione di password � andato storto.");
+					console.error(e.message);
+				}
+			};
+
+			on_receive_timeout = function(){
+				paypalButton.classList.remove('buttonFadeOutStyle');
+				paypalButton.classList.add('buttonFadeInStyle');
+				document.getElementById('popupTitle').innerHTML = serverTooLongToRespondTitle;
+				document.getElementById('popupText').innerHTML = serverTooLongToRespondText;
+				showPopupWindow();
+			};
+
+			socket_send_message_with_timeout(// finish, actually implement this funtion 
+				{
+		  			credentials: { 
+		  				username: memorizedUserName,
+						password: memorizedUserPassword
+		  			},
+					set_password: {
+						password: newTypedInPwd
+					},
+					dialog_number: current_dialog_number
+				},
+				5000 // 5s 
+			);
+		});
+
+		changeUsernameButt.addEventListener('click', ()=>{
+
+			fadeOutButton(changeUsernameButt);
+			let typedUsername = newUsernameField.value;
+
+			let current_dialog_number = generateRandomDialogNumber();
+
+			on_message_receive = function(data){
+				try{
+					fadeInButton(changeUsernameButt);
+
+					dict_object = JSON.parse(data);
+					if (dict_object.dialog_number == current_dialog_number + 1){
+						console.log("Received change username response:\n" + JSON.stringify(dict_object));
+						if (dict_object.status == true){
+
+							localStorage.setItem(savedUsernameKey, typedUsername);
+							memorizedUserPassword = localStorage.getItem(savedUsernameKey);
+
+							document.getElementById('popupTitle').innerHTML = successTitle;
+							document.getElementById('popupText').innerHTML = dict_object.message;
+							showPopupWindow();
+						}else if (dict_object.status == false){
+							document.getElementById('popupTitle').innerHTML = errorTitle;
+							document.getElementById('popupText').innerHTML = dict_object.message;
+							showPopupWindow();
+						}
+					}else{
+						console.log("Received wrong dialog number.");
+					}
+				}catch(e){
+					console.log("Qualcosa durante richiesta di attualizzazione di nome di usuario � andato storto.");
+					console.error(e.message);
+				}
+			};
+
+			on_receive_timeout = function(){
+				fadeInButton(changeUsernameButt);
+				document.getElementById('popupTitle').innerHTML = serverTooLongToRespondTitle;
+				document.getElementById('popupText').innerHTML = serverTooLongToRespondText;
+				showPopupWindow();
+			};
+
+			socket_send_message_with_timeout(// finish, actually implement this funtion 
+				{
+		  			credentials: { 
+		  				username: memorizedUserName,
+						password: memorizedUserPassword
+		  			},
+					set_username: {
+						username: typedUsername
+					},
+					dialog_number: current_dialog_number
+				},
+				5000 // 5s 
+			);
+		});
+
+		emailButt.addEventListener('click', ()=>{
+
+			fadeOutButton(emailButt);
+			let typedEmail = emailField.value;
+
+			let current_dialog_number = generateRandomDialogNumber();
+
+			on_message_receive = function(data){
+				try{
+					fadeInButton(emailButt);
+
+					dict_object = JSON.parse(data);
+					if (dict_object.dialog_number == current_dialog_number + 1){
+						console.log("Received change username response:\n" + JSON.stringify(dict_object));
+						if (dict_object.status == true){
+							document.getElementById('popupTitle').innerHTML = successTitle;
+							document.getElementById('popupText').innerHTML = dict_object.message;
+							showPopupWindow();
+						}else if (dict_object.status == false){
+							document.getElementById('popupTitle').innerHTML = errorTitle;
+							document.getElementById('popupText').innerHTML = dict_object.message;
+							showPopupWindow();
+						}
+					}else{
+						console.log("Received wrong dialog number.");
+					}
+				}catch(e){
+					console.log("Qualcosa durante richiesta di attualizzazione del'email � andato storto.");
+					console.error(e.message);
+				}
+			};
+
+			on_receive_timeout = function(){
+				fadeInButton(emailButt);
+				document.getElementById('popupTitle').innerHTML = serverTooLongToRespondTitle;
+				document.getElementById('popupText').innerHTML = serverTooLongToRespondText;
+				showPopupWindow();
+			};
+
+			socket_send_message_with_timeout(// finish, actually implement this funtion 
+				{
+		  			credentials: { 
+		  				username: memorizedUserName,
+						password: memorizedUserPassword
+		  			},
+					set_email: {
+						email_address: typedEmail
+					},
+					dialog_number: current_dialog_number
+				},
+				5000 // 5s 
+			);
+		});
+
+		changeIBANButt.addEventListener('click', ()=>{
+
+			fadeOutButton(changeIBANButt);
+			let typedIBAN = ibanField.value;
+
+			let current_dialog_number = generateRandomDialogNumber();
+
+			on_message_receive = function(data){
+				try{
+					fadeInButton(changeIBANButt);
+
+					dict_object = JSON.parse(data);
+					if (dict_object.dialog_number == current_dialog_number + 1){
+						console.log("Received change IBAN response:\n" + JSON.stringify(dict_object));
+						if (dict_object.status == true){
+							document.getElementById('popupTitle').innerHTML = successTitle;
+							document.getElementById('popupText').innerHTML = dict_object.message;
+							showPopupWindow();
+						}else if (dict_object.status == false){
+							document.getElementById('popupTitle').innerHTML = errorTitle;
+							document.getElementById('popupText').innerHTML = dict_object.message;
+							showPopupWindow();
+						}
+					}else{
+						console.log("Received wrong dialog number.");
+					}
+				}catch(e){
+					console.log("Qualcosa durante richiesta di attualizzazione del'IBAN � andato storto.");
+					console.error(e.message);
+				}
+			};
+
+			on_receive_timeout = function(){
+				fadeInButton(changeIBANButt);
+				document.getElementById('popupTitle').innerHTML = serverTooLongToRespondTitle;
+				document.getElementById('popupText').innerHTML = serverTooLongToRespondText;
+				showPopupWindow();
+			};
+
+			socket_send_message_with_timeout(// finish, actually implement this funtion 
+				{
+		  			credentials: { 
+		  				username: memorizedUserName,
+						password: memorizedUserPassword
+		  			},
+					set_iban: {
+						iban: typedIBAN
+					},
+					dialog_number: current_dialog_number
+				},
+				5000 // 5s 
+			);
+		});
+
+		logoutButt.addEventListener('click', function(){
+			localStorage.setItem(savedUsernameKey, "");
+			localStorage.setItem(savedPasswordKey, "");
+			localStorage.setItem(loggedInKey, false);
+			screenLoginElement.style.display = 'flex';
+			screenLoggedinElement.style.display = 'none';
+		});
+
+	</script>
+</html>
+

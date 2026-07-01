@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Div Animation Example</title>
+    <style>
+        /* Define initial styles for the div */
+        .animated-div {
+            width: 100px;
+            height: 100px;
+            background-color: blue;
+            opacity: 0.3;
+            transition: all 0.5s ease; /* Apply transition to all properties over 0.5 seconds with ease timing function */
+        }
+
+        /* Define styles for the div when it is animated */
+        .animated-div.animate {
+            transform: scale(1.5); /* For example, scale the div to 1.5 times its size */
+            background-color: red;  /* Change the background color */
+            opacity: 1.0;
+        }
+    </style>
+</head>
+<body>
+
+    <button onclick="animateDiv()">Animate</button>
+    <div class="animated-div"></div>
+
+    <script>
+        function animateDiv() {
+            // Toggle the 'animate' class to trigger the animation
+            const divElement = document.querySelector('.animated-div');
+            divElement.classList.toggle('animate');
+        }
+    </script>
+
+</body>
+</html>

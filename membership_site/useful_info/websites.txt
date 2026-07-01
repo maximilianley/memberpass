@@ -1,0 +1,12 @@
+tools for development:
+
+1) Accessing the router: fritz.box, oder die IP-Adresse des 'Default Gateway' die mit dem Aufruf von 'ipconfig' im terminal abgelesen warden kann
+2) Verwaltung eigene DNS/Domänen: https://dynv6.com/
+3) Port testing, DNS to IP resolver, etc.: 
+	- http://www.ipv6scanner.com/cgi-bin/main.py
+	- https://dnschecker.org/port-scanner.php?query=100.73.231.1
+	- https://www.iplocation.net/ip-lookup
+	- https://www.whatismyip.com/dns-lookup/
+4) svg art design: https://boxy-svg.com/
+
+

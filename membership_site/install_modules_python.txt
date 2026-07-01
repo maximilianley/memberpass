@@ -1,0 +1,14 @@
+how to install a missing module directly from the IDLE shell, ohne nerviges runterladen von python modulen und Einrichten von PATH Variablen ...
+
+>>> from pip._internal import main as _pip_main
+>>> _pip_main(["install", "<module_name>"])
+
+.. z.B. habe ich mit "_pip_main(["install", "qrcode"])" das qrcode-Modul für die Generierung von qr-codes installiert 
+
+
+
+fonte:
+https://stackoverflow.com/questions/34989626/run-pip-in-python-idle
+
+
+

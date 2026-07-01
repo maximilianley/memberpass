@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+	    <meta charset="UTF-8">
+	    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Acquisitions</title>
+	    <link href='https://fonts.googleapis.com/css?family=Urbanist' rel='stylesheet'>
+	    <link href='https://fonts.googleapis.com/css?family=Roboto Mono' rel='stylesheet'>
+	    
+	    <style>
+	    	:root{
+				--descrizioneTitoloMisura: 25px;
+				--itemScritta2: 15px;
+				--subTitoloMisura: 30px;
+				--kleinerDurchmesser: 30px;
+				--optionDurchmesser: 20px;
+				--font1: 'Urbanist';
+				--font2: 'Roboto Mono';
+				--color1: #0acf6c;
+				--color1piuScuro: #056436; /*#034324;*/
+				--color2: purple;
+				--color3: #3aff9c; /*var(--color1);*/
+				--spaceMargin: 10px;
+				--grigioStd: rgba(0, 0, 0, 0.4);
+				--fieldPercent: 85%;
+				--myRadius: 30px;
+			
+				--iconContainerWidth: 40px;
+				--iconContainerHeight: 40px;
+				--occhioFill: none;
+
+				--subContainerTextFadePoint: 30%;/*85%;*/
+				--popupButtonRadius: 30px;
+				--referenceWidth: 97%;
+
+				--groupingOptionOpacity: 0.3;
+				--popupButtonRadius: 30px;
+	    	}
+	    	
+	    	html{
+	    		min-height: 100%;
+	  		margin: 0;
+	  		padding: 0;
+	    	}
+	    
+		body {
+		    margin: 0;
+		    background: linear-gradient(to top left, #083d23 0%, #020c0a 30%, black 100%); /*#117a46 0%, #052414 20%,*/
+		}
+		
+		header {
+			height: 0;
+		}
+
+		.itemDesign{/* war frueher .credButton aus loginRegister.html */
+			position: relative;
+			width: var(--referenceWidth);
+			    height: 30px;
+			    border: 3px solid var(--color1);
+			    border-radius: var(--myRadius);
+			    font-size: var(--itemScritta2);
+			    font-family: var(--font1);
+			    background: linear-gradient(to right, var(--color1) 37%, transparent 42%); /*var(--color1); linear-gradient(to right, red 0%, blue 100%);*/
+				background-size: 200% 100%;
+				background-position: 100% 0%;
+			    color: var(--color1); /*black;*/
+			    cursor: pointer;
+			    margin-bottom: var(--spaceMargin);
+				transition: background-position 0.3s;
+				z-index: 1;
+		}
+
+		.itemDesign:hover{
+			/*background: yellow;
+			background: linear-gradient(to right, var(--color1piuScuro) 70%, transparent 100%);*/
+			background-position: 0% 0%;
+		}
+
+		.itemDesign3{
+			 width: var(--fieldPercent);
+			    height: var(--kleinerDurchmesser);/*46px*/
+			    border: none;
+			    border-radius: var(--myRadius);
+				font-weight: bold;
+			    font-size: var(--itemScritta2);
+			    font-family: var(--font1);
+			    background: var(--color1); /*linear-gradient(to right, red 0%, blue 100%);*/
+			    color: black;
+			    /*cursor: pointer;*/
+				cursor: pointer;
+			    margin-bottom: var(--spaceMargin);
+				transition: filter 0.3s;
+		}
+
+		.itemDesign3:hover{
+			filter: brightness(120%);
+		}
+
+		.itemDesign2{
+			width: var(--fieldPercent);
+			height: 46px;
+		    border: none;
+		    border-radius: var(--myRadius);
+	   	    font-size: var(--descrizioneTitoloMisura);
+			font-family: var(--font1);
+		    background: var(--color1);
+		    color: black;
+		    cursor: pointer;
+		    margin-bottom: var(--spaceMargin);
+			transition: filter 0.3s;
+		}
+
+		.itemDesign2:hover{
+			filter: brightness(120%);
+		}
+		
+		#contenuto {
+			display: flex;
+			flex: 1;
+			flex-direction: column;
+			justify-content: central;
+		    	align-items: center;
+        	}
+
+		.alignSubElements{
+			display: flex;
+			flex: 1;
+			flex-direction: column;
+			justify-content: central;
+		    align-items: center;
+		}
+
+		.containerDiv{
+			position: relative;
+			width:100%;
+			display: flex;
+			flex: 1;
+			flex-direction: column;
+	    	align-items: center;
+		}
+
+		.infoIcon{
+			position: absolute;
+			/* margin-left: calc(var(--fieldPercent) - 3%); */
+			right: 15px;
+			top: -5px;
+			width: 12px;
+			height: 12px;
+			color: grey;
+			border: 1px solid grey;
+			border-radius: 50%;
+			background: none;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 10px;
+			font-family: var(--font1);
+			cursor: pointer;
+		}
+
+		.popup {
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4); /*puoi cambiare il colore di fondo come vuoi*/
+            display: none;
+        }
+
+	    @keyframes fadeInPopup{
+		    0%{
+			    opacity: 0.0;
+		    }
+		    100%{
+			    opacity: 1.0;
+		    }
+	    }
+
+	    .popup-content {
+			position: relative;
+			background-color: #020c0a;/* #03120f; #020c0a; /*#2f0640;*/
+			margin: 30% auto;
+			padding: 20px;
+			border-radius: var(--popupButtonRadius);
+			width: 200px;
+			height: 300px;
+		}
+
+		.popup-content.animate {
+			animation: fadeInPopup 0.5s ease 1;
+		}
+
+		.popup-content button {
+			position: absolute;
+			bottom: var(--popupButtonRadius);
+			right: var(--popupButtonRadius);
+			color: var(--color3);
+			font-size: 20px;
+			background: none;
+			font-family: 'Urbanist';
+			outline: none;
+			border: none;
+        }
+        .show {
+            display: block;
+        }
+
+		.textSubContainer{
+			position: absolute;
+			display: flex;
+			align-items: center;
+			width: 77%; 
+			height: 100%; 
+			background: linear-gradient(to right, var(--color1) var(--subContainerTextFadePoint), transparent 100%);
+			-webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+			font-weight: bold;
+			font-family: var(--font1);
+			font-size: var(--itemScritta2);
+			white-space: nowrap;
+			margin-left: 10px;
+			overflow: hidden;
+			transition: color 0.3s;
+		}
+
+		.textSubContainer:hover{
+			color: brown; /*rgba(10, 207, 108, 0.1); red;*/      
+		}
+
+		.scrollContainer{
+			width: var(--fieldPercent);
+			max-height: 400px; /*350px;*/
+			overflow: auto;
+			display: flex;
+			flex-wrap: wrap;
+			margin-bottom: var(--spaceMargin);
+		}
+
+		.scrollContainer::-webkit-scrollbar {
+			/*background-color: transparent; For Webkit (Chrome, Safari) */
+			width: 0;
+			height: 0;
+		}
+
+		.popupScrollContainer{
+			width: 100%;
+			max-height: 250px;
+			overflow: auto;
+			display: flex;
+			flex-wrap: wrap;
+		}
+
+		.popupScrollContainer::-webkit-scrollbar {
+			width: 0;
+			height: 0;
+		}
+
+		.outerContainerCircles{
+			position: absolute; 
+			width: 50%; 
+			height: 30px; 
+			background: none; 
+			right: 0;
+			z-index: -2;
+		}
+
+		.innerContainerCircles{
+			width: 100%; 
+			height: 100%; 
+			position: relative; 
+			background: none; 
+			display: flex; 
+			align-items: center;
+			z-index: 4;
+		}
+
+
+
+		.circleOption{
+			width: var(--optionDurchmesser); 
+			height: var(--optionDurchmesser); 
+			border-radius: calc(var(--optionDurchmesser) / 2); 
+			/*background: red;*/ 
+			border: 1px solid var(--color1);
+			position: absolute;
+			z-index: 3;
+		}
+
+		@keyframes fadeInOption{
+		    0%{
+			    background: transparent;
+		    }
+		    100%{
+			    background: var(--color1);
+		    }
+	    }
+
+		.animateSelectIn {
+			animation: fadeInOption 0.3s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		@keyframes fadeOutOption{
+		    0%{
+			    background: var(--color1);
+		    }
+		    100%{
+			    background: transparent;
+		    }
+	    }
+
+		.animateSelectOut {
+			animation: fadeOutOption 0.3s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+
+
+		.circleOption2Container{
+			width: var(--optionDurchmesser); 
+			height: var(--optionDurchmesser); 
+			border-radius: calc(var(--optionDurchmesser) / 2); 
+			/*background: red;*/ 
+			border: 1px solid var(--color1);
+			position: absolute;
+			opacity: var(--groupingOptionOpacity);
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			overflow: hidden;
+			z-index: 3;
+		}
+
+		.circleOption2{
+			width: 110%;
+			height: 110%;
+			/*border-radius: calc(var(--optionDurchmesser) / 2);*/
+		}
+
+		@keyframes groupAnim{
+		    0%{
+			    opacity: var(--groupingOptionOpacity);
+		    }
+		    100%{
+			    opacity: 1.0;
+		    }
+	    }
+
+		.animateGrouping {
+			animation: groupAnim 0.3s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		@keyframes ungroupAnim{
+		    0%{
+			    opacity: 1.0;
+		    }
+		    100%{
+			    opacity: var(--groupingOptionOpacity);
+		    }
+	    }
+
+		.animateUngrouping {
+			animation: ungroupAnim 0.3s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		@keyframes fadeInOption2{
+		    0%{
+			    background: transparent;
+				border: 1px solid transparent;
+		    }
+		    100%{
+			    background: var(--color1);
+				border: 1px solid var(--color1);
+		    }
+	    }
+
+		.animateSelectIn2 {
+			animation: fadeInOption2 0.3s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		@keyframes fadeOutOption2{
+		    0%{
+			    background: var(--color1);
+				border: 1px solid var(--color1);
+		    }
+		    100%{
+			    background: transparent;
+				border: 1px solid transparent;
+		    }
+	    }
+
+		.animateSelectOut2 {
+			animation: fadeOutOption2 0.3s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		@keyframes clickGroup{
+		    0%{
+			    background: var(--color1);
+				/*outline: 0px solid var(--color1);*/
+				border: 0px solid var(--color1);
+				color: black;
+		    }
+		    100%{
+			    background: transparent;
+				/*outline: 3px solid var(--color1);*/
+				border: 3px solid var(--color1);
+				color: var(--color1);
+		    }
+	    }
+
+		@keyframes clickUngroup{
+		    0%{
+			    background: transparent;
+				/*outline: 3px solid var(--color1);*/
+				border: 3px solid var(--color1);
+				color: var(--color1);
+		    }
+		    100%{
+			    background: var(--color1);
+				/*outline: 0px solid var(--color1);*/
+				border: 0px solid var(--color1);
+				color: black;
+		    }
+	    }
+
+		.clickGroupAnim{
+			animation: clickGroup 0.3s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		.clickUngroupAnim{
+			animation: clickUngroup 0.3s ease 1;
+			animation-fill-mode: forwards;
+		}
+		
+	    </style>
+	</head>
+	<body>
+	    <div id="contenuto">
+	    	<div id="pageTitle" style="font-size: 50px; color: var(--color1); font-family: var(--font1); margin-top: 70px; margin-bottom: 30px; display: block;">
+	    	Acquisitions
+	    	</div>
+
+			<div class="scrollContainer">
+				
+				<div class="itemDesign">
+					<div class="textSubContainer">
+						Yo mama so fat, she look like the moon.
+					</div>
+					<div class="outerContainerCircles">
+						<div class="innerContainerCircles">
+							<div class="circleOption" style="right: calc(calc(var(--kleinerDurchmesser) - var(--optionDurchmesser)) / 2);"></div>
+							<div class="circleOption2Container" style="right: var(--kleinerDurchmesser);">
+								<div class="circleOption2"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="itemDesign">
+					<div class="textSubContainer">
+						Yo mama so fat, she look like the moon.
+					</div>
+					<div class="outerContainerCircles">
+						<div class="innerContainerCircles">
+							<div class="circleOption" style="right: calc(calc(var(--kleinerDurchmesser) - var(--optionDurchmesser)) / 2);"></div>
+							<div class="circleOption2Container" style="right: var(--kleinerDurchmesser);">
+								<div class="circleOption2"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="itemDesign">
+					<div class="textSubContainer">
+						Yo mama so fat, she look like the moon.dflkhf fdgljfg sdfgluihsdfgl fguhsf fdglkufg gkhfljh sdfhsgjkh sfgkouhsfgkjlh skluhsgkjh sdgljkhfg
+					</div>
+					<div class="outerContainerCircles">
+						<div class="innerContainerCircles">
+							<div class="circleOption" style="right: calc(calc(var(--kleinerDurchmesser) - var(--optionDurchmesser)) / 2);"></div>
+							<div class="circleOption2Container" style="right: var(--kleinerDurchmesser);">
+								<div class="circleOption2"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="itemDesign">
+					<div class="textSubContainer">
+						Yo mama so fat, she look like the moon.
+					</div>
+					<div class="outerContainerCircles">
+						<div class="innerContainerCircles">
+							<div class="circleOption" style="right: calc(calc(var(--kleinerDurchmesser) - var(--optionDurchmesser)) / 2);"></div>
+							<div class="circleOption2Container" style="right: var(--kleinerDurchmesser);">
+								<div class="circleOption2"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="itemDesign">
+					<div class="textSubContainer">
+						Yo mama so fat, she look like the moon.
+					</div>
+					<div class="outerContainerCircles">
+						<div class="innerContainerCircles">
+							<div class="circleOption" style="right: calc(calc(var(--kleinerDurchmesser) - var(--optionDurchmesser)) / 2);"></div>
+							<div class="circleOption2Container" style="right: var(--kleinerDurchmesser);">
+								<div class="circleOption2"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="itemDesign">
+					<div class="textSubContainer">
+						Yo mama so fat, she look like the moon.
+					</div>
+					<div class="outerContainerCircles">
+						<div class="innerContainerCircles">
+							<div class="circleOption" style="right: calc(calc(var(--kleinerDurchmesser) - var(--optionDurchmesser)) / 2);"></div>
+							<div class="circleOption2Container" style="right: var(--kleinerDurchmesser);">
+								<div class="circleOption2"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="itemDesign">
+					<div class="textSubContainer">
+						Yo mama so fat, she look like the moon.
+					</div>
+					<div class="outerContainerCircles">
+						<div class="innerContainerCircles">
+							<div class="circleOption" style="right: calc(calc(var(--kleinerDurchmesser) - var(--optionDurchmesser)) / 2);"></div>
+							<div class="circleOption2Container" style="right: var(--kleinerDurchmesser);">
+								<div class="circleOption2"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="itemDesign">
+					<div class="textSubContainer">
+						Yo mama so fat, she look like the moon.
+					</div>
+					<div class="outerContainerCircles">
+						<div class="innerContainerCircles">
+							<div class="circleOption" style="right: calc(calc(var(--kleinerDurchmesser) - var(--optionDurchmesser)) / 2);"></div>
+							<div class="circleOption2Container" style="right: var(--kleinerDurchmesser);">
+								<div class="circleOption2"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="itemDesign">
+					<div class="textSubContainer">
+						Yo mama so fat, she look like the moon.
+					</div>
+					<div class="outerContainerCircles">
+						<div class="innerContainerCircles">
+							<div class="circleOption" style="right: calc(calc(var(--kleinerDurchmesser) - var(--optionDurchmesser)) / 2);"></div>
+							<div class="circleOption2Container" style="right: var(--kleinerDurchmesser);">
+								<div class="circleOption2"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="itemDesign">
+					<div class="textSubContainer">
+						Yo mama so fat, she look like the moon.
+					</div>
+					<div class="outerContainerCircles">
+						<div class="innerContainerCircles">
+							<div class="circleOption" style="right: calc(calc(var(--kleinerDurchmesser) - var(--optionDurchmesser)) / 2);"></div>
+							<div class="circleOption2Container" style="right: var(--kleinerDurchmesser);">
+								<div class="circleOption2"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="itemDesign">
+					<div class="textSubContainer">
+						Yo mama so fat, she look like the moon.
+					</div>
+					<div class="outerContainerCircles">
+						<div class="innerContainerCircles">
+							<div class="circleOption" style="right: calc(calc(var(--kleinerDurchmesser) - var(--optionDurchmesser)) / 2);"></div>
+							<div class="circleOption2Container" style="right: var(--kleinerDurchmesser);">
+								<div class="circleOption2"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="itemDesign">
+					<div class="textSubContainer">
+						Yo mama so fat, she look like the moon.
+					</div>
+					<div class="outerContainerCircles">
+						<div class="innerContainerCircles">
+							<div class="circleOption" style="right: calc(calc(var(--kleinerDurchmesser) - var(--optionDurchmesser)) / 2);"></div>
+							<div class="circleOption2Container" style="right: var(--kleinerDurchmesser);">
+								<div class="circleOption2"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="itemDesign">
+					<div class="textSubContainer">
+						Yo mama so fat, she look like the moon.
+					</div>
+					<div class="outerContainerCircles">
+						<div class="innerContainerCircles">
+							<div class="circleOption" style="right: calc(calc(var(--kleinerDurchmesser) - var(--optionDurchmesser)) / 2);"></div>
+							<div class="circleOption2Container" style="right: var(--kleinerDurchmesser);">
+								<div class="circleOption2"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="itemDesign">
+					<div class="textSubContainer">
+						Yo mama so fat, she look like the moon.
+					</div>
+					<div class="outerContainerCircles">
+						<div class="innerContainerCircles">
+							<div class="circleOption" style="right: calc(calc(var(--kleinerDurchmesser) - var(--optionDurchmesser)) / 2);"></div>
+							<div class="circleOption2Container" style="right: var(--kleinerDurchmesser);">
+								<div class="circleOption2"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+			</div>
+
+			<div class="containerDiv">
+				<button id="groupingButt" class="itemDesign3">
+					Group
+				</button>
+				<div id="groupingInfoButton" class="infoIcon">
+					<b>i</b>
+				</div>
+			</div>
+
+			<button id="payButton" class="itemDesign2">
+			    Pay
+			</button>
+
+			<div id="myPopup" class="popup">
+				<div class="popup-content">
+					<div class="popupScrollContainer">
+						<p id="popupTitle" style="color: var(--color3); font-size: 30px; font-family: 'Urbanist';">
+							  Popup Title!
+						</p>
+						<div style="width: 90%; height: 1px;"></div>
+						<p id="popupText" style="font-family: 'Urbanist'; color: var(--color3); font-size: 20px; margin: 0;">
+							This is a popup box! Leggi e chiudi quando hai finito.
+						</p>
+					</div>
+					<button id="closePopup">
+						  ok
+					</button>
+				</div>
+			</div>
+		</div>
+
+	</body>
+	<script>
+		const root = document.documentElement;
+		
+		let windowWidth = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+		let windowWidthPercent = String(getComputedStyle(root).getPropertyValue('--fieldPercent'));
+		let sezioneWidth = (parseFloat(windowWidthPercent)/100) * windowWidth + 5*3;//3 is the margin thicknes in px// + 1*parseInt(String(getComputedStyle(root).getPropertyValue('--myRadius'))) - 0;
+
+		let groupingSelectded = false;
+
+		const elements = document.querySelectorAll('.circleOption');
+		elements.forEach(function(element) {
+			element.addEventListener('click', function(){
+				if (element.classList.contains('animateSelectIn')){
+					element.classList.remove('animateSelectIn');
+					element.classList.add('animateSelectOut');
+				}else{
+					element.classList.remove('animateSelectOut');
+					element.classList.add('animateSelectIn');
+				}
+				//element.classList.toggle('animateSelect');
+			});
+		});
+
+		const elements2 = document.querySelectorAll('.circleOption2');
+		elements2.forEach(function(element) {
+			element.addEventListener('click', function(){
+				if (groupingSelectded){
+					if (element.classList.contains('animateSelectIn2')){
+						element.classList.remove('animateSelectIn2');
+						element.classList.add('animateSelectOut2');
+					}else{
+						element.classList.remove('animateSelectOut2');
+						element.classList.add('animateSelectIn2');
+					}
+					//element.classList.toggle('animateSelect');
+				}
+			});
+		});
+
+		var groupButtonTextGroup = 'Group';
+		var groupButtonTextUngroup = 'Ungroup';
+
+		const elements3 = document.querySelectorAll('.circleOption2Container');
+		const groupingButt = document.getElementById('groupingButt');
+		groupingButt.addEventListener('click', function(){
+
+			if (groupingSelectded){
+
+				elements3.forEach(function(element){
+					
+					element.classList.remove('animateGrouping');
+					element.classList.add('animateUngrouping');
+					
+					/*root.style.setProperty('--groupingOptionOpacity', '0.3');*/
+				});
+
+				groupingButt.innerHTML = groupButtonTextGroup;
+				groupingButt.classList.remove('clickGroupAnim');
+				groupingButt.classList.add('clickUngroupAnim');
+				groupingSelectded = false;
+
+			}else{
+
+				elements3.forEach(function(element){
+					
+					element.classList.remove('animateUngrouping');
+					element.classList.add('animateGrouping');
+					
+					/*root.style.setProperty('--groupingOptionOpacity', '1.0');*/
+				});
+
+				groupingButt.innerHTML = groupButtonTextUngroup;
+				groupingButt.classList.remove('clickUngroupAnim');
+				groupingButt.classList.add('clickGroupAnim');
+				groupingSelectded = true;
+
+			}
+		});
+
+		var popupTitleContent = 'Grouping';
+		var popupTextContent = 'You may group your pending payments into a single payment. Select the elements you want to group.<br><br>Deine Mudda stinkt. Roma ha dei buoni maritozzi.&#10;Sciao, sono Alessandro Borghese.';
+
+		const groupingInfoButton = document.getElementById('groupingInfoButton');
+		groupingInfoButton.addEventListener('click', function(){
+			document.getElementById('popupTitle').innerHTML = popupTitleContent;
+			document.getElementById('popupText').innerHTML = popupTextContent;
+			showPopupWindow();
+		});
+
+		const popupContentElement = document.querySelector('.popup-content');
+
+		function showPopupWindow(){
+			myPopup.classList.add("show");
+			popupContentElement.classList.toggle('animate');
+		}
+
+		function closePopupWindow(){
+			myPopup.classList.remove("show");
+			popupContentElement.classList.toggle('animate');
+		}
+
+		closePopup.addEventListener("click", function () {
+			closePopupWindow();
+		});
+		window.addEventListener("click", function (event) {
+			if (event.target == myPopup) {
+				closePopupWindow();
+			}
+		});
+
+		/*const storedValue = localStorage.getItem('myKey');
+		console.log("Retreived value of myKey:");
+        console.log(storedValue);*/
+
+		const langItaliano = '1';
+		const langDeutsch = '2';
+		const langEnglish = '3';
+		const languagePreferenceKey = 'languageMPSite';
+		var currentLanguage = localStorage.getItem(languagePreferenceKey);
+
+		function setLanguage(language){
+
+			let titleElement = document.getElementById('pageTitle');
+			let groupingButton = document.getElementById('groupingButt');
+			let payButton = document.getElementById('payButton');
+			let popupTitle = document.getElementById('popupTitle');
+			let popupText = document.getElementById('popupText');
+
+			if (language == langItaliano){
+				titleElement.innerHTML = 'Aquisti';
+				payButton.innerHTML = 'Pagare';
+				popupTitleContent = 'Gruppamento';
+				groupButtonTextGroup = 'Attiva gruppo';
+				groupButtonTextUngroup = 'Desattiva gruppo';
+				popupTextContent = 'Puoi gruppare diversi pagamenti in un unico pagamento. Scegli i elementi da gruppare.<br><br>Deine Mudda stinkt. Roma ha dei buoni maritozzi.&#10;Sciao, sono Alessandro Borghese.';
+				document.title = 'Acquisti';
+			}else if (language == langDeutsch){
+				titleElement.innerHTML = 'Erwerbe';
+				payButton.innerHTML = 'Bezahlen';
+				popupTitleContent = 'Gruppierung';
+				groupButtonTextGroup = 'Gruppieren';
+				groupButtonTextUngroup = 'Trennen';
+				popupTextContent = 'Du kannst mehrere einzelne ausstehende Bezahlung in eine einzige Bezahlung zusammenfassen. Wähle die Elemente die zu einer Gruppe gehören sollen.';
+				document.title = 'Erworbene Paesse';
+			}else if (language == langEnglish){
+				titleElement.innerHTML = 'Acquisitions';
+				payButton.innerHTML = 'Pay';
+				popupTitleContent = 'Grouping';
+				groupButtonTextGroup = 'Group';
+				groupButtonTextUngroup = 'Ungroup';
+				popupTextContent = 'You may group your pending payments into a single payment. Select the elements you want to group.<br><br>Deine Mudda stinkt. Roma ha dei buoni maritozzi.&#10;Sciao, sono Alessandro Borghese.';
+				document.title = 'Acquisitions';
+			}else{
+				titleElement.innerHTML = 'Acquisitions';
+				payButton.innerHTML = 'Pay';
+				popupTitleContent = 'Grouping';
+				groupButtonTextGroup = 'Group';
+				groupButtonTextUngroup = 'Ungroup';
+				popupTextContent = 'You may group your pending payments into a single payment. Select the elements you want to group.<br><br>Deine Mudda stinkt. Roma ha dei buoni maritozzi.&#10;Sciao, sono Alessandro Borghese.';
+				document.title = 'Acquisitions';
+			}
+		}
+
+		setLanguage(currentLanguage);
+
+	</script>
+</html>
+

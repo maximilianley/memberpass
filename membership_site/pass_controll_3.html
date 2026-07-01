@@ -1,0 +1,1996 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+	<head>
+	    <meta charset="UTF-8">
+	    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<!--meta name="theme-color" content="#080000"-->
+		<meta name="theme-color" content="#080000">
+		<title>Acquisitions</title>
+	    <link href='https://fonts.googleapis.com/css?family=Urbanist' rel='stylesheet'>
+	    <link href='https://fonts.googleapis.com/css?family=Roboto Mono' rel='stylesheet'>
+	    
+	    <style>
+	    	:root{
+				--descrizioneTitoloMisura: 25px;
+				--itemScritta2: 15px;
+				--subTitoloMisura: 30px;
+				--kleinerDurchmesser: 30px;
+				--optionDurchmesser: 30px; /* 20px; */
+				--font1: 'Urbanist';
+				--font2: 'Roboto Mono';
+				--color1: #FF0000;
+				--color1dimmed: rgba(255, 0, 8, 1.0);
+				--color1b: #089c52;
+				--color1piuScuro: #056436; /*#034324;*/
+				--color2: purple;
+				--color3: #FF1010; /*var(--color1);*/
+				--spaceMargin: 10px;
+				--grigioStd: rgba(0, 0, 0, 0.4);
+				--fieldPercent: 85%;
+				--myRadius: 30px;
+			
+				--iconContainerWidth: 40px;
+				--iconContainerHeight: 40px;
+				--occhioFill: none;
+
+				--subContainerTextFadePoint: 90%;/*85%;*/
+				--popupButtonRadius: 30px;
+				--referenceWidth: 100%;
+
+				--factorFrom200: 1.0; /* 0.5;*/
+            	--imageContainerDimension: calc(var(--factorFrom200) * 200px);
+				--groupingOptionOpacity: 0.3;
+				--popupButtonRadius: 30px;
+				--popupAnimationDurationMillis: 500;
+
+				--imageDimensionReferenceInPixelUnits: 100;
+				--mainsFontSize: 30px;
+				--cardTitleFontSize: 20px;
+				--mainsFontSizeSecondary: 25px; 
+				--mainsBottomMargin: 20px;
+				--textContainerMarginBottom: 20px;
+				--textContainerHeight: 130px;
+				--mainsSpaceMargin: 50px;
+				--sliderButtonColor: var(--color1);
+				--sliderThumbDimension: 20px;
+				--xCloseDimensions: 20px;
+				--fadeOutCardDurationMillis: 500;
+				--blockButtonWidthFactor: 3.3;
+				--acceptOptionDimensionFactor: 1.5;
+				--blockingAreaOpacity: 1.0;
+	    	}
+	    	
+	    	html{
+	    		min-height: 100%;
+	  		margin: 0;
+	  		padding: 0;
+	    	}
+	    
+		body {
+		    margin: 0;
+		    background: linear-gradient(to top left, #550000 0%, #110000 30%, black 100%); /*#117a46 0%, #052414 20%,*/
+			background-color: var(--color1);
+		}
+		
+		header {
+			height: 0;
+		}
+
+		.itemDesign{/* war frueher .credButton aus loginRegister.html */
+			position: relative;
+			width: var(--referenceWidth);
+			    height: 30px;
+			    border: 3px solid var(--color1);
+			    border-radius: var(--myRadius);
+			    font-size: var(--itemScritta2);
+			    font-family: var(--font1);
+			    background: linear-gradient(to right, var(--color1) 37%, transparent 42%); /*var(--color1); linear-gradient(to right, red 0%, blue 100%);*/
+				background-size: 200% 100%;
+				background-position: 100% 0%;
+			    color: var(--color1); /*black;*/
+			    cursor: pointer;
+			    margin-bottom: var(--spaceMargin);
+				/*transition: background-position 0.3s;*/
+				z-index: 1;
+		}
+
+		/*.itemDesign:hover{
+			background: yellow;
+			background: linear-gradient(to right, var(--color1piuScuro) 70%, transparent 100%);
+			background-position: 0% 0%;
+		}*/
+
+		.itemDesign3{
+			 width: var(--fieldPercent);
+			    height: var(--kleinerDurchmesser);/*46px*/
+			    border: none;
+			    border-radius: var(--myRadius);
+				font-weight: bold;
+			    font-size: var(--itemScritta2);
+			    font-family: var(--font1);
+			    background: var(--color1); /*linear-gradient(to right, red 0%, blue 100%);*/
+			    color: black;
+			    /*cursor: pointer;*/
+				cursor: pointer;
+			    margin-bottom: var(--spaceMargin);
+				transition: filter 0.3s;
+		}
+
+		.itemDesign3:hover{
+			filter: brightness(120%);
+		}
+
+		.itemDesign2{
+			width: var(--fieldPercent);
+			height: 46px;
+		    border: none;
+		    border-radius: var(--myRadius);
+	   	    font-size: var(--descrizioneTitoloMisura);
+			font-family: var(--font1);
+		    background: var(--color1);
+		    color: black;
+		    cursor: pointer;
+		    margin-bottom: var(--spaceMargin);
+			transition: filter 0.3s;
+		}
+
+		.itemDesign2:hover{
+			filter: brightness(120%);
+		}
+		
+		#contenuto {
+			display: flex;
+			flex: 1;
+			flex-direction: column;
+			justify-content: central;
+		    	align-items: center;
+        	}
+
+		.alignSubElements{
+			display: flex;
+			flex: 1;
+			flex-direction: column;
+			justify-content: central;
+		    align-items: center;
+		}
+
+		.containerDiv{
+			position: relative;
+			width:100%;
+			display: flex;
+			flex: 1;
+			flex-direction: column;
+	    	align-items: center;
+		}
+
+		.infoIcon{
+			position: absolute;
+			/* margin-left: calc(var(--fieldPercent) - 3%); */
+			right: 15px;
+			top: -5px;
+			width: 12px;
+			height: 12px;
+			color: grey;
+			border: 1px solid grey;
+			border-radius: 50%;
+			background: none;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 10px;
+			font-family: var(--font1);
+			cursor: pointer;
+		}
+
+		.popup {
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4); /*puoi cambiare il colore di fondo come vuoi*/
+            display: none;
+        }
+
+	    @keyframes fadeInPopup{
+		    0%{
+			    opacity: 0.0;
+		    }
+		    100%{
+			    opacity: 1.0;
+		    }
+	    }
+
+		@keyframes fadeOutPopup{
+		    0%{
+			    opacity: 1.0;
+		    }
+		    100%{
+			    opacity: 0.0;
+		    }
+	    }
+
+            .popup-content {
+                position: relative;
+                background-color: #0c0000; /* #03120f; #020c0a; /*#2f0640;*/
+                /*margin: 30% auto;*/
+                left: calc(50% - 120px);
+                top: calc(50% - 170px);
+                padding: 20px;
+                border-radius: var(--popupButtonRadius);
+                width: 200px;
+                height: 300px;
+            }
+
+		.popup-content.animate {
+			animation: fadeInPopup 0.5s ease 1;
+		}
+
+		.popup-content-fadeout {
+			animation: fadeOutPopup 0.5s ease 1;
+		}
+
+		.popup-content button {
+			position: absolute;
+			bottom: var(--popupButtonRadius);
+			right: var(--popupButtonRadius);
+			color: var(--color3);
+			font-size: 20px;
+			background: none;
+			font-family: 'Urbanist';
+			outline: none;
+			border: none;
+        }
+        .show {
+            display: block;
+        }
+
+		.textSubContainer{
+			position: absolute;
+			display: flex;
+			align-items: center;
+			width: 71%; /* 77%; */ 
+			height: 100%; 
+			background: linear-gradient(to right, var(--color1) var(--subContainerTextFadePoint), transparent 101%);
+			-webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+			font-weight: bold;
+			font-family: var(--font1);
+			font-size: var(--itemScritta2);
+			white-space: nowrap;
+			margin-left: 10px;
+			overflow: hidden;
+			transition: color 0.3s;
+		}
+
+		.popupPassCard {
+            position: fixed;
+            z-index: 90;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.9); /*puoi cambiare il colore di fondo come vuoi*/
+            display: none;
+        }
+
+		.fadeInPopupPassCard{
+			animation: fadeInPopup 0.5s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		.fadeOutPopupPassCard{
+			animation: fadeOutPopup 0.5s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		.scrollContainerPassCard{
+			width: 100%;
+			max-height: 100%;
+			overflow: auto;
+			display: flex;
+			flex-wrap: wrap;
+			/*margin-top: 70px;
+			margin-bottom: var(--spaceMargin);*/
+		}
+
+		.scrollContainerPassCard::-webkit-scrollbar {
+			/*background-color: transparent; For Webkit (Chrome, Safari) */
+			width: 0;
+			height: 0;
+		}
+
+		.passCardInnerContainer{
+			width: 100%;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			overflow: hidden;
+		}
+
+		#circleImageContainer{
+		    width: var(--imageContainerDimension);
+			height: var(--imageContainerDimension);
+			border-radius: 50%;
+			margin-top: 80px;
+			/*margin-left: var(--circleImageContainerMarginRight);*/
+			margin-bottom: 10px;
+			background: none;
+			/*position: absolute;*/
+			position: relative;
+			border: none;
+			opacity: var(--onCanvasOpacity);
+			overflow: hidden;
+			/*z-index: 2;*/
+		}
+
+		#imageContainerImage{
+			position: absolute;
+		}
+
+		#cardTitleDiv {
+			width: 70%;
+			font-size: var(--cardTitleFontSize);
+			font-family: 'Urbanist';
+			color: var(--color1);
+			background: transparent;
+			line-height: 1;
+			text-align: center;
+			margin-bottom: 70px;
+		}
+
+		.mainsText{
+			color: var(--color1);
+			font-family: 'Urbanist';
+			font-size: var(--mainsFontSize);
+			margin-bottom: var(--mainsBottomMargin);
+		}
+
+		.mainsText2{
+			color: var(--color1);
+			font-family: 'Urbanist';
+			font-size: var(--mainsFontSize);
+			margin-bottom: var(--mainsBottomMargin);
+		}
+
+		.mainsText3{
+			color: white;
+			font-family: 'Urbanist';
+			font-size: var(--mainsFontSizeSecondary);
+			margin-bottom: var(--mainsBottomMargin);
+		}
+
+		/*.textSubContainer:hover{
+			color: brown; /*rgba(10, 207, 108, 0.1); red;      
+		}*/
+
+		.scrollContainer{
+			width: var(--fieldPercent);
+			max-height: 400px; /*350px;*/
+			overflow: auto;
+			display: flex;
+			flex-wrap: wrap;
+			margin-bottom: 0px; /*var(--spaceMargin);*/
+		}
+
+		.scrollContainer::-webkit-scrollbar {
+			/*background-color: transparent; For Webkit (Chrome, Safari) */
+			width: 0;
+			height: 0;
+		}
+
+		.popupScrollContainer{
+			width: 100%;
+			max-height: 250px;
+			overflow: auto;
+			display: flex;
+			flex-wrap: wrap;
+		}
+
+		.popupScrollContainer::-webkit-scrollbar {
+			width: 0;
+			height: 0;
+		}
+
+		.outerContainerCircles{
+			position: absolute; 
+			width: 50%; 
+			height: 30px; 
+			background: none; 
+			right: 0;
+			z-index: -2;
+		}
+
+		.innerContainerCircles{
+			width: 100%; 
+			height: 100%; 
+			position: relative; 
+			background: none; 
+			display: flex; 
+			align-items: center;
+			z-index: 4;
+		}
+
+
+
+		.circleOption{
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: calc(var(--blockButtonWidthFactor) * var(--optionDurchmesser)); 
+			height: var(--optionDurchmesser);
+			border-radius: calc(var(--optionDurchmesser) / 1.5); 
+			/*background: red;*/ 
+			font-family: 'Urbanist';
+			font-size: 13px;
+			font-weight: 900;
+			color: black;
+			border: 1px solid var(--color1);
+			position: absolute;
+			opacity: var(--blockingAreaOpacity);
+			z-index: 3;
+		}
+
+		@keyframes fadeInOption{
+		    0%{
+			    background: transparent;
+		    }
+		    100%{
+			    background: var(--color1);
+		    }
+	    }
+
+		.animateSelectIn {
+			animation: fadeInOption 0.3s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		@keyframes fadeOutOption{
+		    0%{
+			    background: var(--color1);
+		    }
+		    100%{
+			    background: transparent;
+		    }
+	    }
+
+		.animateSelectOut {
+			animation: fadeOutOption 0.3s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+
+
+		.circleOption2Container{
+			width: var(--optionDurchmesser); 
+			height: var(--optionDurchmesser); 
+			border-radius: calc(var(--optionDurchmesser) / 2); 
+			/*background: red;*/ 
+			border: 1px solid var(--color1);
+			position: absolute;
+			opacity: var(--groupingOptionOpacity);
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			overflow: hidden;
+			z-index: 3;
+		}
+
+		.circleOption2{
+			width: 110%;
+			height: 110%;
+			/*border-radius: calc(var(--optionDurchmesser) / 2);*/
+		}
+
+		@keyframes groupAnim{
+		    0%{
+			    opacity: var(--groupingOptionOpacity);
+		    }
+		    100%{
+			    opacity: 1.0;
+		    }
+	    }
+
+		.animateGrouping {
+			animation: groupAnim 0.3s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		@keyframes ungroupAnim{
+		    0%{
+			    opacity: 1.0;
+		    }
+		    100%{
+			    opacity: var(--groupingOptionOpacity);
+		    }
+	    }
+
+		.animateUngrouping {
+			animation: ungroupAnim 0.3s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		@keyframes fadeInOption2{
+		    0%{
+			    background: transparent;
+				border: 1px solid transparent;
+		    }
+		    100%{
+			    background: var(--color1);
+				border: 1px solid var(--color1);
+		    }
+	    }
+
+		.animateSelectIn2 {
+			animation: fadeInOption2 0.3s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		@keyframes fadeOutOption2{
+		    0%{
+			    background: var(--color1);
+				border: 1px solid var(--color1);
+		    }
+		    100%{
+			    background: transparent;
+				border: 1px solid transparent;
+		    }
+	    }
+
+		.animateSelectOut2 {
+			animation: fadeOutOption2 0.3s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		@keyframes clickGroup{
+		    0%{
+			    background: var(--color1);
+				/*outline: 0px solid var(--color1);*/
+				border: 0px solid var(--color1);
+				color: black;
+		    }
+		    100%{
+			    background: transparent;
+				/*outline: 3px solid var(--color1);*/
+				border: 3px solid var(--color1);
+				color: var(--color1);
+		    }
+	    }
+
+		@keyframes clickUngroup{
+		    0%{
+			    background: transparent;
+				/*outline: 3px solid var(--color1);*/
+				border: 3px solid var(--color1);
+				color: var(--color1);
+		    }
+		    100%{
+			    background: var(--color1);
+				/*outline: 0px solid var(--color1);*/
+				border: 0px solid var(--color1);
+				color: black;
+		    }
+	    }
+
+		.clickGroupAnim{
+			animation: clickGroup 0.3s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		.clickUngroupAnim{
+			animation: clickUngroup 0.3s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		#textContainerDestra {
+  			border-top-left-radius: 20px; /*100px;*/
+			width: 100%; /*90%*/;
+			height: var(--textContainerHeight);
+			background-color: transparent;
+			box-shadow: 9px -10px 15px -5px var(--color1dimmed); /*-10px -10px 15px -5px var(--color1dimmed);*/ /*rgba(150, 0, 0, 0.5);*/
+			margin-bottom: var(--textContainerMarginBottom);
+			overflow: hidden;
+		}
+
+		#textContainerSinistra {
+			border-bottom-right-radius: 20px; /*100px;*/
+			width: 100%; /*90%; /*300px;*/
+			height: var(--textContainerHeight);
+			background-color: transparent;
+			box-shadow: -9px 10px 15px -5px var(--color1dimmed); /*10px 10px 15px -5px var(--color1dimmed);*/
+			margin-bottom: var(--textContainerMarginBottom);
+			overflow: hidden;
+		}
+
+	.slider {
+	  -webkit-appearance: none;
+	  width: 98%; /*200px;*/
+	  height: 7px;
+	  border-radius: 5px;
+	  background: darkgrey;
+	  outline: none;
+	  /*border: 1px solid #000;*/
+	  opacity: 0.7;
+	  -webkit-transition: .2s;
+	  transition: opacity .2s;
+	}
+
+	.slider:hover {
+	  opacity: 1;
+	}
+
+	.slider::-webkit-slider-thumb {
+	  -webkit-appearance: none;
+	  appearance: none;
+	  width: var(--sliderThumbDimension);
+	  height: var(--sliderThumbDimension);
+	  border-radius: 50%;
+	  background: var(--sliderButtonColor);
+	  cursor: pointer;
+	}
+
+	.slider::-moz-range-thumb {
+	  width: 25px;
+	  height: 25px;
+	  border-radius: 50%;
+	  background: var(--sliderButtonColor);
+	  cursor: pointer;
+	}
+
+	.sliderContainer{
+		width: 70%;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.alignHorizontallyStyle{
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.blockedStateAnimate{
+		animation: blockBlinkAnimation 6s linear infinite;
+	}
+
+		@keyframes blockBlinkAnimation{
+		    0%{
+				color: white;
+		    }
+			15%{
+				color: darkred;
+			}
+			17%{
+				color: darkred;
+			}
+			33%{
+				color: white;
+			}
+		    100%{
+				color: white;
+		    }
+	    }
+
+		.textEditClass{
+    		resize: none;
+			font-size: 20px;
+			font-family: 'Urbanist';
+			color: var(--color1);
+			outline: none;
+			border: none;
+			background: none;
+		}
+    
+		.textEditClass::-webkit-scrollbar {
+			width: 0;
+			height: 0;
+		}
+
+		.conclusionButtonStyle{
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			height: 40px; /*30px;*/
+			width: auto; /*100px;*/
+			border: 3px solid var(--color1);
+			border-radius: 30px;
+			font-size: 25px; /*15px;*/
+			font-family: 'Urbanist';
+			background: none;
+			color: var(--color1);
+			cursor: pointer;
+		}
+
+		#acceptAcquiredOption{
+			width: 44px; /* calc(var(--acceptOptionDimensionFactor) * var(--optionDurchmesser)); */
+			height: 44px; /* calc(var(--optionDurchmesser) * var(--acceptOptionDimensionFactor)); */
+			border-radius: 27px; /* calc(calc(var(--optionDurchmesser) / 2) * var(--acceptOptionDimensionFactor)); */
+			border: 1px solid var(--color1);
+			background: var(--color1);
+		}
+
+		#acceptAcquiredTextDiv {
+			max-width: 160px;
+			font-size: var(--mainsFontSizeSecondary);
+			font-family: 'Urbanist';
+			color: white;
+			background: transparent;
+			/*line-height: 1;*/
+			text-align: center;
+		}
+
+		.acceptDivAnimationIn{
+			animation: acceptClickOptionAnimation 0.3s linear 1;
+			animation-fill-mode: forwards;
+		}
+
+		@keyframes acceptClickOptionAnimation{
+		    0%{
+				background: none;
+		    }
+		    100%{
+				background: var(--color1);
+		    }
+	    }
+
+		.acceptDivAnimationOut{
+			animation: acceptUnclickOptionAnimation 0.3s linear 1;
+			animation-fill-mode: forwards;
+		}
+
+		@keyframes acceptUnclickOptionAnimation{
+		    0%{
+				background: var(--color1);
+		    }
+		    100%{
+				background: none;
+		    }
+	    }
+
+		.acquiredTextAnimationIn{
+			animation: acquiredTextInAnimation 0.3s linear 1;
+			animation-fill-mode: forwards;
+		}
+
+		@keyframes acquiredTextInAnimation{
+		    0%{
+				opacity: 0.2;
+		    }
+		    100%{
+				opacity: 1.0;
+		    }
+	    }
+
+		.acquiredTextAnimationOut{
+			animation: acquiredTextOutAnimation 0.3s linear 1;
+			animation-fill-mode: forwards;
+		}
+
+		@keyframes acquiredTextOutAnimation{
+		    0%{
+				opacity: 1.0;
+		    }
+		    100%{
+				opacity: 0.2;
+		    }
+	    }
+
+		@keyframes blockScrollViewSeparatorAnimation{
+		    0%{
+				opacity: 1.0;
+		    }
+		    50%{
+				opacity: 0.0;
+		    }
+			100%{
+				opacity: 1.0;
+		    }
+	    }
+
+		.blockScrollViewSeparatorAnimationStyle{
+			animation: blockScrollViewSeparatorAnimation 6s ease infinite;
+		}
+
+            .standardFadeAnimationInStyle {
+                animation: standardFadeAnimationIn 0.5s ease-in-out 1;
+                animation-fill-mode: forwards;
+            }
+
+            @keyframes standardFadeAnimationIn {
+                0% {
+                    opacity: 0.0;
+                }
+
+                100% {
+                    opacity: 1.0;
+                }
+            }
+
+            .standardFadeAnimationOutStyle {
+                animation: standardFadeAnimationOut 0.5s ease-in-out 1;
+                animation-fill-mode: forwards;
+            }
+
+            @keyframes standardFadeAnimationOut {
+                0% {
+                    opacity: 1.0;
+                }
+
+                100% {
+                    opacity: 0.0;
+                }
+            }
+		
+	    </style>
+	</head>
+	<body>
+	    <div id="contenuto">
+			<div style="position: absolute;left: 10px;">
+				<div style="position: relative;height: 44px;">
+					<div id="goBackArrow" style="position: absolute; left: 0px; cursor: pointer;">
+						<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--color1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down" style="transform: rotate(90deg); margin-bottom: 0px; margin-top: 10px; -webkit-tap-highlight-color: transparent;">
+							<line x1="12" y1="5" x2="12" y2="19" style="-webkit-tap-highlight-color: transparent;"></line>
+							<polyline points="19 12 12 19 5 12" style="-webkit-tap-highlight-color: transparent;"></polyline>
+						</svg>
+					</div>
+					<div id="goBackDescription" style="display: flex; position: absolute;left: 36px;bottom: 5px;width: 250px;height: 27px; align-items: center; font-size: var(--itemScritta2); font-family: var(--font1); color: var(--color1); background: none;">
+						
+					</div>
+				</div>
+			</div>
+	    	<div id="pageTitle" style="font-size: 50px; max-width: var(--fieldPercent); color: var(--color1); font-family: var(--font1); margin-top: 70px; margin-bottom: 30px; display: block;">
+	    	Control
+	    	</div>
+
+			<div id="mainScrollContainer" class="scrollContainer">
+				<!--div class="itemDesign">
+					<div class="textSubContainer">
+						Yo mama so fat, she look like the moon.
+					</div>
+					<div class="outerContainerCircles">
+						<div class="innerContainerCircles">
+							<div class="circleOption" style="right: calc(calc(var(--kleinerDurchmesser) - var(--optionDurchmesser)) / 2);"></div>
+							<div class="circleOption2Container" style="right: var(--kleinerDurchmesser);">
+								<div class="circleOption2"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="itemDesign">
+					<div class="textSubContainer">
+						Yo mama so fat, she look like the moon.
+					</div>
+					<div class="outerContainerCircles">
+						<div class="innerContainerCircles">
+							<div class="circleOption" style="right: calc(calc(var(--kleinerDurchmesser) - var(--optionDurchmesser)) / 2);"></div>
+							<div class="circleOption2Container" style="right: var(--kleinerDurchmesser);">
+								<div class="circleOption2"></div>
+							</div>
+						</div>
+					</div>
+				</div-->
+			</div>
+			<div class="blockScrollViewSeparatorAnimationStyle" style="width: var(--fieldPercent); height: 1px; margin-bottom: 0px; margin-top: 3px; background-color: var(--color1);"></div>
+
+			<div class="containerDiv" style="display: none;">
+				<button id="groupingButt" class="itemDesign3">
+					Group
+				</button>
+				<div id="groupingInfoButton" class="infoIcon">
+					<b>i</b>
+				</div>
+			</div>
+
+			<button id="payButton" class="itemDesign2" style="display: none;">
+			    Pay
+			</button>
+
+			<div id="popupPassCardDiv" class="popupPassCard">
+				<div id="cardScrollDiv" class="scrollContainerPassCard">
+					<div id="innerCardScrollDiv" class="passCardInnerContainer">
+						<!--div style="width: 100px; height: 100px; background: red;"></div>
+						<div style="width: 100px; height: 100px; background: green;"></div>
+						<div style="width: 100px; height: 100px; background: red;"></div>
+						<div style="width: 100px; height: 100px; background: green;"></div>
+						<div style="width: 100px; height: 100px; background: red;"></div>
+						<div style="width: 100px; height: 100px; background: green;"></div>
+						<div style="width: 100px; height: 100px; background: red;"></div>
+						<div style="width: 100px; height: 100px; background: green;"></div-->
+						<div style="width: 100%; height: var(--xCloseDimensions); position: relative; background: none;">
+							<div id="closeCardX" style="background: none; height:var(--xCloseDimensions); width: var(--xCloseDimensions); position: absolute; right: 10px; top: 10px; border-radius: 50%; overflow: hidden;">
+								<svg id="svgXsign" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="var(--color1)" version="1.1" id="Capa_1" viewBox="0 0 460.775 460.775" xml:space="preserve">
+									<path d="M285.08,230.397L456.218,59.27c6.076-6.077,6.076-15.911,0-21.986L423.511,4.565c-2.913-2.911-6.866-4.55-10.992-4.55  c-4.127,0-8.08,1.639-10.993,4.55l-171.138,171.14L59.25,4.565c-2.913-2.911-6.866-4.55-10.993-4.55  c-4.126,0-8.08,1.639-10.992,4.55L4.558,37.284c-6.077,6.075-6.077,15.909,0,21.986l171.138,171.128L4.575,401.505  c-6.074,6.077-6.074,15.911,0,21.986l32.709,32.719c2.911,2.911,6.865,4.55,10.992,4.55c4.127,0,8.08-1.639,10.994-4.55  l171.117-171.12l171.118,171.12c2.913,2.911,6.866,4.55,10.993,4.55c4.128,0,8.081-1.639,10.992-4.55l32.709-32.719  c6.074-6.075,6.074-15.909,0-21.986L285.08,230.397z"/>
+								</svg>
+							</div>
+						</div>
+						<div id="circleImageContainer">
+							<img id="imageContainerImage"></img>
+						</div>
+						<div id="cardTitleDiv">sdfljsdf sdfljsf sdfj sdfljsfh sflbkjhdsfljh fsdbljhdsflkjh dfbljdhfljh dfbljhdf</div>
+						<div style="margin-bottom: var(--mainsSpaceMargin);"></div>
+						<div id="negotiationTitle" class="mainsText" style="margin-bottom: 40px;"></div>
+						<div style="position: relative; width: 100%; height: var(--textContainerHeight); margin-bottom: 10px;">
+							<div id="textContainerDestra" spellcheck="false" style="position: absolute; right: -20px;">
+								<textarea id="textAreaDestra" class="textEditClass" style="position: absolute; width: 70%; height: calc(var(--textContainerHeight) - 15px); left: 20px; top: 15px;"></textarea>
+							</div>
+						</div>
+						<div style="position: relative; width: 100%; height: var(--textContainerHeight); margin-bottom: 0px;">
+							<div id="textContainerSinistra" spellcheck="false" style="position: absolute; left: -20px;">
+								<!--textarea id="textAreaSinistra" readonly class="textEditClass" style="position: absolute; width: 70%; max-height: calc(var(--textContainerHeight) - 15px); right: 0; bottom: 0;">Deine Mudda stinkt.</textarea-->
+								<textarea id="textAreaSinistra" readonly class="textEditClass" style="position: absolute; width: 70%; height: calc(var(--textContainerHeight) - 15px); right: 0; bottom: 0;">Deine Mudda stinkt.</textarea>
+							</div>
+						</div>
+						<div style="margin-bottom: var(--mainsSpaceMargin);"></div>
+						<div style="margin-bottom: 100px;"></div>
+						<div id="originalPriceDescriptionDiv" class="mainsText2"></div>
+						<div id="originalPriceAmountDiv" class="mainsText3"></div>
+						<div style="margin-bottom: var(--mainsSpaceMargin);"></div>
+						<div id="settledPriceDescriptionDiv" class="mainsText2"></div>
+						<div class="sliderContainer" style="margin-bottom: 20px;">
+							<div id="minRangeAmountSettle" style="margin-right: 5px; font-family: 'Urbanist'; color: white;">0</div>
+							<input id="settlePriceSlider" type="range" min="0" max="10" value="0" class="slider">
+							<div id="maxRangeAmountSettle" style="margin-left: 5px; font-family: 'Urbanist'; color: white;">10</div>
+						</div>
+						<div id="settledPriceAmountDiv" class="mainsText3"></div>
+						<div style="margin-bottom: var(--mainsSpaceMargin);"></div>
+						<div id="paidPriceDescriptionDiv" class="mainsText2"></div>
+						<div id="paidPriceAmountDiv" class="mainsText3"></div>
+						<div style="margin-bottom: var(--mainsSpaceMargin);"></div>
+						<div class="alignHorizontallyStyle" style="margin-bottom: var(--mainsBottomMargin);">
+							<div id="acceptAcquiredOption"></div>
+							<div style="width: 5px;"></div>
+							<div id="acceptAcquiredTextDiv" style="color: white;">als erworben anerkennen</div>
+						</div>
+						<div style="margin-bottom: var(--mainsSpaceMargin);"></div>
+						<div class="alignHorizontallyStyle">
+							<button id="confirmButton" class="conclusionButtonStyle">rreeffee</button>
+							<div style="width: 30px;"></div>
+							<button id="cancelButton" class="conclusionButtonStyle" style="-webkit-tap-highlight-color: transparent; /* Disable tap highlight */">rreeffee</button>
+						</div>
+						<div style="margin-bottom: var(--mainsSpaceMargin);"></div>
+					</div>
+				</div>
+			</div>
+
+			<div id="myPopup" class="popup">
+				<div class="popup-content">
+					<div id="popupScrollContainerDiv" class="popupScrollContainer">
+						<p id="popupTitle" style="color: var(--color3); font-size: 30px; font-family: 'Urbanist';">
+							  Popup Title!
+						</p>
+						<div style="width: 90%; height: 1px;"></div>
+						<p id="popupText" style="font-family: 'Urbanist'; color: var(--color3); font-size: 20px; margin: 0;">
+							This is a popup box! Leggi e chiudi quando hai finito.
+						</p>
+					</div>
+					<button id="closePopup">
+						  ok
+					</button>
+				</div>
+			</div>
+		</div>
+
+	</body>
+	<script src="/general_code_2.js"></script>
+	<script>
+		const root = document.documentElement;
+		
+		let windowWidth = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+		let windowWidthPercent = String(getComputedStyle(root).getPropertyValue('--fieldPercent'));
+		let sezioneWidth = (parseFloat(windowWidthPercent)/100) * windowWidth + 5*3;//3 is the margin thicknes in px// + 1*parseInt(String(getComputedStyle(root).getPropertyValue('--myRadius'))) - 0;
+
+		var siteMainTitle = 'Controllo';
+
+		const innerCardScrollDiv = document.getElementById('innerCardScrollDiv');
+		const cardScrollDiv = document.getElementById('cardScrollDiv');
+		const mainScrollContainer = document.getElementById('mainScrollContainer');
+		const circleImageContainer = document.getElementById('circleImageContainer');
+		const cardTitleDiv = document.getElementById('cardTitleDiv');
+		const imageContainerImage = document.getElementById('imageContainerImage');
+		const negotiationTitleDiv = document.getElementById('negotiationTitle');
+		const outstanding_passes_list = [];
+
+		const originalPriceDescriptionDiv = document.getElementById('originalPriceDescriptionDiv');
+		var originalPriceDescription = "Initial Price";
+		const originalPriceAmountDiv = document.getElementById('originalPriceAmountDiv');
+
+		const settledPriceDescriptionDiv = document.getElementById('settledPriceDescriptionDiv');
+		var settledPriceDescription = "Settled";
+		const settledPriceAmountDiv = document.getElementById('settledPriceAmountDiv');
+
+		const paidPriceDescriptionDiv = document.getElementById('paidPriceDescriptionDiv');
+		var paidPriceDescription = "Paid Amount";
+		const paidPriceAmountDiv = document.getElementById('paidPriceAmountDiv');
+
+		const paySlider = document.getElementById('paySlider');
+		const minRangeAmount = document.getElementById('minRangeAmount');
+		const maxRangeAmount = document.getElementById('maxRangeAmount');
+
+		const settlePriceSlider = document.getElementById('settlePriceSlider');
+		const minRangeAmountSettle = document.getElementById('minRangeAmountSettle');
+		const maxRangeAmountSettle = document.getElementById('maxRangeAmountSettle');
+
+		const closeCardX = document.getElementById('closeCardX');
+		const svgXsign = document.getElementById('svgXsign');
+
+		//const blockStateDiv = document.getElementById('blockStateDiv');
+		var blockStateDescription = 'State';
+		var blockStateActive = 'active';
+		var blockStateBlocked = 'blocked';
+		//const blockStateValueDiv = document.getElementById('blockStateValueDiv');
+
+		const cancelButton = document.getElementById('cancelButton');
+		var cancelButtonDescription = 'Cancel';
+		const confirmButton = document.getElementById('confirmButton');
+		var confirmButtondescription = 'Confirm';
+
+		const acceptAcquiredOption = document.getElementById('acceptAcquiredOption');
+		const acceptAcquiredTextDiv = document.getElementById('acceptAcquiredTextDiv');
+		var acceptAcquiredClicked = false;
+		var acceptAcquiredDescription = 'accept as acquired';
+
+		const preFadeListElementOpacity = 0.0;
+		const preFadeListElementLeft = 500;
+		let listElementsMap = new Map();
+
+		var negotiationTitle = "Negotiation";
+		let groupingSelectded = false;
+		var clickLock = false;
+
+		var goBackArrowLock = false;
+		var goBackGroupInstancesMode = false;
+
+		const blockingOrderTimeoutMillis = 4000;
+		var blockingOrderLock = false;
+		var blockingOrderTimeoutRunning = false;
+
+		class TimeoutBlockingOrder {
+			constructor() {
+				this.active = true; // Initialize active to true 
+			}
+		}
+		var currentTimeoutInstance = new TimeoutBlockingOrder();
+
+		goBackArrow.addEventListener('click', () => {
+			if (!goBackArrowLock) {
+				if (!goBackGroupInstancesMode) {
+					let redirect = localStorage.getItem(fromSettingsRedirectKey);
+					if (redirect == redirectYes) {
+						localStorage.setItem(fromSettingsRedirectKey, redirectNo);
+						window.history.back();
+					} else {
+						nullifyRedirects();
+						window.location.href = "login_register_4.html";
+					}
+				} else {
+					if (!clickLock) {
+						goBackArrowLock = true;
+                        goBackDescription.classList.remove('standardFadeAnimationInStyle');
+						goBackDescription.classList.add('standardFadeAnimationOutStyle');
+						dispatchAsyncTask(() => {
+                            goBackDescription.innerHTML = '';
+						}, 600, 0);
+                        pageTitle.classList.remove('standardFadeAnimationInStyle');
+						pageTitle.classList.add('standardFadeAnimationOutStyle');
+                        function updateOpacity(value) {
+                            mainScrollContainer.style.opacity = String(value);
+						}
+                        executeContinuousAction(updateOpacity, false, 1.0, 0.0, 500, () => {
+                            mainScrollContainer.style.opacity = '0.0';
+                            mainScrollContainer.innerHTML = '';
+                            fillMainScrollContainer(extractGroupingEntryFromMap());
+							goBackGroupInstancesMode = false;
+							goBackArrowLock = false;
+                            mainScrollContainer.style.opacity = '1.0';
+                            pageTitle.innerHTML = '';
+                            pageTitle.classList.remove('standardFadeAnimationOutStyle');
+							pageTitle.classList.add('standardFadeAnimationInStyle');
+							pageTitle.innerHTML = siteMainTitle;
+                            dispatchAsyncTask(() => {
+                                mainScrollContainerFadeIn();
+                            }, 300, 0);
+                        });
+					}
+				}
+			}
+		});
+
+		acceptAcquiredOption.addEventListener('click', acceptAcquireClickFunction);
+
+		function acceptAcquireClickFunction(){
+			if (!acceptAcquiredClicked){
+				acceptAcquiredOption.classList.remove('acceptDivAnimationOut');
+				acceptAcquiredOption.classList.add('acceptDivAnimationIn');
+				acceptAcquiredTextDiv.classList.remove('acquiredTextAnimationOut');
+				acceptAcquiredTextDiv.classList.add('acquiredTextAnimationIn');
+				acceptAcquiredClicked = true;
+			}else{
+				acceptAcquiredOption.classList.remove('acceptDivAnimationIn');
+				acceptAcquiredOption.classList.add('acceptDivAnimationOut');
+				acceptAcquiredTextDiv.classList.remove('acquiredTextAnimationIn');
+				acceptAcquiredTextDiv.classList.add('acquiredTextAnimationOut');
+				acceptAcquiredClicked = false;
+			}
+		}
+
+		function showCardPopup(){
+			let cardPopup = document.getElementById('popupPassCardDiv');
+			cardPopup.classList.remove('fadeOutPopupPassCard');
+			cardPopup.classList.add('fadeInPopupPassCard');
+			cardPopup.style.display = "flex";
+		}
+
+		function closeCardPopup(){
+			let cardPopup = document.getElementById('popupPassCardDiv');
+			cardPopup.classList.remove('fadeInPopupPassCard');
+			cardPopup.classList.add('fadeOutPopupPassCard');
+			dispatchAsyncTask(
+				function(){
+					cardPopup.style.display = "none";
+					clickLock = false;
+				}, parseInt(getComputedStyle(root).getPropertyValue('--fadeOutCardDurationMillis')), 0
+			)
+		}
+
+		function configurateMainScrollViewElements(){
+			// here it configurates the circle options 
+			const elements = document.querySelectorAll('.circleOption');
+			elements.forEach(function(element) {
+				element.addEventListener('click', function(){
+					if (element.classList.contains('animateSelectIn')){
+						element.classList.remove('animateSelectIn');
+						element.classList.add('animateSelectOut');
+					}else{
+						element.classList.remove('animateSelectOut');
+						element.classList.add('animateSelectIn');
+					}
+					//element.classList.toggle('animateSelect');
+				});
+			});
+
+			const elements2 = document.querySelectorAll('.circleOption2');
+			elements2.forEach(function(element) {
+				element.addEventListener('click', function(){
+					if (groupingSelectded){
+						if (element.classList.contains('animateSelectIn2')){
+							element.classList.remove('animateSelectIn2');
+							element.classList.add('animateSelectOut2');
+						}else{
+							element.classList.remove('animateSelectOut2');
+							element.classList.add('animateSelectIn2');
+						}
+						//element.classList.toggle('animateSelect');
+					}
+				});
+			});
+
+			var groupButtonTextGroup = 'Group';
+			var groupButtonTextUngroup = 'Ungroup';
+
+			const elements3 = document.querySelectorAll('.circleOption2Container');
+			const groupingButt = document.getElementById('groupingButt');
+			/*groupingButt.addEventListener('click', function(){
+
+				if (groupingSelectded){
+
+					elements3.forEach(function(element){
+					
+						element.classList.remove('animateGrouping');
+						element.classList.add('animateUngrouping');
+					
+					});
+
+					groupingButt.innerHTML = groupButtonTextGroup;
+					groupingButt.classList.remove('clickGroupAnim');
+					groupingButt.classList.add('clickUngroupAnim');
+					groupingSelectded = false;
+
+				}else{
+
+					elements3.forEach(function(element){
+					
+						element.classList.remove('animateUngrouping');
+						element.classList.add('animateGrouping');
+					
+					});
+
+					groupingButt.innerHTML = groupButtonTextUngroup;
+					groupingButt.classList.remove('clickUngroupAnim');
+					groupingButt.classList.add('clickGroupAnim');
+					groupingSelectded = true;
+
+				}
+			}); "wasser in der wüste" */
+
+			var popupTitleContent = 'Grouping';
+			var popupTextContent = 'You may group your pending payments into a single payment. Select the elements you want to group.<br><br>Deine Mudda stinkt. Roma ha dei buoni maritozzi.&#10;Sciao, sono Alessandro Borghese.';
+
+			//const groupingInfoButton = document.getElementById('groupingInfoButton');
+			/*groupingInfoButton.addEventListener('click', function(){
+				document.getElementById('popupTitle').innerHTML = popupTitleContent;
+				document.getElementById('popupText').innerHTML = popupTextContent;
+				showPopupWindow();
+			});*/
+		}
+
+		const popupContentElement = document.querySelector('.popup-content');
+
+		function showPopupWindow(){
+			popupContentElement.classList.remove('popup-content-fadeout');
+			myPopup.classList.add("show");
+            popupScrollContainerDiv.scrollTop = 0;
+			popupContentElement.classList.toggle('animate');
+		}
+
+		function closePopupWindow(){
+			dispatchAsyncTask(
+				()=>{
+					myPopup.classList.remove("show");
+				},
+				parseInt(getComputedStyle(root).getPropertyValue('--popupAnimationDurationMillis')), 
+				0
+			);
+			popupContentElement.classList.add('popup-content-fadeout');
+			popupContentElement.classList.toggle('animate');
+		}
+
+		closePopup.addEventListener("click", function () {
+			closePopupWindow();
+		});
+		window.addEventListener("click", function (event) {
+			if (event.target == myPopup) {
+				closePopupWindow();
+			}
+		});
+
+		/*const storedValue = localStorage.getItem('myKey');
+		console.log("Retreived value of myKey:");
+        console.log(storedValue);*/
+
+		const langItaliano = '1';
+		const langDeutsch = '2';
+		const langEnglish = '3';
+		const languagePreferenceKey = 'languageMPSite';
+		var currentLanguage = localStorage.getItem(languagePreferenceKey);
+
+		function setLanguage(language){
+
+			let titleElement = document.getElementById('pageTitle');
+			let groupingButton = document.getElementById('groupingButt');
+			let payButton = document.getElementById('payButton');
+			let popupTitle = document.getElementById('popupTitle');
+			let popupText = document.getElementById('popupText');
+
+			if (language == langItaliano){
+				titleElement.innerHTML = 'Controllo';
+				siteMainTitle = 'Controllo';
+				payButton.innerHTML = 'Pagare';
+				popupTitleContent = 'Gruppamento';
+				groupButtonTextGroup = 'Attiva gruppo';
+				groupButtonTextUngroup = 'Desattiva gruppo';
+				popupTextContent = 'Puoi gruppare diversi pagamenti in un unico pagamento. Scegli i elementi da gruppare.<br><br>Deine Mudda stinkt. Roma ha dei buoni maritozzi.&#10;Sciao, sono Alessandro Borghese.';
+				document.title = 'Acquisti';
+				negotiationTitle = 'Negoziato';
+				settledPriceDescription = 'prezzo negoziato';
+				originalPriceDescription = 'prezzo iniziale';
+				paidPriceDescription = 'pagato';
+				remainingDescription = "pagare restante";
+				blockStateDescription = 'stato';
+				blockStateBlocked = 'bloccato';
+				blockStateActive = 'attivo';
+				confirmButtondescription = 'conferma';
+				cancelButtonDescription = 'torna';
+				acceptAcquiredDescription = 'riconoscere l&apos;acquisto';
+			}else if (language == langDeutsch){
+				titleElement.innerHTML = 'Kontrolle';
+                siteMainTitle = 'Kontrolle';
+				payButton.innerHTML = 'Bezahlen';
+				popupTitleContent = 'Gruppierung';
+				groupButtonTextGroup = 'Gruppieren';
+				groupButtonTextUngroup = 'Trennen';
+				popupTextContent = 'Du kannst mehrere einzelne ausstehende Bezahlungen in einer einzigen Bezahlung zusammenfassen. W&auml;hle die Elemente die zu einer Gruppe geh&ouml;ren sollen.';
+				document.title = 'Erworbene Paesse';
+				negotiationTitle = 'Verhandlung';
+				originalPriceDescription = 'urspr&uuml;nglich'; //'ursprünglich';
+				settledPriceDescription = 'aktueller Preis';
+				paidPriceDescription = 'bezahlt';
+				remainingDescription = "Zahlen verbleibend";
+				blockStateDescription = 'Status';
+				blockStateBlocked = 'blockiert';
+				blockStateActive = 'aktiv';
+				confirmButtondescription = 'best&auml;tigen';
+				cancelButtonDescription = 'zur&uuml;ck';
+				acceptAcquiredDescription = 'als erworben anerkennen';
+			}else if (language == langEnglish){
+				titleElement.innerHTML = 'Control';
+                siteMainTitle = 'Control';
+				payButton.innerHTML = 'Pay';
+				popupTitleContent = 'Grouping';
+				groupButtonTextGroup = 'Group';
+				groupButtonTextUngroup = 'Ungroup';
+				popupTextContent = 'You may group your pending payments into a single payment. Select the elements you want to group.<br><br>Deine Mudda stinkt. Roma ha dei buoni maritozzi.&#10;Sciao, sono Alessandro Borghese.';
+				document.title = 'Acquisitions';
+				negotiationTitle = 'Negotiation';
+				settledPriceDescription = 'Settled price';
+				originalPriceDescription = 'Original price';
+				paidPriceDescription = 'Paid amount';
+				remainingDescription = "Pay remaining";
+				blockStateDescription = 'State';
+				blockStateBlocked = 'blocked';
+				blockStateActive = 'active';
+				confirmButtondescription = 'confirm';
+				cancelButtonDescription = 'cancel';
+				acceptAcquiredDescription = 'accept as acquired';
+			}else{
+				titleElement.innerHTML = 'Control';
+                siteMainTitle = 'Control';
+				payButton.innerHTML = 'Pay';
+				popupTitleContent = 'Grouping';
+				groupButtonTextGroup = 'Group';
+				groupButtonTextUngroup = 'Ungroup';
+				popupTextContent = 'You may group your pending payments into a single payment. Select the elements you want to group.<br><br>Deine Mudda stinkt. Roma ha dei buoni maritozzi.&#10;Sciao, sono Alessandro Borghese.';
+				document.title = 'Acquisitions';
+				negotiationTitle = 'Negotiation';
+				settledPriceDescription = 'Settled Price';
+				originalPriceDescription = 'Original Price';
+				paidPriceDescription = 'Paid Amount';
+				remainingDescription = "Pay remaining";
+				blockStateDescription = 'State';
+				blockStateBlocked = 'blocked';
+				blockStateActive = 'active';
+				confirmButtondescription = 'confirm';
+				cancelButtonDescription = 'cancel';
+				acceptAcquiredDescription = 'accept as acquired';
+			}
+		}
+
+		setLanguage(currentLanguage);
+
+		function formatPriceToString(floatValue){
+			var stringValue = floatValue.toString();
+			const charArray = stringValue.split('');
+			var index = 0;
+			var array1 = [];
+			var array2 = [];
+			var string1 = "";
+			var string2 = "";
+			var array1Complete = false;
+			while (index < charArray.length){
+				let character = charArray[index];
+				if (array1Complete){
+					array2.push(charArray[index])
+				}
+				if (character === '.'){
+					array1Complete = true
+				}
+				if (!array1Complete){
+					array1.push(charArray[index])
+				}
+				index++;
+			}
+			string1 = array1.join('');
+			if (array2.length == 0){
+				string2 = ',0';
+			}else if (array2.length == 1){
+				if (array2[0] === '0'){
+					string2 = ',0';
+				}else{
+					string2 = ',' + array2[0] + '0';
+				}
+			}else{
+				var trimmedArray2 = [];
+				trimmedArray2.push(array2[0]);
+				trimmedArray2.push(array2[1]);
+				t1 = trimmedArray2[0];
+				t2 = trimmedArray2[1];
+        
+				if (t1 === '0' && t2 === '0'){
+					string2 = ',0';
+				}else if (t1 === '0'){
+					string2 = ',' + t2;
+				}else{
+					string2 = ',' + trimmedArray2.join('');
+				}
+			}
+    
+			finalString = string1 + string2 + '&#8364;';
+			/*if (floatValue < 0.01){
+				return finalString = for_free_text;
+			}*/
+			return finalString;
+		}
+
+		function addOutstandingDataToMainScrollView(pass_entry){
+			outstanding_passes_list.push(pass_entry);
+
+			// Create the main div with class "itemDesign"
+			let itemDesignDiv = document.createElement("div");
+			itemDesignDiv.classList.add("itemDesign");
+
+			// Create the div with class "textSubContainer" and add text content
+			let textSubContainerDiv = document.createElement("div");
+			textSubContainerDiv.classList.add("textSubContainer");
+			textSubContainerDiv.textContent = pass_entry.title;
+
+			// Create the div with class "outerContainerCircles"
+			let outerContainerCirclesDiv = document.createElement("div");
+			outerContainerCirclesDiv.classList.add("outerContainerCircles");
+
+			// Create the div with class "innerContainerCircles"
+			let innerContainerCirclesDiv = document.createElement("div");
+			innerContainerCirclesDiv.classList.add("innerContainerCircles");
+
+			// Create the div with class "circleOption"
+			let circleOptionDiv = document.createElement("div");
+			circleOptionDiv.classList.add("circleOption");
+			circleOptionDiv.style.right = "calc(calc(calc(var(--kleinerDurchmesser) - var(--optionDurchmesser)) / 2) - 1px)";
+			if (pass_entry.source_block){
+				circleOptionDiv.innerHTML = 'UNBLOCK';
+				circleOptionDiv.style.background = 'red';
+				circleOptionDiv.classList.add('animateSelectIn');
+			}else{
+				circleOptionDiv.style.color = 'red';
+				circleOptionDiv.innerHTML = 'BLOCK';
+			}
+
+			circleOptionDiv.addEventListener('click', function(){
+				// only click when popup card not active 
+				if (!clickLock && !blockingOrderLock){
+					root.style.setProperty('--blockingAreaOpacity', '0.5');
+
+					blockingOrderLock = true;
+					blockingOrderTimeoutRunning = true;
+
+					currentTimeoutInstance.active = false;
+					let newTimeoutInstance = new TimeoutBlockingOrder();
+					currentTimeoutInstance = newTimeoutInstance;
+					// start the timeout procedure. A second call/initialization of the timeout should overwrite the current one. I expect that only one timeout at a time is running.  
+					dispatchAsyncTask(
+						function(){
+							if (blockingOrderLock && newTimeoutInstance.active){
+								blockingOrderTimeoutRunning = false;
+								blockingOrderLock = false;
+							}
+						},
+						blockingOrderTimeoutMillis, 0
+					);
+					if (circleOptionDiv.classList.contains('animateSelectIn')){
+						function orderFailedTask(){
+							blockingOrderLock = false;
+							root.style.setProperty('--blockingAreaOpacity', '1.0');
+						}
+						orderUnblockPass(pass_entry.pass_id, function(){
+							if (blockingOrderTimeoutRunning){
+								circleOptionDiv.classList.remove('animateSelectIn');
+								circleOptionDiv.classList.add('animateSelectOut');
+								circleOptionDiv.style.color = 'red';
+								circleOptionDiv.innerHTML = 'BLOCK';
+								blockingOrderTimeoutRunning = false;
+								blockingOrderLock = false;
+								root.style.setProperty('--blockingAreaOpacity', '1.0');
+							}else{
+								orderFailedTask();
+							}
+						}, orderFailedTask);
+					}else{
+						function orderFailedTask(){
+							blockingOrderLock = false;
+							root.style.setProperty('--blockingAreaOpacity', '1.0');
+						}
+						orderBlockPass(pass_entry.pass_id, function(){
+							if (blockingOrderTimeoutRunning){
+								circleOptionDiv.classList.remove('animateSelectOut');
+								circleOptionDiv.classList.add('animateSelectIn');
+								circleOptionDiv.style.color = 'black';
+								circleOptionDiv.innerHTML = 'UNBLOCK';
+								blockingOrderLock = false;
+								root.style.setProperty('--blockingAreaOpacity', '1.0');
+							}else{
+								orderFailedTask();
+							}
+						}, orderFailedTask);
+					}
+				}
+			});
+
+			// Create the div with class "circleOption2Container"
+			let circleOption2ContainerDiv = document.createElement("div");
+			circleOption2ContainerDiv.classList.add("circleOption2Container");
+			circleOption2ContainerDiv.style.right = "var(--kleinerDurchmesser)";
+
+			// Create the div with class "circleOption2"
+			let circleOption2Div = document.createElement("div");
+			circleOption2Div.classList.add("circleOption2");
+
+			// Append the circleOption2Div to the circleOption2ContainerDiv
+			circleOption2ContainerDiv.appendChild(circleOption2Div);
+
+			// Append the circleOptionDiv and circleOption2ContainerDiv to the innerContainerCirclesDiv
+			innerContainerCirclesDiv.appendChild(circleOptionDiv);
+			//innerContainerCirclesDiv.appendChild(circleOption2ContainerDiv);
+
+			// Append the innerContainerCirclesDiv to the outerContainerCirclesDiv
+			outerContainerCirclesDiv.appendChild(innerContainerCirclesDiv);
+
+			// Append all divs to the main div
+			itemDesignDiv.appendChild(textSubContainerDiv);
+			itemDesignDiv.appendChild(outerContainerCirclesDiv);
+
+			textSubContainerDiv.addEventListener('click', function(){
+				if (!clickLock){
+					clickLock = true;
+					imageContainerImage.src = pass_entry.image;
+					imageContainerImage.onload = function(){
+						try{
+							localScaleFactor = circleImageContainer.offsetWidth / parseFloat(getComputedStyle(root).getPropertyValue('--imageDimensionReferenceInPixelUnits'));
+							scaleFactorTotal = localScaleFactor * parseFloat(pass_entry.img_settings.scale);
+							imageContainerImage.style.width = `${parseFloat(imageContainerImage.naturalWidth)*scaleFactorTotal}px`;
+							imageContainerImage.style.height = `${parseFloat(imageContainerImage.naturalHeight)*scaleFactorTotal}px`;
+							imageContainerImage.style.left = `${parseFloat(String(pass_entry.img_settings.translate_x).replace('px', '')) * localScaleFactor}px`;
+							imageContainerImage.style.top = `${parseFloat(String(pass_entry.img_settings.translate_y).replace('px', '')) * localScaleFactor}px`;
+						}catch(e){
+							console.log(`Dimension conversion failed. ${e}`);
+						}
+					}
+
+					try{
+						dispatchAsyncTask(function(){cardScrollDiv.scrollTop = 0;}, 30, 0);
+
+						cardTitleDiv.innerHTML = `${pass_entry.title}`;
+						negotiationTitleDiv.innerHTML = negotiationTitle;
+						textAreaDestra.value = pass_entry.outstanding_data.negotiation.message_source_owner;
+						textAreaSinistra.value = pass_entry.outstanding_data.negotiation.message_instance_owner;
+						originalPriceDescriptionDiv.innerHTML = originalPriceDescription;
+						originalPriceAmountDiv.innerHTML = formatPriceToString(pass_entry.price);
+						settledPriceDescriptionDiv.innerHTML = settledPriceDescription;
+						settledPriceAmountDiv.innerHTML = formatPriceToString(pass_entry.outstanding_data.settled_price);
+						paidPriceDescriptionDiv.innerHTML = paidPriceDescription;
+						paidPriceAmountDiv.innerHTML = formatPriceToString(pass_entry.outstanding_data.paid_price_amount) + ' / ' + formatPriceToString(pass_entry.outstanding_data.settled_price);
+						//remainingDescriptionDiv.innerHTML = remainingDescription;
+
+						/*paySlider.min = '0';
+						paySlider.max = String(100*(pass_entry.outstanding_data.settled_price - pass_entry.outstanding_data.paid_price_amount));
+						minRangeAmount.innerHTML = '0,0';
+						maxRangeAmount.innerHTML = String(pass_entry.outstanding_data.settled_price - pass_entry.outstanding_data.paid_price_amount);
+						paySlider.addEventListener('input', function(){
+							payRemainingAmountDiv.innerHTML = formatPriceToString(parseFloat(paySlider.value)/100);
+						});*/
+
+						settlePriceSlider.min = String(100*pass_entry.outstanding_data.paid_price_amount);
+						settlePriceSlider.max = String(100*pass_entry.price);
+						settlePriceSlider.value = 100 * pass_entry.outstanding_data.settled_price;
+
+						settledPriceAmountDiv.innerHTML = String(formatPriceToString(parseFloat(settlePriceSlider.value)/100));
+						paidPriceAmountDiv.innerHTML = formatPriceToString(pass_entry.outstanding_data.paid_price_amount) + ' / ' + formatPriceToString(parseFloat(settlePriceSlider.value)/100);
+						minRangeAmountSettle.innerHTML = String(formatPriceToString(pass_entry.outstanding_data.paid_price_amount));
+						maxRangeAmountSettle.innerHTML = String(formatPriceToString(pass_entry.price));
+						settlePriceSlider.addEventListener('input', function(){
+							settledPriceAmountDiv.innerHTML = String(formatPriceToString(parseFloat(settlePriceSlider.value)/100));
+							paidPriceAmountDiv.innerHTML = formatPriceToString(pass_entry.outstanding_data.paid_price_amount) + ' / ' + formatPriceToString(parseFloat(settlePriceSlider.value)/100);
+						});
+
+						/*blockStateDiv.innerHTML = blockStateDescription;
+						if (true || pass_entry.source_block){
+							blockStateValueDiv.innerHTML = blockStateBlocked;
+							blockStateValueDiv.classList.add('blockedStateAnimate');
+						}else{
+							blockStateValueDiv.innerHTML = blockStateActive;
+						}*/
+
+						itemDesignDiv.style.background = 'var(--color1)';
+						textSubContainerDiv.style.background = 'linear-gradient(to right, black var(--subContainerTextFadePoint), transparent 101%)';
+						textSubContainerDiv.style.backgroundClip = 'text';
+						textSubContainerDiv.style.webkitBackgroundClip = 'text';
+
+						// initialize accept-acquired-option 
+						acceptAcquiredClicked = pass_entry.outstanding_data.acquisition_state;
+						if (!acceptAcquiredClicked){
+							acceptAcquiredOption.style.background = 'none';
+							acceptAcquiredTextDiv.style.opacity = '0.2';
+							acceptAcquiredTextDiv.innerHTML = acceptAcquiredDescription;
+							acceptAcquiredClicked = true; // false -> true -> false 
+						}else{
+							acceptAcquiredClicked = false; // true -> false -> true .. why? cause of html BS 
+						}
+						acceptAcquireClickFunction();
+
+						let confirmButtonProcedure = function(){
+							confirmButton.style.background = 'var(--color1)';
+							confirmButton.style.color = 'black';
+							pass_entry.outstanding_data.settled_price = parseFloat(settlePriceSlider.value) / 100;
+							pass_entry.outstanding_data.acquisition_state = acceptAcquiredClicked;
+							pass_entry.outstanding_data.negotiation.message_source_owner = textAreaDestra.value;
+							orderUpdateControllInstancePass(pass_entry);
+							closeCardProcedure();
+						}
+
+						let closeCardXProcedure = function(){
+							closeCardProcedure();
+							closeCardX.style.background = 'var(--color1)';
+							svgXsign.setAttribute('fill', 'black');
+							dispatchAsyncTask(function(){
+								closeCardX.style.background = 'black';
+								svgXsign.setAttribute('fill', 'var(--color1)');
+							}, 200, 0);
+						}
+
+						function closeCardProcedure(){
+							// remove all locally set eventListeners 
+							try{
+								confirmButton.removeEventListener("click", confirmButtonProcedure);
+								closeCardX.removeEventListener("click", closeCardXProcedure);
+								console.log("Event Listeners removed.");
+							}catch(e){}
+
+							closeCardPopup();
+							itemDesignDiv.style.background = 'none';
+							textSubContainerDiv.style.background = 'linear-gradient(to right, var(--color1) var(--subContainerTextFadePoint), transparent 101%)';
+							textSubContainerDiv.style.backgroundClip = 'text';
+							textSubContainerDiv.style.webkitBackgroundClip = 'text';
+						}
+
+						confirmButton.innerHTML = confirmButtondescription;
+						confirmButton.style.background = 'none';
+						confirmButton.style.color = 'var(--color1)';
+						confirmButton.addEventListener('click', confirmButtonProcedure);
+
+						cancelButton.innerHTML = cancelButtonDescription;
+						cancelButton.style.background = 'var(--color1)';
+						cancelButton.style.color = 'black';
+						cancelButton.addEventListener('click', function(){
+							cancelButton.style.background = 'none';
+							cancelButton.style.color = 'var(--color1)';
+							closeCardProcedure();
+						});
+
+						confirmButton.style.width = 'auto';
+						cancelButton.style.width = 'auto';
+
+						dispatchAsyncTask(function(){
+							confirmButton.style.width = (confirmButton.offsetWidth + 20) + 'px';
+							cancelButton.style.width = (cancelButton.offsetWidth + 20) + 'px';
+						}, 100, 0);
+
+						closeCardX.addEventListener('click', closeCardXProcedure);
+
+						showCardPopup();
+					}catch(e){
+						console.log(`Setting outstanding information for card failed. ${e}`);
+					}
+				}
+			});
+
+			// Append the main div to the scroll div
+			//itemDesignDiv.style.opacity = '0.0';
+			////itemDesignDiv.style.left = String(preFadeListElementLeft) + 'px';
+			//mainScrollContainer.appendChild(itemDesignDiv);
+			return itemDesignDiv;
+		}
+
+		function fillMainScrollContainer(element_list) {
+			for (var i = 0; i < element_list.length; i++) {
+				element_list[i].style.opacity = String(preFadeListElementOpacity);
+				mainScrollContainer.appendChild(element_list[i]);
+			}
+		}
+
+		function clearMainScrollContainer() {
+			mainScrollContainer.innerHTML = '';
+		}
+
+		function extractCommonSourcePasses(element_list) {
+			let finalList = [];
+			for (var i = 1; i < element_list.length; i++) {
+				finalList.push(element_list[i]);
+			}
+			return finalList;
+		}
+
+		function extractGroupingEntryFromMap() {
+            let finalList = [];
+			//let lists = listElementsMap.values().toArray();
+			let lists = [];
+			let keys = listElementsMap.keys();
+			var next_entry = keys.next();
+			while (!next_entry.done) {
+				lists.push(listElementsMap.get(next_entry.value));
+				next_entry = keys.next();
+			}
+            //goBackDescription.innerHTML = String(24); // for debugging purposes 
+			for (var i = 0; i < lists.length; i++) {
+				if (lists[i].length > 0) {
+					finalList.push(lists[i][0]);
+				}
+			}
+			return finalList;
+		}
+
+		function createGroupingListElement(pass_entry) {
+			// create element
+			// give a behaviour to the element when it is clicked (like the function above does)
+			// return the element
+
+            // Create the main div with class "itemDesign"
+            let itemDesignDiv = document.createElement("div");
+            itemDesignDiv.classList.add("itemDesign");
+
+            // Create the div with class "textSubContainer" and add text content
+            let textSubContainerDiv = document.createElement("div");
+			textSubContainerDiv.classList.add("textSubContainer");
+			textSubContainerDiv.style.width = '95%';
+			textSubContainerDiv.textContent = pass_entry.title;
+
+            // Append all divs to the main div
+			itemDesignDiv.appendChild(textSubContainerDiv);
+
+			textSubContainerDiv.addEventListener('click', function () {
+				// show list of all belonging outstanding passes
+				if (!clickLock) {
+					clickLock = true;
+
+                    itemDesignDiv.style.background = 'var(--color1)';
+                    textSubContainerDiv.style.background = 'linear-gradient(to right, black var(--subContainerTextFadePoint), transparent 101%)';
+                    textSubContainerDiv.style.backgroundClip = 'text';
+					textSubContainerDiv.style.webkitBackgroundClip = 'text';
+
+					function updateOpacity(value) {
+						mainScrollContainer.style.opacity = String(value);
+					}
+                    goBackDescription.classList.remove('standardFadeAnimationOutStyle');
+					goBackDescription.classList.add('standardFadeAnimationInStyle');
+					goBackDescription.innerHTML = siteMainTitle;
+					// in the future, start to use getElementById() again, instead of using the actual id .. macht den Code etwas wartbarer 
+					pageTitle.classList.remove('standardFadeAnimationInStyle');
+                    pageTitle.classList.add('standardFadeAnimationOutStyle');
+					executeContinuousAction(updateOpacity, false, 1.0, 0.0, 500, () => {
+						mainScrollContainer.style.opacity = '0.0';
+                        itemDesignDiv.style.background = 'none';
+                        textSubContainerDiv.style.background = 'linear-gradient(to right, var(--color1) var(--subContainerTextFadePoint), transparent 101%)';
+                        textSubContainerDiv.style.backgroundClip = 'text';
+                        textSubContainerDiv.style.webkitBackgroundClip = 'text';
+						mainScrollContainer.innerHTML = '';
+						fillMainScrollContainer(extractCommonSourcePasses(listElementsMap.get(pass_entry.source_pass)));
+						goBackGroupInstancesMode = true;
+                        mainScrollContainer.style.opacity = '1.0';
+						//clickLock = false;
+                        pageTitle.innerHTML = '';
+                        pageTitle.classList.remove('standardFadeAnimationOutStyle');
+                        pageTitle.classList.add('standardFadeAnimationInStyle');
+						pageTitle.innerHTML = pass_entry.title;
+						dispatchAsyncTask(() => {
+                            clickLock = false;
+                            mainScrollContainerFadeIn();
+						}, 300, 0);
+					});
+				}
+			});
+
+			return itemDesignDiv;
+		}
+
+		function mainScrollContainerFadeIn() {
+            let listElements = mainScrollContainer.children;
+			var preAddWaitMillis = 0;
+			let preWaitIncrement = 50;
+            dispatchAsyncTask(() => {
+				for (var i = 0; i < listElements.length; i++) {
+					let element = listElements[i];
+
+					function updateOpacity(value) {
+						element.style.opacity = String(value);
+					}
+
+					function updateLeftMargin(value) {
+						element.style.left = String(Math.floor(value)) + 'px';
+                    }
+
+					preAddWaitMillis += preWaitIncrement;
+					dispatchAsyncTask(() => {
+						executeContinuousAction(updateOpacity, true, 0.0, 1.0, 300, () => { });
+						//executeContinuousAction(updateLeftMargin, false, parseFloat(preFadeListElementLeft), 0.0, 300, () => { element.style.left = '0px'; });
+					}, preAddWaitMillis, 0)
+                }
+            }, 0, 0);
+		}
+
+
+		// socket communication
+		establishSocketConnection();
+
+		function requestOutstandingData(){
+			// maybe I should only send when the user is logged in .. so check for login state first. And if not logged in, show popup. 
+
+			let current_dialog_number = generateRandomDialogNumber();
+
+			on_message_receive = function(data){
+				try{
+					dict_object = JSON.parse(data);
+					console.log(String(JSON.stringify(dict_object)));
+					if (dict_object.dialog_number == current_dialog_number + 1){
+						let outstanding_passes = dict_object.pass_data;
+						for (var i = 0; i < outstanding_passes.length; i++){
+							let pass_entry = outstanding_passes[i];
+							let listElement = addOutstandingDataToMainScrollView(pass_entry);
+
+							/*{
+							  "pass_id": "15596229601",
+							  "owner": "9378520235",
+							  "ga": false,
+							  "va": true,
+							  "source_pass": "58043213946",
+							  "source_block": false,
+							  "pre_requisite_block": false,
+							  "outstanding_data": {
+								"settled_price": 4.37,
+								"paid_price_amount": 0,
+								"acquisition_state": false,
+								"negotiation": {
+								  "message_source_update": false,
+								  "message_source_owner": "",
+								  "message_owner_update": false,
+								  "message_instance_owner": ""
+								}
+							  },
+							  "title": "Pizza alla Diavola 2",
+							  "image": "58043213946.png",
+							  "img_settings": {
+								"scale": 0.1484763888888889,
+								"translate_x": "-110.027px",
+								"translate_y": "-94.3525px"
+							  }
+							}*/
+
+							try {
+								if (listElementsMap.get(pass_entry.source_pass) == null) { // === null   won't work 
+									console.log(pass_entry);
+									//listElementsMap.set(pass_entry.source_pass, []);
+									listElementsMap.set(pass_entry.source_pass, [createGroupingListElement(pass_entry)]); // you add here the very first element 
+								}
+								listElementsMap.get(pass_entry.source_pass).push(listElement);
+							} catch (e) {
+								console_info(`Problem trying to add list element to map:\n${e.message}`);
+							}
+						}
+						//configurateMainScrollViewElements();
+						fillMainScrollContainer(extractGroupingEntryFromMap());
+						mainScrollContainerFadeIn();
+					}else{
+						console.log("Received wrong dialog number.");
+					}
+				}catch(e){
+					console.log("Qualcosa durante richiesta della lista è andato male.");
+					console.error(e.message);
+				}
+			};
+
+			socket_send_message(
+				{
+		  			credentials: { 
+		  				username: memorizedUserName,
+						password: memorizedUserPassword
+		  			},
+					list_source_outstandings: {},
+					dialog_number: current_dialog_number
+				}
+			);
+		};
+
+		function orderUpdateControllInstancePass(pass_entry){
+			let current_dialog_number = generateRandomDialogNumber();
+
+			on_message_receive = function(data){};
+
+			socket_send_message(
+				{
+		  			credentials: { 
+		  				username: memorizedUserName,
+						password: memorizedUserPassword
+		  			},
+					control_update_instance_pass: {
+						pass_id: pass_entry.pass_id,
+						settled_price: pass_entry.outstanding_data.settled_price,
+						negotiation: {
+							message_source_owner: pass_entry.outstanding_data.negotiation.message_source_owner
+						},
+						acquisition_state: pass_entry.outstanding_data.acquisition_state
+					},
+					dialog_number: current_dialog_number
+				}
+			);
+		};
+
+		function orderBlockPass(pass_identifier, onOrderSuccess, onOrderFail){
+			let current_dialog_number = generateRandomDialogNumber();
+
+			on_message_receive = function(data){
+				try{
+					dict_object = JSON.parse(data);
+					if (dict_object.dialog_number == current_dialog_number + 1){
+						console.log("Received pass data:\n" + JSON.stringify(dict_object));
+						if (dict_object.status == true){
+							onOrderSuccess();
+						}else if (dict_object.status == false){
+							onOrderFail();
+						}
+					}else{
+						console.log("Received wrong dialog number.");
+					}
+				}catch(e){
+					console.log("Qualcosa durante richiesta di blocco è andato storto.");
+					console.error(e.message);
+					onOrderFail();
+				}
+			};
+
+			socket_send_message(
+				{
+		  			credentials: { 
+		  				username: memorizedUserName,
+						password: memorizedUserPassword
+		  			},
+					block_pass: {
+						pass_id:  pass_identifier,
+					},
+					dialog_number: current_dialog_number
+				}
+			);
+		}
+
+		function orderUnblockPass(pass_identifier, onOrderSuccess, onOrderFail){
+			let current_dialog_number = generateRandomDialogNumber();
+
+			on_message_receive = function(data){
+				try{
+					dict_object = JSON.parse(data);
+					if (dict_object.dialog_number == current_dialog_number + 1){
+						console.log("Received pass data:\n" + JSON.stringify(dict_object));
+						if (dict_object.status == true){
+							onOrderSuccess();
+						}else if (dict_object.status == false){
+							onOrderFail();
+						}
+					}else{
+						console.log("Received wrong dialog number.");
+					}
+				}catch(e){
+					console.log("Qualcosa durante richiesta di blocco è andato storto.");
+					console.error(e.message);
+					onOrderFail();
+				}
+			};
+
+			socket_send_message(
+				{
+		  			credentials: { 
+		  				username: memorizedUserName,
+						password: memorizedUserPassword
+		  			},
+					unblock_pass: {
+						pass_id:  pass_identifier,
+					},
+					dialog_number: current_dialog_number
+				}
+			);
+		}
+
+		ensureDispatchOfProcedure(requestOutstandingData);
+
+		dispatchAsyncTask(
+			function(){
+				document.querySelectorAll('*').forEach(element => {
+					element.style.webkitTapHighlightColor = 'transparent';
+				});
+			},
+			1000,
+			0
+		);
+
+	</script>
+</html>
+

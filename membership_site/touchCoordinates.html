@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mouse/Touch Coordinates Example</title>
+    <style>
+        .touchable-div {
+            width: 100px;
+            height: 100px;
+            background-color: blue;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="touchable-div" id="myDiv"></div>
+
+    <script>
+        const myDiv = document.getElementById('myDiv');
+
+        function handleMouseOrTouch(event) {
+            const mouseX = event.clientX;
+            const mouseY = event.clientY;
+
+            console.log(`Coordinates - X: ${mouseX}, Y: ${mouseY}`);
+            // Your code to handle the coordinates goes here
+        }
+
+        myDiv.addEventListener('mousedown', handleMouseOrTouch);
+        myDiv.addEventListener('touchstart', handleMouseOrTouch);
+    </script>
+
+</body>
+</html>

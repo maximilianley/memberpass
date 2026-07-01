@@ -1,0 +1,3489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#140014">
+	<title>Acquire</title>
+    <link href='https://fonts.googleapis.com/css?family=Urbanist' rel='stylesheet'>
+    
+    <style>
+        :root {
+            --canvasReferenceWidthNumber: 166.5; /* 0.5 * 333 */
+            --canvasReferenceHeightNumber: 291.5; /* 0.5 * 583 */
+
+            --sliderButtonColor: #d20ec8; /*black;*/
+            --sliderTextColor: white;
+            --sliderWidth: 80%;
+            --sliderContainerMarginBottom: 2px;
+            --sliderContainerHeight: 270px;
+            --mainCanvasScale: 0.5;
+            --scaleArrowToCanvas: 1;
+            --canvasWidth: calc(var(--mainCanvasScale) * 333px); /*400px;/*650px;*/
+            --canvasHeight: calc(var(--mainCanvasScale) * 583px); /*700px;/*800px;*/
+            --canvasBorderRadius: calc(var(--mainCanvasScale) * 2px); /*80px*/
+            --parteInferioreMarginBottom: 0; /*200px;*/
+            --separazioneLarghezza: 90%;
+            --factorFrom200: 1.0; /*0.5;*/
+            --imageContainerDimension: calc(var(--factorFrom200) * 200px);
+            --imageContainerDimensionInPx: 200;
+            --imageDimensionReferenceInPixelUnits: 100;
+            --remainingMargin: calc(var(--canvasWidth) - var(--imageContainerDimension));
+            --circleImageContainerMarginRight: calc(var(--remainingMargin) / 2);
+            --circleImageContainerMarginTop: calc(0.1 * var(--canvasHeight));
+            --pulsare_factor: 0.5;
+            --pulsare_factor2: calc(var(--mainCanvasScale) * 2);
+            --marginTopPulsareMain: calc(var(--mainCanvasScale) * 200px);
+            --durata_goccia: 4s;
+            --gocciaScaleMainCanvas: calc(var(--mainCanvasScale) * 1.3);
+            --titleFontSize: 50px;
+            --titleColor: #f22ee8;
+            --titleTopMargin: 100px;
+            --titleBottomMargin: 150px;
+            --subTitoloMisura: 30px;
+			--spazioSuperioreFrecciaSearchPixel: 3px;
+
+            --color_layer1: #431043; /*#112233;*/
+            --color_layer2: #431043; /*#88ff44;*/
+            --color_layer3: #431043; /*#991122;*/
+            --color_layer4: #431043; /*#333366;*/
+            --color_layer5: #431043; /*#aa5cf6;*/
+            --color_layer6: #431043; /*#2ed43b;*/
+
+            --sezioniPercentualePrincipale: 80%;
+            --spazioTraElementi: 100px;
+            --titoloDescrizioneLargezza: 250px;
+            --searchFieldIDWidth: 150px;
+            --searchFieldsSpace: 60px;
+            --searchForPassViewHeight: 300px;
+            --marinRightPreRequItem: 10px;
+            --quadrDimPreRequItem: 80px;
+            --bottomPreRequDivTextFontSize: 13px;
+            --coloreDescrizioneTitolo: pink;
+            --coloreDescrizione: white;
+            --titoloMisura: 30px;
+            --prezzoMisura: 30px;
+            --descrizioneTitoloMisura: 25px;
+            --titleDescriptorMarginBottom: 20px;
+            --piccoloMargineValori: 5px;
+            --margineSezioniPrincipali: 70px;
+            --font1: 'Urbanist';
+            --uploadContainerWidth: 180px;
+            --uploadIconDimensions: 35px;
+            --uploadHoverLength: 0.6s;
+            --uploadColorIdle: pink;
+            --uploadColorHover: purple; /*#a000a0;*/
+
+            --popupButtonRadius: 30px;
+            --popupAnimationDurationMillis: 500;
+            --canvasUpperPortionHeightPercentAsFactor: 0.6;
+            --canvasLowerPortionHeightPercentAsFactor: 0.37;
+            --canvasLowerPortionHeightForTitleContainerPercentAsFactor: 0.7;
+            --defaultFontSizePx: 16px;
+            --pulsareDimension: 96; /* von default-font-size 16px mal 6em */
+        }
+    	
+    	html{
+    		min-height: 100%;
+  		margin: 0;
+  		padding: 0;
+    	}
+    
+        body {
+            margin: 0;
+            /*padding: 0;*/
+            /*background: linear-gradient(-45deg, #f5a905, #f5bd05, #f5d505, #f5ed05);
+            background: linear-gradient(-15deg, #f5bd05, #f5ed05, #f5ed05, #f5ed05);
+            background: linear-gradient(-15deg, #f5a905, #f5bd05, #f5d505, #f5ed05);
+            background: linear-gradient(to top left, purple 0%, black 100%);*/
+            background: linear-gradient(to top left, #450147 0%, black 100%);
+			background-color: #250025;
+        }
+
+
+		/*@media screen and (orientation: landscape) {
+            body {
+                transform: rotate(-90deg);
+                transform-origin: left top;
+                width: 100vh;
+                overflow-x: hidden;
+                position: fixed;
+                top: 100%;
+                left: 0;
+            }
+        }*/
+        
+        header {
+        	height: 0;
+        }
+        
+        #contenuto {
+        	display: flex;
+        	flex: 1;
+        	flex-direction: column;
+        	justify-content: central;
+            	align-items: center;
+        }
+        
+        #slidersContainer{
+        	margin-top: 0px;
+        	width: var(--sliderWidth);
+        	display: flex;
+        	justify-content: central;
+            	align-items: center;
+        }
+        
+        #slidersContainerMainCanvas{
+        	max-width: 100px;
+        	margin-top: 0px;
+        	margin-left: 0px;
+        	width: var(--sliderWidth);
+        	display: flex;
+        	justify-content: central;
+            	align-items: center;
+        }
+        
+        .stddiv{
+        	font-family: 'Urbanist';
+        }
+        
+        .slidecontainer {
+        	margin-bottom: var(--sliderContainerMarginBottom);
+        	height: var(--sliderContainerHeight);
+  		width: 10px; /*100%;*/
+  		display: flex;
+  		align-items: center;
+            	justify-content: space-between;
+            	flex: 1;
+            	flex-direction: column;
+	}
+	
+	.slidecontainer2 {
+		margin-bottom: 20px;
+  		width: 100%;
+  		display: flex;
+  		align-items: center;
+            	justify-content: space-between;
+	}
+
+	.slider {
+	  -webkit-appearance: none;
+	  width: 98%;
+	  height: 7px;
+	  border-radius: 5px;
+	  background: darkgrey;
+	  outline: none;
+	  /*border: 1px solid #000;*/
+	  opacity: 0.7;
+	  -webkit-transition: .2s;
+	  transition: opacity .2s;
+	}
+	
+	.slider_vertical {
+	  -webkit-appearance: none;
+	  width: 7px;
+	  height: 95%;
+	  border-radius: 5px;
+	  background: darkgrey;
+	  outline: none;
+	  /*border: 1px solid #000;*/
+	  opacity: 0.7;
+	  -webkit-transition: .2s;
+	  transition: opacity .2s;
+	  appearance: slider-vertical;
+	}
+
+	.slider:hover {
+	  opacity: 1;
+	}
+
+	.slider::-webkit-slider-thumb {
+	  -webkit-appearance: none;
+	  appearance: none;
+	  width: 15px;
+	  height: 15px;
+	  border-radius: 50%;
+	  background: var(--sliderButtonColor);
+	  cursor: pointer;
+	}
+
+	.slider::-moz-range-thumb {
+	  width: 25px;
+	  height: 25px;
+	  border-radius: 50%;
+	  background: var(--sliderButtonColor);
+	  cursor: pointer;
+	}
+	
+	.slider_vertical:hover {
+	  opacity: 1;
+	}
+
+	.slider_vertical::-webkit-slider-thumb {
+	  -webkit-appearance: none;
+	  appearance: none;
+	  width: 15px;
+	  height: 15px;
+	  border-radius: 50%;
+	  background: var(--sliderButtonColor);
+	  cursor: pointer;
+	}
+
+	.slider_vertical::-moz-range-thumb {
+	  width: 25px;
+	  height: 25px;
+	  border-radius: 50%;
+	  background: var(--sliderButtonColor);
+	  cursor: pointer;
+	}
+	
+	#parteSinistra{}
+	
+	#uploadFotoContainer{
+		width: var(--uploadContainerWidth);
+		display: flex;
+  		align-items: center;
+            	justify-content: space-between;
+            	cursor: pointer;
+	}
+	
+	#upload_symbol{
+		/*transform: scale(0.25);*/
+		width: var(--uploadIconDimensions);
+		height: var(--uploadIconDimensions);
+	}
+	
+	#uploadText{
+		font-family: var(--font1);
+		font-size: var(--descrizioneTitoloMisura);
+		color: var(--uploadColorIdle);
+		transition: color var(--uploadHoverLength);
+	}
+	
+	.uploadIconSVG{
+		stroke: var(--uploadColorIdle);
+		transition: stroke var(--uploadHoverLength);
+	}
+	
+	#uploadFotoContainer:hover > #uploadText {
+		color: var(--uploadColorHover);
+	}
+	
+	#uploadFotoContainer:hover .uploadIconSVG {
+		stroke: var(--uploadColorHover);
+	}
+	
+	#canvasContainer{
+		width: var(--canvasWidth); /* 100% besser ? */
+		height: var(--canvasHeight);
+		border: 0px solid rgba(0, 0, 0, 1.0);
+		font-size: var(--defaultFontSizePx); /*default font size*/
+		border-radius: var(--canvasBorderRadius);
+		overflow: hidden;
+	}
+	
+	#titleRectRegion{
+		width: var(--canvasWidth);
+		font-family: 'Urbanist';
+		font-size: 35px;
+		display: flex;
+		align-items: center;
+		text-align: center;
+		margin-top: 400px;
+		justify-content: center;
+		position: absolute;
+		background: none;
+		color: var(--color_layer5); /*gold;*/
+		z-index: 3;
+	}
+	
+	#circleImageContainer{
+		/* supposed to crop the image in this circular area */
+		width: var(--imageContainerDimension);
+		height: var(--imageContainerDimension);
+		border-radius: 50%;
+		margin-top: var(--circleImageContainerMarginTop);
+		margin-left:var(--circleImageContainerMarginRight);
+		background: none; /* brown */
+		position: absolute;
+		border: none;
+		overflow: hidden;
+		z-index: 2;
+	}
+	
+	#canvas{
+		/*width: var(--canvasWidth);
+		height: var(--canvasHeight);*/
+		width: 100%;
+		height: 100%;
+		background-color: orange;
+		transform: scale(--mainCanvasScale);
+		/*filter: blur(40px);*/
+	}
+	
+	#canvas_fondo_forme{
+		width: 100%;
+		height: 100%;
+		/*background-image: linear-gradient(to top left, orange 0%, red 100%);*/
+		/*background-color: orange;*/
+		background-image: linear-gradient(to top left, var(--color_layer3) 0%, var(--color_layer4) 100%);
+	}
+	
+	#canvas_samples{
+		width: 95%;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		overflow: auto;
+		white-space: nowrap;
+		margin-bottom: 50px;
+	}
+	
+	#searchForPassView{
+		width: 100%;
+		height: var(--searchForPassViewHeight);
+		flex: 1;
+		flex-direction: column;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		overflow: auto;
+		white-space: nowrap;
+	}
+	
+	/* Style the track (background) of the scrollbar*/
+	#canvas_samples::-webkit-scrollbar {
+	  width: 0px;
+	  height: 0px;
+	}
+
+	/* Style the thumb (the draggable part of the scrollbar)*/
+	#canvas_samples::-webkit-scrollbar-thumb {
+	  background-color: #888; 
+	  border-radius: 4px;
+	}
+	
+	.horListAttrs{
+		margin-right: 15px;
+	}
+	
+	.canvas_sample_container{
+		min-width: 70px;
+		max-width: 70px;
+		height: 100px;
+		border: 0px solid rgba(0, 0, 0, 0.0);
+		border-radius: 15px;
+		overflow: hidden;
+		cursor: pointer;
+		margin-right: 15px;
+		transition: border 1.0s;
+	}
+	
+	.canvas_sample_container:hover{
+		border: 3px solid rgba(255, 0, 255, 1.0);
+	}
+	
+	#fondo2{
+		background-image: linear-gradient(to top left, #a18cd1 0%, #fbc2eb 100%);
+	}
+	
+	#fondo_goccia{
+		background-image: linear-gradient(to top left, green 0%, lightgreen 100%);
+	}
+	
+	#fondo_forme{
+		background-image: linear-gradient(to top left, red 0%, orange 100%);
+	}
+	
+	#svg_fondo_forme{
+		width: 100%;
+		height: 100%;
+		filter: blur(5px);
+	}
+	
+	#sample_canvasss{
+		width: 100%;
+		height: 100%;
+		background-color: pink;
+		/*filter: blur(5px);*/
+	}
+	
+	#mainCanvasFondo1{
+		width: 100%;
+		height: 100%;
+		background-color: var(--color_layer4); /*orange;*/
+		/*filter: blur(5px);*/
+	}
+	
+	#fondo1{}
+	
+	#pulsare_settings{
+	  background-color: var(--color_layer4); /*#373737;*/
+	  display: flex;
+	  justify-content: center;
+	}
+
+        #titleElement {
+            margin-top: var(--titleTopMargin);
+            font-family: 'Urbanist';
+            font-size: var(--titleFontSize);
+            margin-bottom: var(--titleBottomMargin);
+            color: var(--titleColor);
+            animation: glowww 4s ease-in-out infinite alternate; /*drop the alternate*/
+        }
+
+        @-webkit-keyframes glowww {
+            0% {
+                /*text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #e60073, 0 0 40px #e60073, 0 0 50px #e60073, 0 0 60px #e60073, 0 0 70px #e60073;*/
+                text-shadow: 0 0 5px #8310a3; /*#631083*/
+            }
+
+            50% {
+                /*text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #e60073, 0 0 40px #e60073, 0 0 50px #e60073, 0 0 60px #e60073, 0 0 70px #e60073;*/
+                text-shadow: 0 0 5px #8310a3; /*#631083*/
+            }
+
+            75% {
+                /*text-shadow: 0 0 20px #fff, 0 0 30px #ff4da6, 0 0 40px #ff4da6, 0 0 50px #ff4da6, 0 0 60px #ff4da6, 0 0 70px #ff4da6, 0 0 80px #ff4da6;*/
+                text-shadow: 0 0 10px rgba(255, 0, 255, 1.0);
+            }
+
+            100% {
+                /*text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #e60073, 0 0 40px #e60073, 0 0 50px #e60073, 0 0 60px #e60073, 0 0 70px #e60073;*/
+                text-shadow: 0 0 5px #8310a3; /*#631083*/
+            }
+        }
+
+            #parteCentrale {
+                /*width: var(--sezioniPercentualePrincipale);*/
+                width: 100%; /*var(--sezioneCentraleLargezza);*/
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                /*margin-bottom: var(--margineSezioniPrincipali);*/
+                flex: 1;
+                flex-direction: column;
+            }
+
+            #parteCanvas {
+                width: var(--canvasWidth); /*100%;*/
+                height: var(--canvasHeight);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                /*margin-bottom: var(--margineSezioniPrincipali);*/
+            }
+
+            #parteInferiore {
+                width: var(--sezioniPercentualePrincipale);
+                display: flex;
+                flex: 1;
+                flex-direction: column;
+                justify-content: central;
+                align-items: center;
+                margin-bottom: var(--parteInferioreMarginBottom);
+            }
+
+            input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus, input:-webkit-autofill:active {
+                transition: background-color 5000s;
+                -webkit-text-fill-color: lightgrey !important;
+            }
+
+            #parteSearchField {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex: 1;
+                flex-direction: column;
+                margin-bottom: 10px;
+            }
+
+            #searchField {
+                width: 100%;
+                height: 40px;
+                border: none;
+                outline: 0px solid rgba(0, 0, 0, 0.4);
+                border-radius: 30px;
+                padding-left: 20px;
+                font-size: var(--descrizioneTitoloMisura);
+                font-family: var(--font1);
+                background-color: rgba(100, 100, 100, 0.4);
+                /*margin-bottom: 20px;*/
+                color: lightgrey;
+                margin-bottom: 10px;
+            }
+
+            @keyframes bigArrowOpacityAnim {
+                0%{
+			opacity: 1.0;
+		}
+		50%{
+			opacity: 0.0;
+		}
+		100%{
+			opacity: 1.0;
+		}
+	}
+	
+	#searchField::placeholder {
+	    opacity: 1;
+	    transition: opacity 0.8s ease-in-out;
+	}
+
+	#searchField.input-active::placeholder {
+	    opacity: 0;
+	}
+	
+	#searchFieldID{
+		width: 100%;
+		height: 40px;
+		border: none;
+		outline: 0px solid rgba(0, 0, 0, 0.4);
+		border-radius: 30px;
+		padding-left: 20px;
+		font-size: var(--descrizioneTitoloMisura);
+		font-family: var(--font1);
+		background-color: rgba(100, 100, 100, 0.4);
+		/*margin-bottom: 20px;*/
+		color: lightgrey;
+	}
+	
+	#searchFieldID::placeholder {
+	    opacity: 1;
+	    transition: opacity 0.8s ease-in-out;
+	}
+
+	#searchFieldID.input-active::placeholder {
+	    opacity: 0;
+	}
+	
+	#areaPreRequisiti{
+		width: 100%;
+		max-height: 410px; /*450px;*/
+		overflow: auto;
+		display: flex;
+		flex-wrap: wrap;
+		flex-direction: column; /*new*/
+		/*white-space: nowrap;*/
+	}
+	
+	#areaPreRequisiti::-webkit-scrollbar{
+		width: 0;
+		height: 0;
+	}
+	
+	#secondaAreaPreRequisiti{
+		width: 100%;
+		max-height: 450px;
+		overflow: auto;
+		display: flex;
+		flex-wrap: wrap;
+	}
+	
+	#secondaAreaPreRequisiti::-webkit-scrollbar{
+		width: 0;
+		height: 0;
+	}
+	
+	/*#areaPreRequisiti::-webkit-scrollbar-thumb{
+		border-radius: 2px;
+	}*/
+	
+	.areaPreRequisitiDiv{
+		width: var(--quadrDimPreRequItem);
+		height: var(--quadrDimPreRequItem);
+		min-width: var(--quadrDimPreRequItem);
+		min-height: var(--quadrDimPreRequItem);
+		margin-right: var(--marinRightPreRequItem);
+		margin-bottom: 10px;
+		border-radius: 50%;
+		/*background-color: linear-gradient(top left to, orange 0%, red 100%);
+		background-image: linear-gradient(to top left, orange 0%, red 100%);*/
+		background-color: rgba(255, 0, 255, 1.0);
+		z-index: 60;
+	}
+
+	.areaPreRequisitiDivBottomTextDiv{
+		width: var(--quadrDimPreRequItem);
+		/*min-height: calc(10px + var(--bottomPreRequDivTextFontSize));*/
+		min-height: calc(calc(2 * var(--bottomPreRequDivTextFontSize)) + 3px);
+		max-height: calc(calc(2 * var(--bottomPreRequDivTextFontSize)) + 3px);
+		overflow: hidden;
+		font-size: var(--bottomPreRequDivTextFontSize);
+		font-family: 'Urbanist';
+		color: pink;
+		background: transparent;
+		line-height: 1;
+		text-align: center;
+		margin-left: var(--marginLeftPreRequItem);
+		margin-bottom: 15px; /*besser hierfuer eine variable definieren*/
+	}
+	
+	.eliminareElemento{
+		width: 25px;
+		height: 25px;
+		/*min-width: 20px;
+		min-height: 20px;*/
+		border-radius: 50%;
+		border: 0px solid white;
+		margin-left: auto;
+		margin-bottom: auto;
+		background-color: red;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+		/*position: absolute;*/
+		z-index: 61;
+		transition: outline 0.1s;
+	}
+	
+	.eliminareElemento:hover{
+		outline: 3px solid rgba(80, 0, 80, 1.0);/*rgba(190, 190, 190, 1.0);*/
+	}
+	
+	.eliminareElemento:not(:hover){
+		outline: 0px solid rgba(80, 0, 80, 1.0);/*rgba(190, 190, 190, 1.0);*/
+		transition: outline 0.1s;
+	}
+	
+	.minusSign{
+		width: 12px;
+		height: 3px;
+		background-color: black;
+	}
+	
+	.aelem{
+		width: 80px;
+		height: 80px;
+		border-radius: 50%;
+		background-image: linear-gradient(to top left, orange 0%, red 100%);
+	}
+	
+	#nameDescription{
+		width: var(--titoloDescrizioneLargezza);
+		background: transparent;
+	        border: none;
+	        color: var(--coloreDescrizione);
+	        font-size: var(--descrizioneTitoloMisura);
+	        font-family: 'Urbanist';
+	        text-align: center;
+	        border-bottom: 1px solid var(--coloreDescrizione); /* Set the color and style of the underline */
+	        outline: none;
+	        animation: titleLineAnimation 10s ease-in-out infinite;
+	        margin-top: 10px;
+	        margin-bottom: calc(3*var(--titleDescriptorMarginBottom));
+	}
+	
+	#titleAndPriceBox{
+		display: flex;
+        	flex: 1;
+        	flex-direction: column;
+        	justify-content: central;
+            	align-items: center;
+	}
+	
+	@keyframes titleLineAnimation {
+		0% {
+			border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+		}
+		50% {
+			border-bottom: 1px solid rgba(255, 255, 255, 0);
+		}
+		100% {
+			border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+		}
+	}
+	
+	#titleFieldTitle{
+		color: var(--coloreDescrizioneTitolo);
+	        font-size: var(--titoloMisura);
+	        font-family: 'Urbanist';
+	}
+	
+	#priceField{
+		color: var(--coloreDescrizione);
+	        font-size: var(--prezzoMisura);
+	        font-family: 'Urbanist';
+	        margin-bottom: calc(2*var(--titleDescriptorMarginBottom));
+	}
+	
+	#priceTitle{
+		color: var(--coloreDescrizioneTitolo);
+	        font-size: var(--titoloMisura);
+	        font-family: 'Urbanist';
+	        margin-bottom: var(--titleDescriptorMarginBottom);
+	}
+	
+	.lowLimitDescriptor{
+		margin-right: var(--piccoloMargineValori);
+	}
+	
+	.highLimitDescriptor{
+		margin-left: var(--piccoloMargineValori);
+	}
+	
+	
+	
+	/*IMAGE STYLE*/
+	
+	#cropImgBorder {
+	  width: 200px;
+	  height: 200px;
+	  border-radius: 50%;
+	  border: 2px solid #aaa;
+	  position: absolute;
+	  z-index: 3;
+	}
+    
+        #marker{
+		background-color:#0F0;
+		position:absolute;
+		left:0px;
+		top:0px;
+		width:5px;
+		height:5px;
+		border-radius:5px;
+	}
+	#container{
+		position:absolute;
+		left:0;
+		right:0;
+		top:0;
+		bottom:0;
+		opacity:1;
+		overflow:hidden;
+	}
+	#fgDiv{
+		position:absolute;
+		left:0;
+		right:0;
+		top:0;
+		bottom:0;
+		background-color:#F00;
+		opacity:0;
+	}
+	
+	.innerImageStyle{
+		position: absolute;
+	}
+
+	.innerImageContainerStyle{
+		/*transition: filter 0.3s;*/
+		opacity: 0.99;
+		background: black;
+	}
+
+	.innerImageContainerStyle2{}
+	
+	#acquireButton{
+		display: none;
+		/*display: flex;*/
+		justify-content: center;
+		text-align: center;
+		align-items: center;
+		cursor: pointer;
+		transition: background-color 0.3s;
+	}
+	
+	#acquireButton:hover{
+		background-color: rgba(255, 192, 203, 0.2);
+	}
+
+	#acquireButton2{
+		background: rgba(255, 192, 203, 0.0);
+		transition: background 0.3s;
+	}
+
+	#acquireButton2:hover{
+		background: rgba(255, 192, 203, 0.2);
+	}
+
+	.popup {
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4); /*puoi cambiare il colore di fondo come vuoi*/
+            display: none;
+        }
+
+	@keyframes fadeInPopup{
+		0%{
+			opacity: 0.0;
+		}
+		100%{
+			opacity: 1.0;
+		}
+	}
+
+	@keyframes fadeOutPopup{
+		0%{
+			opacity: 1.0;
+		}
+		100%{
+			opacity: 0.0;
+		}
+	}
+
+		/*
+        .popup-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 20px;
+            border: 1px solid #888888;
+            width: 30%;
+            font-weight: bolder;
+        }
+		*/
+
+
+        .popup-content {
+            position: relative;
+            background-color: #2f0640;
+            /*margin: 30% auto;*/
+            left: calc(50% - 120px);
+            top: calc(50% - 170px);
+            padding: 20px;
+            border-radius: var(--popupButtonRadius);
+            width: 200px;
+            height: 300px;
+            /*opacity: 0.0;*/
+            /*transition: all 0.3s ease;*/
+            /*font-weight: bolder;*/
+        }
+		
+		/*.popup-content.animate {
+			opacity: 1.0;
+		}*/
+
+		.popup-content.animate {
+			animation: fadeInPopup 0.5s ease 1;
+		}
+
+		.popup-content-fadeout {
+			animation: fadeOutPopup 0.5s ease 1;
+		}
+
+        .popup-content button {
+            /*display: block;*/
+            /*margin: 0 auto;*/
+			position: absolute;
+			bottom: var(--popupButtonRadius);
+			right: var(--popupButtonRadius);
+			color: pink;
+			font-size: 20px;
+			background: none;
+			font-family: 'Urbanist';
+			outline: none;
+			border: none;
+        }
+        .show {
+            display: block;
+        }
+
+		.popupScrollContainer{
+			width: 100%;
+			max-height: 250px;
+			overflow: auto;
+			display: flex;
+			flex-wrap: wrap;
+		}
+
+		.popupScrollContainer::-webkit-scrollbar {
+			width: 0;
+			height: 0;
+		}
+
+		.blinkScrollContainerSeparatorStyle{
+			animation: blinkSeparatorAnimation 3s ease infinite;
+		}
+
+		@keyframes blinkSeparatorAnimation {
+			0% {
+				opacity: 0.5;
+			}
+			50% {
+				opacity: 0;
+			}
+			100% {
+				opacity: 0.5;
+			}
+		}
+
+		.checkElemento{
+			width: 25px;
+			height: 25px;
+			border-radius: 50%;
+			border: 0px solid #00CC00;
+			/*background: rgba(0, 200, 0, 0.3);*/
+			/*margin-left: auto;
+			margin-bottom: auto;*/
+			top: 0;
+			right: 0;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			position: absolute;
+			z-index: 61;
+		}
+
+		.infoIcon{
+			position: absolute;
+			/* margin-left: calc(var(--fieldPercent) - 3%); */
+			right: -10px;
+			top: -8px;
+			width: 12px;
+			height: 12px;
+			color: white;
+			border: 1px solid white;
+			border-radius: 50%;
+			background: none;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 10px;
+			font-family: var(--font1);
+			cursor: pointer;
+		}
+
+		.showFadeOutStyle{
+			animation: showFadeOut 0.3s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		@keyframes showFadeOut{
+		    0%{
+			    opacity: 1.0;
+		    }
+		    100%{
+			    opacity: 0.0;
+		    }
+	    }
+
+        .searchArrowClickAnimationStyle {
+            animation: searchArrowClickAnimation 0.5s ease-in-out 1;
+            animation-fill-mode: forwards;
+        }
+
+        @keyframes searchArrowClickAnimation {
+            0% {
+                background: rgba(255, 192, 203, 0.0);
+            }
+            50% {
+                background: rgba(255, 192, 203, 0.3);
+            }
+            100% {
+                background: rgba(255, 192, 203, 0.0);
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <div id="contenuto">
+		<div id="goBackArrow" style="position: absolute; left: 10px; cursor: pointer;">
+			<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--titleColor)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down" style="transform: rotate(90deg); margin-bottom: 0px; margin-top: 10px; -webkit-tap-highlight-color: transparent;">    
+				<line x1="12" y1="5" x2="12" y2="19" style="-webkit-tap-highlight-color: transparent;"></line>
+				<polyline points="19 12 12 19 5 12" style="-webkit-tap-highlight-color: transparent;"></polyline>    
+			</svg>
+        </div>
+    	<div id="titleElement">
+    	</div>
+    	
+    	<div id="parteInferiore">
+			<div style="position: relative; margin-bottom: 25px;">
+				<div id="searchPassTitle" style="font-size: var(--subTitoloMisura); color: pink; font-family: 'Urbanist';">Search Pass</div>
+				<div id="leftHistorySearchArrowContainer" style="position: absolute; width: 30px; height: 30px; cursor: pointer; background: rgba(255, 192, 203, 0.0); border-radius: 50%; top: var(--spazioSuperioreFrecciaSearchPixel); left: -40px;">
+					<svg id="leftHistorySearchArrow" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="pink" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down" style="transform: rotate(90deg); margin-bottom: 0px; margin-top: 0px; -webkit-tap-highlight-color: transparent;">
+						<g transform="translate(0, -2)">
+							<polyline points="19 12 12 19 5 12" style="-webkit-tap-highlight-color: transparent;"></polyline>
+						</g>
+					</svg>
+				</div>
+				<div id="rightHistorySearchArrowContainer" style="position: absolute; width: 30px; height: 30px; cursor: pointer; background: rgba(255, 192, 203, 0.0); border-radius: 50%; top: var(--spazioSuperioreFrecciaSearchPixel); right: -40px; ">
+					<svg id="rightHistorySearchArrow" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="pink" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down" style="transform: rotate(270deg); margin-bottom: 0px; margin-top: 0px; -webkit-tap-highlight-color: transparent;">
+						<g transform="translate(0, -2)">
+							<polyline points="19 12 12 19 5 12" style="-webkit-tap-highlight-color: transparent;"></polyline>
+						</g>
+					</svg>
+				</div>
+			</div>
+		<div id="parteSearchField">
+			<input id="searchField" type="text" spellcheck="false" placeholder="pass name" oninput="mainSearchFieldInput()"></input>
+			<input id="searchFieldID" type="text" inputmode="numeric" spellcheck="false" placeholder="pass id" oninput="idSearchFieldInput()"></input>
+		</div>
+		<div id="areaPreRequisiti" style="margin-bottom: 0px;">
+			<!--div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div-->
+		</div>
+		<!--div class="blinkScrollContainerSeparatorStyle" style="width: var(--separazioneLarghezza); height: 1px; margin-bottom: 150px; margin-top: 3px; background-color: purple;"></div-->
+		<div class="blinkScrollContainerSeparatorStyle" style="width: var(--separazioneLarghezza); height: 1px; margin-bottom: 100px; margin-top: 3px; background-color: purple;"></div>
+		<!--div id="preRequTitle" style="font-size: var(--subTitoloMisura); color: pink; font-family: 'Urbanist'; margin-bottom: 25px;">Pre-Requisites</div-->
+		<div id="preRequTitle" style="font-size: var(--subTitoloMisura); color: pink; font-family: 'Urbanist'; margin-bottom: 25px;">Pre-Requisites</div>
+		<div id="secondaAreaPreRequisiti" style="margin-bottom: 100px;">
+			<!--div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div-->
+		</div>
+		<div id="acquirePriceTitle" style="font-size: var(--subTitoloMisura); color: pink; font-family: 'Urbanist'; margin-bottom: 15px;">Price</div>
+		<div id="acquirePriceTextContainer" style="position: relative;">
+			<div id="acquirePriceText" style="font-size: var(--subTitoloMisura); color: white; font-family: 'Urbanist'; margin-bottom: 25px;">0,1€</div>
+			<div id="priceInfoIcon" class="infoIcon" style="border: 1px solid white; top: 0px; right: -18px; color: white;">
+				<b>i</b>
+			</div>
+		</div>
+	</div>
+	<div>
+		<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 24 24" fill="none" stroke="purple" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down" style="transform: scale(var(--scaleArrowToCanvas)); margin-bottom: 150px; margin-top: 100px; animation: bigArrowOpacityAnim 6s linear infinite;">
+			<line x1="12" y1="5" x2="12" y2="19"></line>
+			<polyline points="19 12 12 19 5 12"></polyline>
+		</svg>
+	</div>
+    	
+	<div id="parteCentrale">
+		<div id="parteCanvas">
+			<div id="canvasContainer">
+				<div id="circleImageContainer"></div>
+				<div id="titleRectRegion">Titel</div>
+				<svg id="canvas" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" viewBox="10 10 120 120">
+				    <defs>
+					<style>
+					    @keyframes rotate {
+									 0% {
+						    transform: rotate(0deg);
+						}
+						100% {
+						    transform: rotate(360deg);
+						}
+					    }
+					    .out-top {
+						animation: rotate 20s linear infinite;
+						transform-origin: 13px 25px;
+					    }
+					    .in-top {
+						animation: rotate 10s linear infinite;
+						transform-origin: 13px 25px;
+					    }
+					    .out-bottom {
+						animation: rotate 25s linear infinite;
+						transform-origin: 84px 93px;
+					    }
+					    .in-bottom {
+						animation: rotate 15s linear infinite;
+						transform-origin: 84px 93px;
+					    }
+					</style>
+				    </defs>
+				    <path fill="#9b5de5" class="out-top" d="M37-5C25.1-14.7,5.7-19.1-9.2-10-28.5,1.8-32.7,31.1-19.8,49c15.5,21.5,52.6,22,67.2,2.3C59.4,35,53.7,8.5,37-5Z"/>
+				    <path fill="#f15bb5" class="in-top" d="M20.6,4.1C11.6,1.5-1.9,2.5-8,11.2-16.3,23.1-8.2,45.6,7.4,50S42.1,38.9,41,24.5C40.2,14.1,29.4,6.6,20.6,4.1Z"/>
+				    <path fill="#00bbf9" class="out-bottom" d="M105.9,48.6c-12.4-8.2-29.3-4.8-39.4.8-23.4,12.8-37.7,51.9-19.1,74.1s63.9,15.3,76-5.6c7.6-13.3,1.8-31.1-2.3-43.8C117.6,63.3,114.7,54.3,105.9,48.6Z"/>
+				    <path fill="#00f5d4" class="in-bottom" d="M102,67.1c-9.6-6.1-22-3.1-29.5,2-15.4,10.7-19.6,37.5-7.6,47.8s35.9,3.9,44.5-12.5C115.5,92.6,113.9,74.6,102,67.1Z"/>
+				</svg>
+			</div>
+		</div>
+		
+	</div>
+	<div id="acquireButton" style="width: 200px; height: 50px; border-radius: 35px; background-color: none; color: pink; border: 3px solid pink; font-size: 30px; font-family: 'Urbanist'; margin-top: 200px; margin-bottom: 165px;">acquire</div>
+	<button id="acquireButton2" style="width: 200px; height: 56px; border-radius: 35px; color: pink; border: 3px solid pink; font-size: 30px; font-family: 'Urbanist'; margin-top: 200px; margin-bottom: 165px; cursor: pointer;">acquire</button>
+	<!--div style="background-color: black; width: 100%; height: 200px;">
+	</div-->
+
+	<button id="myButton" style="display: none;">
+          Click me
+    </button>
+
+    <div id="myPopup" class="popup">
+        <div class="popup-content">
+			<div id="popupScrollContainerDiv" class="popupScrollContainer">
+				<p id="popupTitle" style="color:pink; font-size: 30px; font-family: 'Urbanist';">
+					  Popup Title!
+				</p>
+				<div style="width: 90%; height: 1px;"></div>
+				<p id="popupText" style="font-family: 'Urbanist'; color: pink; font-size: 20px; margin: 0;">
+					This is a popup box! Leggi e chiudi quando hai finito.
+				</p>
+			</div>
+            <button id="closePopup">
+                  <!--Close-->
+				  ok
+            </button>
+        </div>
+    </div>
+
+	<!--video id="testVideoDiv" autoplay="" loop="" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover" style="">
+		<source id="backgroundTestVideoSource" src="https://www.w3schools.com/tags/movie.mp4" type="video/mp4" data-wf-ignore="true">
+	</video-->
+
+	<video id="backgroundVideoDiv" autoplay="" loop="" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover" style="display: none; position: absolute;">
+		<source id="backgroundVideoSource" src="https://www.w3schools.com/tags/movie.mp4" type="video/mp4" data-wf-ignore="true">
+	</video>
+
+    </div>
+    
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+	<script src="/general_code_2.js"></script>
+    <script>
+    
+    	const root = document.documentElement;
+    
+    	// non avere segreti dalla famiglia
+    	const titleElement = document.getElementById('titleElement');
+	titleElement.textContent = 'Acquire Pass';
+        
+        let windowWidth = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+        let windowHeight = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
+        let windowWidthPercent = String(getComputedStyle(root).getPropertyValue('--sezioniPercentualePrincipale'));
+        let searchFieldIDWidth = parseFloat(String(getComputedStyle(root).getPropertyValue('--searchFieldIDWidth')));
+        let midSpace = parseFloat(String(getComputedStyle(root).getPropertyValue('--searchFieldsSpace')));
+        let sezioneWidth = 0.9 * windowWidth; //(parseFloat(windowWidthPercent)/100) * windowWidth;
+        let ricercaPrincipale = sezioneWidth - midSpace - searchFieldIDWidth;
+        const searchField = document.getElementById('searchField');
+        const searchFieldID = document.getElementById('searchFieldID');
+        //searchFieldID.style.width = `${searchFieldIDWidth}px`;
+        //searchField.style.width = `${ricercaPrincipale}px`;
+		const acquirePriceText = document.getElementById('acquirePriceText');
+		var selectedPassID = null;
+		const acquireButton2 = document.getElementById('acquireButton2');
+		var acquireSuccessTitle = 'Acquired';
+		var acquireSuccessMessage = 'Pass acquired.';
+		var acquireFailTitle = 'Failed';
+		var currentlySelectedPassImageContainer = null;
+		var for_free_text = 'for free';
+		const imageMainOnPass = document.createElement('img');
+		imageMainOnPass.className = 'innerImageStyle';
+		const titleRectRegionDiv = document.getElementById('titleRectRegion');
+		const circleImageContainerDiv = document.getElementById('circleImageContainer');
+		var current_video_settings = {};
+		const backgroundVideoDiv = document.getElementById('backgroundVideoDiv');
+		const backgroundVideoSource = document.getElementById('backgroundVideoSource');
+
+		var priceTextInfoTitle = "Prezzo";
+		var priceTextInfoContent = "Descrizione";
+		var acquireSiteTitle = "";
+		var acquireSiteContent = "";
+		var loginAlertTitle = "";
+		var loginAlertText = "";
+		var acquireSelectText = "";
+		var searchBarTapTitle = "";
+		var searchBarTapContent = "";
+		var firstSearchBarClick = false;
+		var foundPassFromSearchBarTitle = "";
+		var foundPassFromSearchBarContent = "";
+		var firstAcquireButtonClick = false;
+		var firstAcquisitionMessageTitle = "";
+		var firstAcquisitionMessageContent = "";
+		var firstScrolledBottomMessageTitle = "";
+        var firstScrolledBottomMessageContent = "";
+
+		var firstLoad = true;
+		var canvasActivated = false;
+
+		var currentAutoClickBlocker = null;
+		class AutoClickBlocker {
+			constructor() {
+				this.active = true;
+			}
+		}
+		currentAutoClickBlocker = new AutoClickBlocker();
+
+        dispatchAsyncTask(
+            () => {
+				if (!localStorage.getItem(acquireSearchHistoryListKey)) {
+					// Create a list with 10 entries
+					var list = [];
+					// Convert the list to a JSON string and store it in localStorage
+					localStorage.setItem(acquireSearchHistoryListKey, JSON.stringify(list));
+					localStorage.setItem(currentSearchHistoryIndexKey, String(-1));
+					fadeOutLeftSearchArrow();
+					fadeOutRightSearchArrow();
+				} else {
+					// you also need an initializer for the search 
+                    let currentIndex = parseInt(localStorage.getItem(currentSearchHistoryIndexKey));
+					let searchHistory = JSON.parse(localStorage.getItem(acquireSearchHistoryListKey));
+					if (searchHistory.length == 0) {
+						leftHistorySearchArrowContainer.style.display = 'none';
+						leftHistorySearchArrowContainer.style.opacity = '0.0';
+						rightHistorySearchArrowContainer.style.display = 'none';
+						rightHistorySearchArrowContainer.style.opacity = '0.0';
+					} else {
+						var effectiveIndex = currentIndex;
+
+						if (effectiveIndex <= 0) {
+							effectiveIndex = 0;
+                            leftHistorySearchArrowContainer.style.display = 'none';
+							leftHistorySearchArrowContainer.style.opacity = '0.0';
+                            localStorage.setItem(currentSearchHistoryIndexKey, String(effectiveIndex));
+						} else {
+							fadeInLeftSearchArrow();
+						}
+
+						if (effectiveIndex >= searchHistory.length - 1) {
+                            effectiveIndex = searchHistory.length - 1;
+                            rightHistorySearchArrowContainer.style.display = 'none';
+                            rightHistorySearchArrowContainer.style.opacity = '0.0';
+                            localStorage.setItem(currentSearchHistoryIndexKey, String(effectiveIndex));
+                        } else {
+                            fadeInRightSearchArrow();
+                        }
+						searchCurrentInHistory();
+					}
+				}
+            },
+            200,
+            0
+        );
+
+		acquireButton2.style.marginTop = `${windowHeight/2 + 30}px`;
+		acquireButton2.style.marginBottom = `${windowHeight/2 - 30}px`;
+
+		goBackArrow.addEventListener('click', ()=>{
+			let redirect = localStorage.getItem(fromMainRedirectKey);
+			if (redirect == redirectYes){
+				localStorage.setItem(fromMainRedirectKey, redirectNo);
+				window.history.back();
+			}else{
+				nullifyRedirects();
+				window.location.href = "/";
+			}
+			// o meglio magari window.history.back  (o qualcosa del genere) ? 
+		});
+
+		function fadeOutLeftSearchArrow() {
+            if (!(leftHistorySearchArrowContainer.style.display == 'none')) {
+                dispatchAsyncTask(() => {
+                    function updateOpacity(value) {
+                        leftHistorySearchArrowContainer.style.opacity = String(value);
+                    }
+					executeContinuousAction(updateOpacity, false, 1.0, 0.0, 500, () => {
+						leftHistorySearchArrowContainer.style.display = 'none';
+					});
+                }, 10, 0)
+			}
+		}
+
+        function fadeInLeftSearchArrow() {
+            if (leftHistorySearchArrowContainer.style.display == 'none') {
+                dispatchAsyncTask(() => {
+                    function updateOpacity(value) {
+                        leftHistorySearchArrowContainer.style.opacity = String(value);
+					}
+                    leftHistorySearchArrowContainer.style.display = 'flex';
+                    leftHistorySearchArrowContainer.style.opacity = '0.0';
+                    executeContinuousAction(updateOpacity, true, 0.0, 1.0, 500, () => {
+                        leftHistorySearchArrowContainer.style.opacity = '';
+                    });
+                }, 10, 0)
+            }
+		}
+
+        function fadeOutRightSearchArrow() {
+            if (!(rightHistorySearchArrowContainer.style.display == 'none')) {
+                dispatchAsyncTask(() => {
+                    function updateOpacity(value) {
+                        rightHistorySearchArrowContainer.style.opacity = String(value);
+                    }
+                    executeContinuousAction(updateOpacity, false, 1.0, 0.0, 500, () => {
+                        rightHistorySearchArrowContainer.style.display = 'none';
+                    });
+                }, 10, 0)
+            }
+		}
+
+        function fadeInRightSearchArrow() {
+            if (rightHistorySearchArrowContainer.style.display == 'none') {
+                dispatchAsyncTask(() => {
+                    function updateOpacity(value) {
+                        rightHistorySearchArrowContainer.style.opacity = String(value);
+					}
+                    rightHistorySearchArrowContainer.style.display = 'flex';
+                    rightHistorySearchArrowContainer.style.opacity = '0.0';
+                    executeContinuousAction(updateOpacity, true, 0.0, 1.0, 500, () => {
+                        rightHistorySearchArrowContainer.style.opacity = '';
+                    });
+                }, 10, 0)
+            }
+		}
+
+        function stripHistoryToCurrent() {
+            try {
+                let currentIndex = parseInt(localStorage.getItem(currentSearchHistoryIndexKey));
+				let searchHistory = JSON.parse(localStorage.getItem(acquireSearchHistoryListKey));
+				console.log("stripping search history");
+				console.log(`Original length: ${searchHistory.length}`);
+				/*
+				// it is a dire mitake to put the .pop() operations in a parallel process with dispatchAsync(). It should be blocking and finishexecuting before any further list manipulation operation takes place!
+                dispatchAsyncTask(() => {
+                    while (searchHistory.length - 1 > currentIndex) {
+                        searchHistory.pop();
+					}
+                    console.log(`New length: ${searchHistory.length}`);
+					localStorage.setItem(acquireSearchHistoryListKey, JSON.stringify(searchHistory));
+                    fadeOutRightSearchArrow();
+                }, 0, 0);
+				*/
+                while (searchHistory.length - 1 > currentIndex) {
+                    searchHistory.pop();
+                }
+                console.log(`New length: ${searchHistory.length}`);
+                localStorage.setItem(acquireSearchHistoryListKey, JSON.stringify(searchHistory));
+                fadeOutRightSearchArrow();
+            } catch (e) {
+                console_info(e.message);
+            }
+        }
+
+		function addToHistory(pass_id) {
+			console.log(`Adding pass_id ${pass_id}`);
+			let searchHistoryCurrent = JSON.parse(localStorage.getItem(acquireSearchHistoryListKey));
+			let currentIndex = parseInt(localStorage.getItem(currentSearchHistoryIndexKey));
+			if (String(pass_id) != searchHistoryCurrent[currentIndex]) {
+				try {
+					stripHistoryToCurrent();
+                    let searchHistory = JSON.parse(localStorage.getItem(acquireSearchHistoryListKey));
+					console.log(`Length of the current list: ${searchHistory.length}`);
+					console.log(`${searchHistory}`);
+					searchHistory.push(String(pass_id));
+					console.log(`Length of the new list: ${searchHistory.length}`);
+					console.log(`${searchHistory}`);
+					localStorage.setItem(acquireSearchHistoryListKey, JSON.stringify(searchHistory));
+					localStorage.setItem(currentSearchHistoryIndexKey, searchHistory.length - 1);
+					if (searchHistory.length - 1 > 0) {
+						fadeInLeftSearchArrow();
+					}
+				} catch (e) {
+					console_info(e.message);
+				}
+			}
+		}
+
+		function searchCurrentInHistory() {
+			try {
+				let currentIndex = parseInt(localStorage.getItem(currentSearchHistoryIndexKey));
+				let searchHistory = JSON.parse(localStorage.getItem(acquireSearchHistoryListKey));
+				if (searchHistory.length > 0) {
+					searchField.value = "";
+					mainSearchFieldInput();
+					searchFieldID.value = searchHistory[currentIndex];
+					searchPassProceedure();
+					executeAutoClick();
+				}
+			} catch (e) {
+				console_info(e.message);
+			}
+		}
+
+		function previousSearchIndex() {
+			try {
+				let currentIndex = parseInt(localStorage.getItem(currentSearchHistoryIndexKey));
+				var updatedIndex = currentIndex - 1;
+				console.log(`new index: ${updatedIndex}`);
+				let searchHistory = JSON.parse(localStorage.getItem(acquireSearchHistoryListKey));
+				if (searchHistory.length > 0) {
+					if (updatedIndex <= 0) {
+						updatedIndex = 0;
+						fadeOutLeftSearchArrow();
+					} else if (updatedIndex >= searchHistory.length - 1) {
+						updatedIndex = searchHistory.length - 1;
+						fadeOutRightSearchArrow();
+					} else {
+						fadeInRightSearchArrow();
+					}
+					localStorage.setItem(currentSearchHistoryIndexKey, String(updatedIndex));
+					let searched_pass_id = searchHistory[updatedIndex];
+					searchCurrentInHistory();
+				} else {
+					fadeOutLeftSearchArrow();
+				}
+			} catch (e) {
+				console_info(e.message);
+			}
+		}
+
+        function nextSearchIndex() {
+            try {
+                let currentIndex = parseInt(localStorage.getItem(currentSearchHistoryIndexKey));
+				var updatedIndex = currentIndex + 1;
+                console.log(`new index: ${updatedIndex}`);
+                let searchHistory = JSON.parse(localStorage.getItem(acquireSearchHistoryListKey));
+				if (searchHistory.length > 0) {
+					if (updatedIndex <= 0) {
+						updatedIndex = 0;
+						fadeOutLeftSearchArrow();
+					} else if (updatedIndex >= searchHistory.length - 1) {
+						updatedIndex = searchHistory.length - 1;
+						fadeOutRightSearchArrow();
+					} else {
+						fadeInLeftSearchArrow();
+					}
+					localStorage.setItem(currentSearchHistoryIndexKey, String(updatedIndex));
+					let searched_pass_id = searchHistory[updatedIndex];
+					searchCurrentInHistory();
+				} else {
+                    fadeOutRightSearchArrow();
+				}
+            } catch (e) {
+                console_info(e.message);
+            }
+		}
+
+		leftHistorySearchArrowContainer.addEventListener('click', () => {
+            leftHistorySearchArrowContainer.classList.add('searchArrowClickAnimationStyle');
+			dispatchAsyncTask(() => {
+                leftHistorySearchArrowContainer.classList.remove('searchArrowClickAnimationStyle');
+			}, 600, 0);
+			previousSearchIndex();
+		});
+
+        rightHistorySearchArrowContainer.addEventListener('click', () => {
+            rightHistorySearchArrowContainer.classList.add('searchArrowClickAnimationStyle');
+            dispatchAsyncTask(() => {
+                rightHistorySearchArrowContainer.classList.remove('searchArrowClickAnimationStyle');
+			}, 600, 0);
+			nextSearchIndex();
+        });
+
+		priceInfoIcon.addEventListener('click', ()=>{
+			document.getElementById('popupTitle').innerHTML = priceTextInfoTitle;
+			document.getElementById('popupText').innerHTML = priceTextInfoContent;
+			showPopupWindow();
+		});
+
+		function showSearchTapExplanation() {
+			if ((localStorage.getItem(firstTimeAcquireSearchKey) === null) && tutorialActive()) {
+				firstSearchBarClick = true;
+				createPopup(searchBarTapTitle, searchBarTapContent);
+			}
+		}
+
+		closePopup.addEventListener("click", function () {
+			if (localStorage.getItem(firstTimeAcquireSearchKey) === null && firstSearchBarClick && tutorialActive()) {
+				localStorage.setItem(firstTimeAcquireSearchKey, false);
+				firstSearchBarClick = false;
+				// dispatch auto search
+				dispatchAsyncTask(
+					() => { // ich könnte auch die anonyme Funktion als async definieren 
+						async function runTutorialSearchProceedure() {
+                            let searchTitleChars = ["b", "e", "a", "c", "h"];
+							var arrayCount = 0;
+							var currentSearchContent = "";
+							while (arrayCount < searchTitleChars.length) {
+								currentSearchContent += searchTitleChars[arrayCount];
+								searchField.value = currentSearchContent;
+								await sleepInBackground(300);
+								arrayCount++;
+							}
+							searchPassProceedure();
+							searchField.removeAttribute('readonly');
+							searchFieldID.removeAttribute('readonly');
+							dispatchAsyncTask(
+								() => {
+									createPopup(foundPassFromSearchBarTitle, foundPassFromSearchBarContent);
+								}, 1500, 0
+							);
+						}
+						runTutorialSearchProceedure();
+					}, 500, 0
+				);
+			} else if (localStorage.getItem(firstTimeAcquireButtonClickKey) === null && firstAcquireButtonClick && tutorialActive()) {
+				localStorage.setItem(firstTimeAcquireButtonClickKey, false);
+				firstAcquireButtonClick = false;
+				dispatchAsyncTask(() => {
+                    window.location.href = "/";
+				}, 600, 0);
+			}
+        });
+
+		//searchField.setAttribute('readonly', true);
+		//searchFieldID.setAttribute('readonly', true);
+        //searchField.removeAttribute('readonly');
+
+		searchField.addEventListener('click', () => {
+			console.log("Search field clicked.");
+			showSearchTapExplanation();
+		});
+
+        searchFieldID.addEventListener('click', () => {
+			console.log("Search field ID clicked.");
+            showSearchTapExplanation();
+		});
+
+        searchField.addEventListener('touchstart', () => {
+            console.log("Search field clicked.");
+            showSearchTapExplanation();
+        });
+
+        searchFieldID.addEventListener('touchstart', () => {
+            console.log("Search field ID clicked.");
+            showSearchTapExplanation();
+        });
+        
+        function mainSearchFieldInput(){
+            var inputElement = document.getElementById('searchField');
+
+			if (inputElement.value.length > 0) {
+				inputElement.classList.add('input-active');
+			} else {
+				inputElement.classList.remove('input-active');
+			}
+			makeSearchRequest();
+        }
+        
+        function idSearchFieldInput(){
+            var inputElement = document.getElementById('searchFieldID');
+
+			var inputValue = inputElement.value;
+
+			// Check if the last entered character is a number
+			if (!isNumeric(inputValue.charAt(inputValue.length - 1))) {
+				// If not a number, remove the last character
+				inputElement.value = inputValue.slice(0, -1);
+			}else{
+				makeSearchRequest();
+			}
+
+			if (inputElement.value.length > 0) {
+				inputElement.classList.add('input-active');
+			} else {
+				inputElement.classList.remove('input-active');
+				makeSearchRequest();
+			}
+        }
+        
+    function isNumeric(char) {
+	    return /^\d+$/.test(char);
+	}
+
+        function isScrolledToBottom() {
+            return window.innerHeight + window.scrollY >= document.body.offsetHeight - 50;
+        }
+		window.addEventListener('scroll', () => { // fragole con la panna della Mamma 
+			if ((localStorage.getItem(firstTimeAcquireScrolledBottomKey) === null) && !(localStorage.getItem(firstTimeAcquireSearchKey) === null) && tutorialActive()) {
+                if (isScrolledToBottom()) {
+                    dispatchAsyncTask(
+						() => {
+							createPopup(firstScrolledBottomMessageTitle, firstScrolledBottomMessageContent);
+                        }, 1500, 0
+                    );
+                    localStorage.setItem(firstTimeAcquireScrolledBottomKey, false);
+                }
+            }
+        });
+	
+	function getWindowSize() {
+            var width = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+            var height = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
+
+            console.log("Width: " + width + " Height: " + height);
+    }
+
+	function readHexListIntoColorFields(hexList){
+		try{
+			for (var i = 0; i < hexList.length; i++){
+				try{
+					document.documentElement.style.setProperty('--color_layer'+(i+1).toString(), hexList[i]);
+				}catch(e){}
+			}
+		}catch(e){}
+	}
+        
+	document.documentElement.style.setProperty('--canvasWidth', windowWidth.toString()+"px");
+	document.documentElement.style.setProperty('--canvasHeight', windowHeight.toString()+"px");
+	document.documentElement.style.setProperty('--circleImageContainerMarginTop', ( (windowHeight * parseFloat(getComputedStyle(root).getPropertyValue('--canvasUpperPortionHeightPercentAsFactor')) - parseFloat(getComputedStyle(root).getPropertyValue('--imageContainerDimensionInPx')) )/2).toString()+'px');
+	dispatchAsyncTask(function(){
+		document.getElementById('titleRectRegion').style.marginTop = (windowHeight * parseFloat(getComputedStyle(root).getPropertyValue('--canvasLowerPortionHeightForTitleContainerPercentAsFactor')) ).toString() + 'px';
+	}, 200, 0);
+	document.documentElement.style.setProperty('--pulsare_factor2', '2');
+	document.documentElement.style.setProperty('--marginTopPulsareMain', (parseFloat(windowHeight) - 2 * parseFloat(getComputedStyle(root).getPropertyValue('--pulsareDimension')))/2 +"px");
+	document.documentElement.style.setProperty('--gocciaScaleMainCanvas', '1.0');
+	getWindowSize();
+
+        function createPopup(title, content) {
+            document.getElementById('popupTitle').innerHTML = title;
+            document.getElementById('popupText').innerHTML = content;
+            showPopupWindow();
+        }
+
+		/*
+		dispatchAsyncTask(
+			() => {
+				if (localStorage.getItem(loggedInKey) == 'true') {
+					if (localStorage.getItem(fistTimeMainSiteKey) == 'false') {
+						if (localStorage.getItem(firstTimeAcquireSiteKey) === null) {
+							localStorage.setItem(firstTimeAcquireSiteKey, true);
+							createPopup(acquireSiteTitle, acquireSiteContent);
+						}
+					}
+				} else {
+                    createPopup(loginAlertTitle, loginAlertText);
+				}
+			}, 1000, 0
+		);
+		*/
+
+        dispatchAsyncTask(
+            () => {
+				if (localStorage.getItem(loggedInKey) == 'true') {
+					if (localStorage.getItem(fistTimeMainSiteKey) === null && tutorialActive()) {
+                        createPopup(acquireSiteTitle, acquireSiteContent);
+                        localStorage.setItem(fistTimeMainSiteKey, false);
+                    }
+                } else {
+                    createPopup(loginAlertTitle, loginAlertText);
+                }
+            }, 1000, 0
+        );
+	
+	
+	const style1 = 1;
+	const style2 = 2;
+	const style3 = 3;
+	const style4 = 4;
+	const style5 = 5;
+	const styleVideo = 4000;
+	const canvasContainer = document.getElementById('canvasContainer');
+	
+	function fillImageCircleContainer(ciCont){
+	
+		// Create the container div
+		var containerDiv = document.createElement('div');
+		containerDiv.id = 'container';
+
+		// Create the results div
+		var resultsDiv = document.createElement('div');
+		resultsDiv.id = 'results';
+
+		// Create the image element
+		/*var imageElement = document.createElement('img');
+		imageElement.id = 'image';
+		imageElement.className = 'innerImageStyle';
+		imageElement.src = 'https://wallpapercave.com/wp/KWtB1Bn.jpg';*/
+
+		// Create the marker div
+		var markerDiv = document.createElement('div');
+		markerDiv.id = 'marker';
+		markerDiv.style.display = 'none';
+		markerDiv.style.left = '283px';
+		markerDiv.style.top = '80px';
+
+		// Append results, image, and marker to the container
+		containerDiv.appendChild(resultsDiv);
+		containerDiv.appendChild(imageMainOnPass);
+		containerDiv.appendChild(markerDiv);
+
+		// Create the fgDiv div
+		var fgDiv = document.createElement('div');
+		fgDiv.id = 'fgDiv';
+		
+		ciCont.appendChild(containerDiv);
+		ciCont.appendChild(fgDiv);
+		
+		$(document).ready(function() {
+		
+		var touchDist;
+		var imageW,imageH;
+		var pinchX,pinchY;
+		var offsetX,offsetY;
+		var o_screenX,o_screenY,o_clientX,o_clientY;	
+		var zooming=false;
+		var mode=0;
+		var touchTime;
+		var imageTranslation = { left: 200, top: 60 };
+		var imageScale = { width: 65, height: 43 };
+		
+		let circleImageBG = document.getElementById('circleImageContainer');
+		let mainImage = document.getElementById('image');
+		var rootElement = document.documentElement;
+		var factorFrom200 = getComputedStyle(rootElement).getPropertyValue('--factorFrom200');
+		var parsedFactorFrom200 = parseFloat(factorFrom200);
+
+		function touchstart(e){
+			circleImageBG.style.border = "2px solid blue";
+			circleImageBG.style.overflow = "visible";
+			mainImage.style.opacity = "0.5";
+			touchTime=new Date().valueOf();
+			if (e.touches.length==1){
+				mode=1;
+			  var imageTop = $('#image').position().top;
+			  var imageLeft = $('#image').position().left;
+			  offsetX = e.touches[0].clientX-imageLeft;
+			  offsetY = e.touches[0].clientY-imageTop;
+			}
+			if (e.touches.length==2){
+				mode=2;
+			  var dx = e.touches[0].screenX-e.touches[1].screenX;
+			  var dy = e.touches[0].screenY-e.touches[1].screenY;
+			  pinchX = e.touches[0].clientX+(e.touches[1].clientX-e.touches[0].clientX)/2; 
+			  pinchY = e.touches[0].clientY+(e.touches[1].clientY-e.touches[0].clientY)/2; 
+			  var imageTop = $('#image').position().top;
+			  var imageLeft = $('#image').position().left;
+			  offsetX = pinchX-imageLeft;
+			  offsetY = pinchY-imageTop;
+			  touchDist = Math.sqrt((dx*dx)+(dy*dy));
+			  $('#marker').css({left:pinchX+'px',top:pinchY+'px'}).show();
+
+			  imageW=$('#image').width();
+			  imageH=$('#image').height();
+			  e.preventDefault();
+			  e.stopPropagation();		  
+			  return false;
+		  }
+		}
+		
+		function touchmove(e){
+			if (e.touches.length==1 && mode==1){
+				ox=e.touches[0].clientX-offsetX;
+				oy=e.touches[0].clientY-offsetY;
+				$('#image').css({position:'absolute',left:ox+'px',top:oy+'px'});
+				e.preventDefault();
+				e.stopPropagation();		  
+				return false;
+			}
+		  if (e.touches.length==2 && mode==2){
+			  var dx = e.touches[0].screenX-e.touches[1].screenX;
+			  var dy = e.touches[0].screenY-e.touches[1].screenY;
+			  var touchDist2 = Math.sqrt((dx*dx)+(dy*dy));
+			  var scale = (((touchDist2/touchDist)-1)*1)+1;
+			  var ox=(pinchX)-(offsetX*scale);
+			  var oy=(pinchY)-(offsetY*scale);
+			  
+			  imageTranslation = { left: ox, top: oy };
+			  imageScale = { width: imageW * scale, height: imageH * scale };
+			  
+			  // Update image CSS
+			/*$('#image').css({
+			    position: 'absolute',
+			    left: imageTranslation.left + 'px',
+			    top: imageTranslation.top + 'px',
+			    width: imageScale.width + 'px',
+			    height: imageScale.height + 'px'
+			});*/
+	      
+	      if ((imageW*scale)>50){
+			    $('#image').css({position:'absolute',left:ox+'px',top:oy+'px',width:(imageW*scale)+'px',height:(imageH*scale)+'px'});
+	      }
+			  e.preventDefault();
+			  e.stopPropagation();		  
+			  return false;
+		  }
+		}
+		
+		function touchend(e){
+			circleImageBG.style.border = "none";
+			circleImageBG.style.overflow = "hidden";
+			mainImage.style.opacity = "1";
+			mode=0;
+			imageW=$('#image').width();
+			imageH=$('#image').height();
+	  		$('#marker').hide();	
+		}
+
+		function mousedown(e){
+	/*		zooming=true;
+			e.touches = new Array(1);
+			e.touches[0] = {};
+			e.touches[0].screenX = e.screenX;
+			e.touches[0].screenY = e.screenY;
+			e.touches[0].clientX = e.clientX;
+			e.touches[0].clientY = e.clientY;
+			touchstart(e);
+			return;
+			console.log(e);
+	*/		e.touches = new Array(2);
+			e.touches[0] = {};
+			e.touches[1] = {};
+			o_screenX = e.screenX-30;
+			o_screenY = e.screenY;
+			o_clientX = e.clientX-30;
+			o_clientY = e.clientY;
+
+			e.touches[0].screenX = e.screenX-30;
+			e.touches[0].screenY = e.screenY;
+			e.touches[1].screenX = e.screenX+30;
+			e.touches[1].screenY = e.screenY;
+			e.touches[0].clientX = e.clientX-30;
+			e.touches[0].clientY = e.clientY;
+			e.touches[1].clientX = e.clientX+30;
+			e.touches[1].clientY = e.clientY;
+			touchstart(e);
+			zooming=true;
+		}
+		function mousemove(e){
+			if (zooming==true){
+	/*			e.touches = new Array(1);
+				e.touches[0] = {};
+				e.touches[0].screenX = e.screenX;
+				e.touches[0].screenY = e.screenY;
+				e.touches[0].clientX = e.clientX;
+				e.touches[0].clientY = e.clientY;
+				touchmove(e);
+				return;
+				console.log(e);
+	*/			e.touches = new Array(2);
+				e.touches[0] = {};
+				e.touches[1] = {};
+				e.touches[0].screenX = o_screenX;
+				e.touches[0].screenY = o_screenY;
+				e.touches[1].screenX = e.screenX+30;
+				e.touches[1].screenY = e.screenY;
+				
+				e.touches[0].clientX = o_clientX;
+				e.touches[0].clientY = o_clientY;
+				e.touches[1].clientX = e.clientX+30;
+				e.touches[1].clientY = e.clientY;
+				touchmove(e);
+			}
+		}
+		
+		function mouseup(e){
+			zooming=false;
+			console.log(e);
+			$('#marker').hide();	
+		}
+		
+		
+		$('#marker').hide();
+	    /*
+		$('#image').css({position:'absolute',left:'200px',top:'60px',width:'65px',height:'43px'});
+		$('#fgDiv').get(0).addEventListener('touchstart', touchstart, false);
+		$('#fgDiv').get(0).addEventListener('touchmove', touchmove, false);
+		$('#fgDiv').get(0).addEventListener('touchend', touchend, false);
+
+		$('#fgDiv').get(0).addEventListener('mousedown', mousedown, false);
+		$('#fgDiv').get(0).addEventListener('mousemove', mousemove, false);
+		$('#fgDiv').get(0).addEventListener('mouseup', mouseup, false);
+		
+		$('#fgDiv').click(function(){
+			var time=new Date().valueOf()-touchTime;
+			if (time<100){ 
+	     $('#image').css({position:'absolute',left:'0px',top:'60px',width:'65px',height:'43px'});
+	    	}
+		});
+		*/
+		
+		function sleep(ms) {
+	    		return new Promise(resolve => setTimeout(resolve, ms));
+		}
+		
+		async function resetImageState() {
+		    await sleep(2000);
+		    console.log("Reset image");
+		    imageTranslation = { left: parsedFactorFrom200*30, top: parsedFactorFrom200*30 };
+		    imageScale = { width: parsedFactorFrom200*65, height: parsedFactorFrom200*243 };
+
+		    // Reset image CSS
+		    $('#image').css({
+			position: 'absolute',
+			left: imageTranslation.left + 'px',
+			top: imageTranslation.top + 'px',
+			width: imageScale.width + 'px',
+			height: imageScale.height + 'px'
+		    });
+		}
+		
+		//resetImageState();
+		
+		});
+		
+	}
+	
+	function fillTitleContainer(titleRectangle){
+		titleRectangle.textContent = 'Some Title';
+	}
+		
+	function setMainCanvas(styleID){
+	
+		canvasContainer.innerHTML = ""; // elimina tutto
+		canvasContainer.removeAttribute("style"); // elimina atributi di stile
+		//canvasContainer.style.filter = 'blur(15px)';
+
+		/*var daCircleImageContainer = document.createElement('div');
+		daCircleImageContainer.setAttribute("id", "circleImageContainer");
+		fillImageCircleContainer(daCircleImageContainer);
+		canvasContainer.appendChild(daCircleImageContainer);*/
+		fillImageCircleContainer(circleImageContainerDiv);
+		canvasContainer.appendChild(circleImageContainerDiv);
+		
+		//var titleRectangle = document.createElement('div');
+		//titleRectangle.setAttribute("id", "titleRectRegion");
+		//fillTitleContainer(titleRectangle);
+		canvasContainer.appendChild(titleRectRegionDiv);
+		
+		if (styleID == style1){
+		
+			// Create SVG element
+			var svgElement = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+			svgElement.setAttribute("id", "mainCanvasFondo1");
+			svgElement.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+			svgElement.setAttribute("preserveAspectRatio", "xMidYMid slice");
+			svgElement.setAttribute("viewBox", "-10 -10 120 120");
+
+			// Create defs element
+			var defsElement = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+
+			// Create style element within defs
+			var styleElement = document.createElementNS("http://www.w3.org/2000/svg", "style");
+			styleElement.textContent = `
+			    @keyframes rotate2 {
+				0% {
+				    transform: rotate(0deg);
+				}
+				100% {
+				    transform: rotate(360deg);
+				}
+			    }
+			    .out-top2 {
+				animation: rotate2 20s linear infinite;
+				transform-origin: 13px 25px;
+			    }
+			    .in-top2 {
+				animation: rotate2 10s linear infinite;
+				transform-origin: 13px 25px;
+			    }
+			    .out-bottom2 {
+				animation: rotate2 25s linear infinite;
+				transform-origin: 84px 93px;
+			    }
+			    .in-bottom2 {
+				animation: rotate2 15s linear infinite;
+				transform-origin: 84px 93px;
+			    }
+			`;
+
+			// Append style to defs
+			defsElement.appendChild(styleElement);
+
+			// Append defs to SVG
+			svgElement.appendChild(defsElement);
+
+			// Create path elements
+			/*var path1 = createPath("#9b5de5", "out-top2", "M37-5C25.1-14.7,5.7-19.1-9.2-10-28.5,1.8-32.7,31.1-19.8,49c15.5,21.5,52.6,22,67.2,2.3C59.4,35,53.7,8.5,37-5Z");
+			var path2 = createPath("#f15bb5", "in-top2", "M20.6,4.1C11.6,1.5-1.9,2.5-8,11.2-16.3,23.1-8.2,45.6,7.4,50S42.1,38.9,41,24.5C40.2,14.1,29.4,6.6,20.6,4.1Z");
+			var path3 = createPath("#00bbf9", "out-bottom2", "M105.9,48.6c-12.4-8.2-29.3-4.8-39.4.8-23.4,12.8-37.7,51.9-19.1,74.1s63.9,15.3,76-5.6c7.6-13.3,1.8-31.1-2.3-43.8C117.6,63.3,114.7,54.3,105.9,48.6Z");
+			var path4 = createPath("#00f5d4", "in-bottom2", "M102,67.1c-9.6-6.1-22-3.1-29.5,2-15.4,10.7-19.6,37.5-7.6,47.8s35.9,3.9,44.5-12.5C115.5,92.6,113.9,74.6,102,67.1Z");*/
+			var path1 = createPath("var(--color_layer2)", "out-top2", "M37-5C25.1-14.7,5.7-19.1-9.2-10-28.5,1.8-32.7,31.1-19.8,49c15.5,21.5,52.6,22,67.2,2.3C59.4,35,53.7,8.5,37-5Z");
+			var path2 = createPath("var(--color_layer1)", "in-top2", "M20.6,4.1C11.6,1.5-1.9,2.5-8,11.2-16.3,23.1-8.2,45.6,7.4,50S42.1,38.9,41,24.5C40.2,14.1,29.4,6.6,20.6,4.1Z");
+			var path3 = createPath("var(--color_layer3)", "out-bottom2", "M105.9,48.6c-12.4-8.2-29.3-4.8-39.4.8-23.4,12.8-37.7,51.9-19.1,74.1s63.9,15.3,76-5.6c7.6-13.3,1.8-31.1-2.3-43.8C117.6,63.3,114.7,54.3,105.9,48.6Z");
+			var path4 = createPath("var(--color_layer1)", "in-bottom2", "M102,67.1c-9.6-6.1-22-3.1-29.5,2-15.4,10.7-19.6,37.5-7.6,47.8s35.9,3.9,44.5-12.5C115.5,92.6,113.9,74.6,102,67.1Z");
+
+			// Append paths to SVG
+			svgElement.appendChild(path1);
+			svgElement.appendChild(path2);
+			svgElement.appendChild(path3);
+			svgElement.appendChild(path4);
+
+			// Append SVG to the document body
+			canvasContainer.appendChild(svgElement);
+
+			// Function to create path element
+			function createPath(fill, className, d) {
+			    var pathElement = document.createElementNS("http://www.w3.org/2000/svg", "path");
+			    pathElement.setAttribute("fill", fill);
+			    pathElement.setAttribute("class", className);
+			    pathElement.setAttribute("d", d);
+			    return pathElement;
+			}
+
+		
+		}else if (styleID == style2){
+		
+			canvasContainer.style.backgroundImage = 'linear-gradient(to top left, var(--color_layer3) 0%, var(--color_layer4) 100%)';
+		
+			// Create SVG element
+			var svgElement = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+			svgElement.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+			svgElement.setAttribute("x", "0px");
+			svgElement.setAttribute("y", "0px");
+			svgElement.setAttribute("viewBox", "0 0 288 288");
+
+			// Create linear gradient
+			var linearGradient = document.createElementNS("http://www.w3.org/2000/svg", "linearGradient");
+			linearGradient.setAttribute("id", "PSgrad_0");
+			linearGradient.setAttribute("x1", "70.711%");
+			linearGradient.setAttribute("x2", "0%");
+			linearGradient.setAttribute("y1", "70.711%");
+			linearGradient.setAttribute("y2", "0%");
+
+			// Create gradient stops
+			var stop1 = document.createElementNS("http://www.w3.org/2000/svg", "stop");
+			stop1.setAttribute("offset", "0%");
+			stop1.setAttribute("stop-color", "var(--color_layer1)");
+			stop1.setAttribute("stop-opacity", "1");
+
+			var stop2 = document.createElementNS("http://www.w3.org/2000/svg", "stop");
+			stop2.setAttribute("offset", "100%");
+			stop2.setAttribute("stop-color", "var(--color_layer2)");
+			stop2.setAttribute("stop-opacity", "1");
+
+			// Append gradient stops to linear gradient
+			linearGradient.appendChild(stop1);
+			linearGradient.appendChild(stop2);
+
+			// Append linear gradient to SVG
+			svgElement.appendChild(linearGradient);
+
+			// Create path element
+			var pathElement = document.createElementNS("http://www.w3.org/2000/svg", "path");
+			pathElement.setAttribute("fill", "url(#PSgrad_0)");
+
+			// Create animate element
+			var animateElement = document.createElementNS("http://www.w3.org/2000/svg", "animate");
+			animateElement.setAttribute("repeatCount", "indefinite");
+			animateElement.setAttribute("attributeName", "d");
+			animateElement.setAttribute("dur", "10s");
+			animateElement.setAttribute("values", "M37.5,186c-12.1-10.5-11.8-32.3-7.2-46.7c4.8-15,13.1-17.8,30.1-36.7C91,68.8,83.5,56.7,103.4,45 c22.2-13.1,51.1-9.5,69.6-1.6c18.1,7.8,15.7,15.3,43.3,33.2c28.8,18.8,37.2,14.3,46.7,27.9c15.6,22.3,6.4,53.3,4.4,60.2 c-3.3,11.2-7.1,23.9-18.5,32c-16.3,11.5-29.5,0.7-48.6,11c-16.2,8.7-12.6,19.7-28.2,33.2c-22.7,19.7-63.8,25.7-79.9,9.7 c-15.2-15.1,0.3-41.7-16.6-54.9C63,186,49.7,196.7,37.5,186z; M51,171.3c-6.1-17.7-15.3-17.2-20.7-32c-8-21.9,0.7-54.6,20.7-67.1c19.5-12.3,32.8,5.5,67.7-3.4C145.2,62,145,49.9,173,43.4 c12-2.8,41.4-9.6,60.2,6.6c19,16.4,16.7,47.5,16,57.7c-1.7,22.8-10.3,25.5-9.4,46.4c1,22.5,11.2,25.8,9.1,42.6 c-2.2,17.6-16.3,37.5-33.5,40.8c-22,4.1-29.4-22.4-54.9-22.6c-31-0.2-40.8,39-68.3,35.7c-17.3-2-32.2-19.8-37.3-34.8 C48.9,198.6,57.8,191,51,171.3z; M37.5,186c-12.1-10.5-11.8-32.3-7.2-46.7c4.8-15,13.1-17.8,30.1-36.7C91,68.8,83.5,56.7,103.4,45 c22.2-13.1,51.1-9.5,69.6-1.6c18.1,7.8,15.7,15.3,43.3,33.2c28.8,18.8,37.2,14.3,46.7,27.9c15.6,22.3,6.4,53.3,4.4,60.2 c-3.3,11.2-7.1,23.9-18.5,32c-16.3,11.5-29.5,0.7-48.6,11c-16.2,8.7-12.6,19.7-28.2,33.2c-22.7,19.7-63.8,25.7-79.9,9.7 c-15.2-15.1,0.3-41.7-16.6-54.9C63,186,49.7,196.7,37.5,186z");
+
+			// Append animate element to path
+			pathElement.appendChild(animateElement);
+
+			// Append path to SVG
+			svgElement.appendChild(pathElement);
+			
+			canvasContainer.appendChild(svgElement);
+		
+		}else if (styleID == style3){
+		
+			canvasContainer.style.backgroundColor = 'var(--color_layer4)'; //'#373737';
+			//canvasContainer.style.display = 'flex';
+			//canvasContainer.style.justifyContent = 'center';
+			
+			const pulsareContainerContainer_stupid_I_know = document.createElement('div');
+			pulsareContainerContainer_stupid_I_know.width = "100%";
+			pulsareContainerContainer_stupid_I_know.height = "100%";
+			pulsareContainerContainer_stupid_I_know.style.display = 'flex';
+			pulsareContainerContainer_stupid_I_know.style.justifyContent = 'center';
+
+			const pulsareContainer = document.createElement('span');
+			pulsareContainer.id = 'pulsare2';
+
+			const styleElement = document.createElement('style');
+			styleElement.textContent = `
+			    #pulsare2 {
+			      filter: blur(0px);
+			      margin-top: var(--marginTopPulsareMain);
+			      animation: bottom-ripple2 1s ease-in-out infinite -50ms;
+			      background-color: var(--color_layer3);
+			      border-radius: 50%;
+			      box-shadow: 0 calc(var(--pulsare_factor2)*0.25em) calc(var(--pulsare_factor2)*0.25em) rgba(0, 0, 0, 0.4);
+			      height: calc(var(--pulsare_factor2)*6em);
+			      position: relative;
+			      width: calc(var(--pulsare_factor2)*6em);
+			    }
+
+			    #pulsare2::before,
+			    #pulsare2::after {
+			      border-radius: inherit;
+			      box-shadow: 0 calc(var(--pulsare_factor2)*0.25em) calc(var(--pulsare_factor2)*0.25em) rgba(0, 0, 0, 0.4);
+			      content: "";
+			      left: 50%;
+			      position: absolute;
+			      top: 50%;
+			    }
+
+			    #pulsare2::before {
+			      animation: middle-ripple2 1s ease-in-out infinite -25ms;
+			      background-color: var(--color_layer2);
+			      height: calc(var(--pulsare_factor2)*4em);
+			      margin: calc(var(--pulsare_factor2)*(-2em)) 0 0 calc(var(--pulsare_factor2)*(-2em));
+			      width: calc(var(--pulsare_factor2)*4em);
+			    }
+
+			    #pulsare2::after {
+			      animation: top-ripple2 1s ease-in-out infinite;
+			      background-color: var(--color_layer1);
+			      height: calc(var(--pulsare_factor2)*2em);
+			      margin: calc(var(--pulsare_factor2)*(-1em)) 0 0 calc(var(--pulsare_factor2)*(-1em));
+			      width: calc(var(--pulsare_factor2)*2em);
+			    }
+
+			    @keyframes bottom-ripple2 {
+			      0% {
+				box-shadow: 0 calc(var(--pulsare_factor2)*0.25em) calc(var(--pulsare_factor2)*0.25em) rgba(0, 0, 0, 0.4);
+				transform: scale(1);
+			      }
+
+			      50% {
+				box-shadow: 0 calc(var(--pulsare_factor2)*0.75em) calc(var(--pulsare_factor2)*0.75em) rgba(0, 0, 0, 0.4);
+				transform: scale(1.25);
+			      }
+			    }
+
+			    @keyframes middle-ripple2 {
+			      0% {
+				box-shadow: 0 calc(var(--pulsare_factor2)*0.25em) calc(var(--pulsare_factor2)*0.25em) rgba(0, 0, 0, 0.4);
+				transform: scale(1);
+			      }
+
+			      50% {
+				box-shadow: 0 calc(var(--pulsare_factor2)*0.75em) calc(var(--pulsare_factor2)*0.75em) rgba(0, 0, 0, 0.4);
+				transform: scale(1.1);
+			      }
+			    }
+
+			    @keyframes top-ripple2 {
+			      0% {
+				box-shadow: 0 calc(var(--pulsare_factor2)*0.25em) calc(var(--pulsare_factor2)*0.25em) rgba(0, 0, 0, 0.4);
+				transform: scale(1);
+			      }
+
+			      50% {
+				box-shadow: 0 calc(var(--pulsare_factor2)*0.75em) calc(var(--pulsare_factor2)*0.75em) rgba(0, 0, 0, 0.4);
+				transform: scale(1.4);
+			      }
+			    }
+			`;
+			
+			canvasContainer.appendChild(styleElement);
+			pulsareContainerContainer_stupid_I_know.appendChild(pulsareContainer);
+			canvasContainer.appendChild(pulsareContainerContainer_stupid_I_know);
+		
+		}else if (styleID == style4){
+			
+			// Create a style element and set its content
+			var styleElement = document.createElement('style');
+			styleElement.textContent = `
+			    .wrapG {
+				position: relative;
+				width: 100px;
+				height: 200px;
+				left: 50%;
+				margin-left: -50px;
+				top: 50%;
+				margin-top: -105px;
+			    }
+
+			    #contenuto_gocciaG {
+				transform: scale(var(--gocciaScaleMainCanvas));
+			    }
+
+			    .dropG {
+				width: 40px;
+				height: 40px;
+				left: 50%;
+				margin-left: -20px;
+				position: absolute;
+				animation: dropG var(--durata_goccia) cubic-bezier(0.55, 0.085, 0.68, 0.53) 0s infinite;
+			    }
+
+			    .dropG circle {
+				fill: var(--color_layer1);
+			    }
+
+			    .drop-outerG {
+				position: absolute;
+				box-sizing: border-box;
+				width: 100px;
+				height: 200px;
+				overflow: hidden;
+				border-bottom-right-radius: 50px;
+				border-bottom-left-radius: 50px;
+				backface-visibility: hidden;
+				transform: translate3d(0, 0, 0);
+				background-clip: padding-box;
+				-webkit-mask-image: -webkit-radial-gradient(circle, white 100%, black 100%);
+			    }
+
+			    .rippleG {
+				position: absolute;
+				box-sizing: border-box;
+				width: 240px;
+				height: 240px;
+				top: 68px;
+				left: -70px;
+				perspective: 100;
+				transform: rotateX(65deg);
+			    }
+
+			    .rippleG .ripple-svgG {
+				position: absolute;
+				width: 240px;
+				height: 240px;
+				opacity: 0;
+			    }
+
+			    .rippleG .ripple-svgG circle {
+				fill: none;
+				stroke: var(--color_layer2);
+				stroke-width: 10px;
+				stroke-alignment: inner;
+			    }
+
+			    .ripple-1G {
+				animation: rippleG var(--durata_goccia) cubic-bezier(0.25, 0.46, 0.45, 0.94) 0s infinite;
+			    }
+
+			    .ripple-1G .ripple-svgG {
+				animation: fade-in-out var(--durata_goccia) linear 0s infinite;
+			    }
+
+			    .ripple-1G .ripple-svgG circle {
+				animation: border var(--durata_goccia) cubic-bezier(0.25, 0.46, 0.45, 0.94) 0s infinite;
+			    }
+
+			    .ripple-2G {
+				animation: rippleG var(--durata_goccia) cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s infinite;
+			    }
+
+			    .ripple-2G .ripple-svgG {
+				animation: fade-in-out var(--durata_goccia) linear 0.2s infinite;
+			    }
+
+			    .ripple-2G .ripple-svgG circle {
+				animation: border var(--durata_goccia) cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s infinite;
+			    }
+
+			    .ripple-3G {
+				animation: rippleG var(--durata_goccia) cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.35s infinite;
+			    }
+
+			    .ripple-3G .ripple-svgG {
+				animation: fade-in-out var(--durata_goccia) linear 0.35s infinite;
+			    }
+
+			    .ripple-3G .ripple-svgG circle {
+				animation: border var(--durata_goccia) cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.35s infinite;
+			    }
+
+			    @keyframes dropG {
+				0% {
+				    transform: scale3d(0.01, 0.01, 0.01) translateY(0);
+				}
+				10% {
+				    transform: scale3d(1, 1, 1);
+				}
+				44% {
+				    transform: scale3d(1, 1, 1) translateY(200px);
+				}
+				100% {
+				    transform: scale3d(1, 1, 1) translateY(200px);
+				}
+			    }
+
+			    @keyframes fade-in-out {
+				0% {
+				    opacity: 0;
+				}
+				42% {
+				    opacity: 0;
+				}
+				52% {
+				    opacity: 1;
+				}
+				65% {
+				    opacity: 1;
+				}
+				100% {
+				    opacity: 0;
+				}
+			    }
+
+			    @keyframes rippleG {
+				0% {
+				    transform: rotateX(65deg) scale3d(0.2, 0.2, 0.2);
+				}
+				42% {
+				    transform: rotateX(65deg) scale3d(0.2, 0.2, 0.2);
+				}
+				100% {
+				    transform: rotateX(65deg) scale3d(0.9, 0.9, 0.9);
+				}
+			    }
+
+			    @keyframes border {
+				0% {
+				    stroke-width: 6px;
+				}
+				42% {
+				    stroke-width: 2px;
+				}
+				100% {
+				    stroke-width: 1px;
+				}
+			    }
+			`;
+
+			// Create the wrap div and its contents
+			var wrapDiv = document.createElement('div');
+			wrapDiv.classList.add('wrapG');
+			wrapDiv.id = 'contenuto_gocciaG';
+
+			var dropOuterDiv = document.createElement('div');
+			dropOuterDiv.classList.add('drop-outerG');
+
+			var dropSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+			dropSvg.classList.add('dropG');
+			dropSvg.setAttribute('viewBox', '0 0 40 40');
+
+			var dropCircle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+			dropCircle.setAttribute('cx', '20');
+			dropCircle.setAttribute('cy', '20');
+			dropCircle.setAttribute('r', '20');
+
+			dropSvg.appendChild(dropCircle);
+			dropOuterDiv.appendChild(dropSvg);
+
+			var rippleDiv1 = createRippleDiv('ripple-1G');
+			var rippleDiv2 = createRippleDiv('ripple-2G');
+			var rippleDiv3 = createRippleDiv('ripple-3G');
+
+			wrapDiv.appendChild(dropOuterDiv);
+			wrapDiv.appendChild(rippleDiv1);
+			wrapDiv.appendChild(rippleDiv2);
+			wrapDiv.appendChild(rippleDiv3);
+
+			// Append the style element and wrap div to gocciaDiv
+			canvasContainer.appendChild(styleElement);
+			canvasContainer.appendChild(wrapDiv);
+			canvasContainer.style.backgroundImage = 'linear-gradient(to top left, var(--color_layer3) 0%, var(--color_layer4) 100%)';
+
+			// Function to create ripple div
+			function createRippleDiv(className) {
+			    var rippleDiv = document.createElement('div');
+			    rippleDiv.classList.add('rippleG', className);
+
+			    var rippleSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+			    rippleSvg.classList.add('ripple-svgG');
+			    rippleSvg.setAttribute('viewBox', '0 0 60 60');
+
+			    var rippleCircle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+			    rippleCircle.setAttribute('cx', '30');
+			    rippleCircle.setAttribute('cy', '30');
+			    rippleCircle.setAttribute('r', '24');
+
+			    rippleSvg.appendChild(rippleCircle);
+			    rippleDiv.appendChild(rippleSvg);
+
+			    return rippleDiv;
+			}
+			
+		}else if (styleID == style5){
+			// Create the SVG element
+			var svgElement = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+			//svgElement.id = "canvas_fondo_forme";
+			svgElement.setAttribute("id", "canvas_fondo_forme");
+			//svgElement.style.filter = 'blur(15px)';
+			svgElement.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+			svgElement.setAttribute("preserveAspectRatio", "xMidYMid slice");
+			svgElement.setAttribute("viewBox", "-80 -30 300 300");// 10 10 220 220
+
+			// Create the <defs> element
+			var defsElement = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+
+			// Create the <style> element inside <defs>
+			var styleElement = document.createElementNS("http://www.w3.org/2000/svg", "style");
+			styleElement.textContent = `
+			    @keyframes translate1 {
+				0%{ transform: translate(10px, 20px) rotate(0deg); }
+				33%{ transform: translate(110px, -50px) rotate(120deg); }
+				66%{ transform: translate(70px, 120px) rotate(240deg); }
+				100%{ transform: translate(10px, 20px) rotate(360deg); }
+			    }
+			    
+			    @keyframes rotate1 {
+				0%{ transform: rotate(0deg); }
+				100%{ transform: rotate(360deg); }
+			    }
+			    
+			    @keyframes translate2 {
+				0%{ transform: translate(-50px, 150px) rotate(0deg); }
+				33%{ transform: translate(50px, 130px) rotate(-120deg); }
+				66%{ transform: translate(95px, 60px) rotate(-150deg); }
+				100%{ transform: translate(-50px, 150px) rotate(0deg); }
+			    }
+			    
+			    @keyframes translate3 {
+				0%{ transform: translate(0px, 150px) rotate(0deg); }
+				33%{ transform: translate(60px, -40px) rotate(-120deg); }
+				66%{ transform: translate(30px, -60px) rotate(-240deg); }
+				100%{ transform: translate(0px, 150px) rotate(-360deg); }
+			    }
+
+			    .t1class { animation: translate1 30s linear infinite; }
+			    .t2class { animation: translate2 20s linear infinite; }
+			    .t3class { animation: translate3 40s linear infinite; transform-origin: 84px 93px; }
+			`;
+
+			// Append <style> to <defs>
+			defsElement.appendChild(styleElement);
+			
+			// Function to create <path> elements
+			function createPath(className, fillColor) {
+			    var pathElement = document.createElementNS("http://www.w3.org/2000/svg", "path");
+			    pathElement.setAttribute("class", className);
+			    
+			    // Set the path data based on the class
+			    switch (className) {
+				case "t1class":
+				    pathElement.setAttribute("d", "M100 10 C160 10, 190 50, 160 100 C130 150, 70 150, 40 100 C10 50, 40 10, 100 10");
+				    break;
+				case "t2class":
+				    pathElement.setAttribute("d", "M100 10 C130 10, 160 30, 180 60 Q160 80, 140 90 C120 100, 100 120, 70 100 Q40 80, 30 60 C20 40, 40 20, 60 20 Q80 20, 90 30 C100 40, 110 60, 120 90 Q130 120, 140 140 C160 150, 150 160, 100 190 Q80 180, 60 160 C40 140, 20 100, 60 70 Q80 50, 100 10");
+				    break;
+				case "t3class":
+				    pathElement.setAttribute("d", "M100 10 C160 10, 190 50, 160 100 C130 150, 70 150, 40 100 C10 50, 40 10, 100 10");
+				    break;
+				default:
+				    break;
+			    }
+    
+			    pathElement.setAttribute("fill", fillColor);
+			    return pathElement;
+			}
+
+			// Create the <path> elements
+			var path1 = createPath("t1class", "var(--color_layer2)");
+			var path2 = createPath("t2class", "var(--color_layer2)");
+			var path3 = createPath("t3class", "var(--color_layer1)");
+
+			// Append <path> elements to the SVG
+			svgElement.appendChild(defsElement);
+			svgElement.appendChild(path1);
+			svgElement.appendChild(path2);
+			svgElement.appendChild(path3);
+
+			// Append <svg> to the main container
+			canvasContainer.appendChild(svgElement);
+		}else if (styleID == styleVideo){
+			let backgroundVideoContainer = document.createElement('div');
+			backgroundVideoContainer.style.position = 'relative';
+			backgroundVideoContainer.style.width = '100%';
+			backgroundVideoContainer.style.height = '100%';
+
+			let backgroundVideo = backgroundVideoDiv; //document.createElement('video');
+			backgroundVideo.style.display = 'block';
+			//backgroundVideo.style.position = 'absolute';
+			try{
+				/*
+				document.getElementById('popupTitle').innerHTML = 'User Agent';
+				document.getElementById('popupText').innerHTML = String(navigator.userAgent);
+				showPopupWindow();
+				*/
+
+				let executesOnIOs = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+				if (!executesOnIOs){ // nicht iOS 
+					backgroundVideoSource.src = current_video_settings.video;
+				}else{
+					fetch(`${current_video_settings.video}`)
+						  .then(response => response.blob())
+						  .then(videoBlob => {
+							  console.log("Fetched video.");
+								// Convert the video blob to base64
+								const reader = new FileReader();
+								reader.onload = () => {
+									const base64Data = reader.result;
+									// Now you have the video data in base64 format
+									console.log("Here is the video's base64 data:");
+									let infoMaxLength = 200;
+									console.log( String(base64Data.length > infoMaxLength ? base64Data.substring(0, infoMaxLength)+"..." : base64Data) );
+
+									var formattedBase64Data = base64Data;
+									let matches = base64Data.match(/^data:text\/[\w+]+;base64,/);
+									formattedBase64Data = formattedBase64Data.replace(matches[0], '');
+									formattedBase64Data = "data:video/mp4;base64," + formattedBase64Data;
+									backgroundVideoSource.src = formattedBase64Data;
+									dispatchAsyncTask(
+										()=>{
+											backgroundVideoDiv.load();
+										}, 1000, 0
+									); // dispatchAsyncTask è necessario perche sono molti dati in base64. Qui fa senso aspettare un po, finche il video avrà caricato.
+								};
+								reader.readAsDataURL(videoBlob);
+						  })
+						  .catch(error => {
+								console.error('Error fetching video:', error);
+						  });
+					// end of fetch instructions 
+				}
+				backgroundVideo.addEventListener('loadedmetadata', function(){ 
+					let canvas_width = canvasContainer.offsetWidth;
+					let canvas_height = canvasContainer.offsetHeight;
+					let reference_canvas_width = parseFloat(getComputedStyle(root).getPropertyValue('--canvasReferenceWidthNumber'));
+					let reference_canvas_height = parseFloat(getComputedStyle(root).getPropertyValue('--canvasReferenceHeightNumber'));
+					let reference_factor = Math.max(canvas_width / reference_canvas_width, canvas_height / reference_canvas_height);
+					let resize_factor = reference_factor * current_video_settings.scale;
+					backgroundVideo.style.width = (resize_factor * backgroundVideo.videoWidth) + 'px';
+					backgroundVideo.style.height = (resize_factor * backgroundVideo.videoHeight) + 'px';
+					backgroundVideo.style.left = (reference_factor*parseInt(current_video_settings.translate_x.replace('px', ''))) + 'px';
+					backgroundVideo.style.top = (reference_factor*parseInt(current_video_settings.translate_y.replace('px', ''))) + 'px';
+
+				});
+			}catch(e){
+				console.log(`Error setting video: ${e.message}`);
+			}
+
+			backgroundVideoContainer.appendChild(backgroundVideo);
+			canvasContainer.appendChild(backgroundVideoContainer);
+			backgroundVideo.load();
+
+			/*
+			dispatchAsyncTask(
+				() => {
+			backgroundTestVideoSource.src = current_video_settings.video;
+				dispatchAsyncTask(
+					()=>{
+			testVideoDiv.load();
+					}, 2000, 0
+				);
+				}, 2000, 0
+			);*/
+		}
+
+		if (firstLoad){
+			canvasContainer.style.filter = 'blur(0px)';
+			firstLoad = false;
+		}
+
+	}
+	
+	// calcola larghezza di areaCercaPass e areaPreRequisiti
+	let marginRightRequItem = parseInt(String(getComputedStyle(root).getPropertyValue('--marinRightPreRequItem')));
+	let quadrDimPreRequItem = parseInt(String(getComputedStyle(root).getPropertyValue('--quadrDimPreRequItem')));
+	let areaPreRequ = document.getElementById('areaPreRequisiti');
+	let areaAltraPreRequ = document.getElementById('secondaAreaPreRequisiti');
+	let moduloRest = sezioneWidth % (quadrDimPreRequItem + marginRightRequItem);
+	let newAreaPreRequWidth = sezioneWidth - moduloRest + 5;
+	areaPreRequ.style.width = String(`${newAreaPreRequWidth}`) + "px";
+	areaAltraPreRequ.style.width = String(`${newAreaPreRequWidth}`) + "px";
+
+	setMainCanvas(style4);
+	dispatchAsyncTask(()=>{
+        canvasContainer.style.filter = 'blur(0px)'; // blur(4px) 
+		firstLoad = true;
+	}, 200, 0);
+
+	const popupContentElement = document.querySelector('.popup-content');
+
+	function showPopupWindow(){
+		popupContentElement.classList.remove('popup-content-fadeout');
+		myPopup.classList.add("show");
+        popupScrollContainerDiv.scrollTop = 0;
+		popupContentElement.classList.toggle('animate');
+		//myPopup.classList.toggle('animate');
+	}
+
+	function closePopupWindow(){
+		dispatchAsyncTask(
+			()=>{
+				myPopup.classList.remove("show");
+			},
+			parseInt(getComputedStyle(root).getPropertyValue('--popupAnimationDurationMillis')), 
+			0
+		);
+		dispatchAsyncTask(
+			()=>{
+				myPopup.classList.add('showFadeOutStyle');
+				dispatchAsyncTask(()=>{myPopup.classList.remove('showFadeOutStyle');}, 300, 0);
+			},
+			200, 
+			0
+		);
+		popupContentElement.classList.add('popup-content-fadeout');
+		popupContentElement.classList.toggle('animate');
+		//myPopup.classList.toggle('animate');
+	}
+
+	myButton.addEventListener("click", function () {
+		showPopupWindow();
+    });
+    closePopup.addEventListener("click", function () {
+        closePopupWindow();
+    });
+    window.addEventListener("click", function (event) {
+        if (event.target == myPopup) {
+            closePopupWindow();
+        }
+    });
+
+		const langItaliano = '1';
+		const langDeutsch = '2';
+		const langEnglish = '3';
+		const languagePreferenceKey = 'languageMPSite';
+		var currentLanguage = localStorage.getItem(languagePreferenceKey);
+
+        function setLanguage(language){
+
+			let titleElement = document.getElementById('titleElement');
+			let searchField = document.getElementById('searchField');
+			let searchPassTitle = document.getElementById('searchPassTitle');
+			let preRequTitle = document.getElementById('preRequTitle');
+			let acquirePriceTitle = document.getElementById('acquirePriceTitle');
+			let acquireButton2 = document.getElementById('acquireButton2');
+
+			if (language == langItaliano){
+				titleElement.innerHTML = 'Aquista Pass';
+				searchField.placeholder = "nome pass";
+				searchPassTitle.innerHTML = 'Cerca Pass';
+				preRequTitle.innerHTML = 'pre-requisiti';
+				acquirePriceTitle.innerHTML = 'Prezzo';
+				acquireButton2.innerHTML = 'aquistare';
+				acquireSuccessTitle = 'Aquistato';
+				acquireSuccessMessage = 'Il Pass &eacute; stato aquistato.';
+				acquireFailTitle = 'Fallito';
+				document.title = 'Aquistare';
+				for_free_text = 'gratuito';
+				priceTextInfoTitle = 'Prezzo';
+				priceTextInfoContent = 'Questo prezzo &eacute; suggestivo. Il prezzo effettivo di questo pass pu&ograve; essere negozziato con il proprietario nella sezione &apos;profilo&apos; -> &apos;aquisti&apos;.<br><br>L&apos;idea &eacute; che un pass possa essere usato immediatamente senza dovere pagarlo subito.<br><br>L&apos;unico potere che il proprietario ha &eacute; che, volendo, pu&ograve; bloccare (e anche sbloccare) questo pass.<br><br>Anche lo stato di blocco pu&ograve; essere negozziato.';
+				acquireSiteTitle = "Acquisto";
+				acquireSiteContent = "Qui puoi aquistare pass che altri hanno pubblicato.<br><br>Cerca, aquista, usa subtio, e paga pi&uacute; tardi o negozia il prezzo a tempo indeterminato.";
+                loginAlertTitle = 'Login';
+				loginAlertText = 'Devi fare il login o registrati per usare le funzionalit&agrave;.';
+				acquireSelectText = 'Per favore cerca sopra e scegli un pass d&apos;aquistare.';
+				searchBarTapTitle = "";
+				searchBarTapContent = "";
+				foundPassFromSearchBarTitle = "";
+				foundPassFromSearchBarContent = "";
+				firstAcquisitionMessageTitle = "";
+				firstAcquisitionMessageContent = "";
+				firstScrolledBottomMessageTitle = "";
+                firstScrolledBottomMessageContent = "";
+			} else if (language == langDeutsch) {
+				titleElement.innerHTML = 'Pass erwerben';
+				searchField.placeholder = "pass name";
+				searchPassTitle.innerHTML = 'Pass suchen';
+				preRequTitle.innerHTML = 'Vorbedingungen';
+				acquirePriceTitle.innerHTML = 'Preis';
+				acquireButton2.innerHTML = 'erwerben';
+				acquireSuccessTitle = 'Erworben';
+				acquireSuccessMessage = 'Der Pass wurde erworben.';
+				acquireFailTitle = 'Fehler';
+				document.title = 'Erwerben';
+				for_free_text = 'umsonst';
+				priceTextInfoTitle = 'Preis';
+				priceTextInfoContent = 'Dieser Preis ist sugestiv. Der effektive Preis f&uuml;r diesen Pass kann im Nachhinein im Bereich &apos;Konto&apos; -> &apos;erworbene P&auml;sse&apos; mit dem Herausgeber verhandelt werden.<br><br>Der Gedanke hierbei ist, dass ein Pass sofort benutzt werden kann, ohne bezahlt werden zu m&uuml;ssen.<br><br>Die einzige Art mit der der Herausgeber Einfluss auf diesen Pass nehmen kann ist es, ihn zu blockieren (und entsprechend auch wieder zu aktivieren).<br><br>Der Aktivierungszustand kann ebenfalls verhandelt werden.';
+                acquireSiteTitle = "Erwerb";
+                acquireSiteContent = "Hier kannst du P&auml;sse erwerben die andere ver&ouml;ffentlicht haben.<br><br>Suche, erwerbe den Pass, nutze ihn sofort, und bezahle sp&auml;ter oder verhandle auf unbegrenzte Zeit.";
+                loginAlertTitle = 'Login';
+				loginAlertText = 'Du musst dich einloggen oder dich registrieren, um alle Funktionen zu benutzen.';
+				acquireSelectText = 'Bitte oben suchen und den Pass ausw&auml;hlen den du erwerben m&ouml;chtest.';
+                searchBarTapTitle = "Suche";
+				searchBarTapContent = "Jeder Pass f&Uuml;gt sich aus<br> einem Titel<br>einer ID<br>zusammen.<br><br>In den zwei angezeigten Balken kannst du einen Pass nach Titel und ID suchen, und eine Liste entsprechender P&auml;sse wird dir daraufhin angezeigt.<br><br>Schau kurz zu wie dies funktioniert.";
+                foundPassFromSearchBarTitle = "Ergebnis";
+				foundPassFromSearchBarContent = "Ein Pass wurde gefunden.<br><br>Tipp drauf und scrolle runter um eine Vorschau zu sehen.";
+                firstAcquisitionMessageTitle = "Hervoragend";
+				firstAcquisitionMessageContent = "Du hast deinen aller ersten Pass erworben.<br><br>Dir ist wahrscheinlich aufgefallen, dass der Pass einen Preis betr&auml;gt.<br><br>Aber warum konntest du ihn trotzdem erwerben ohne etwas zu bezahlen?<br><br>Eine Mitgliedschaft kann sofort erhalten und benutzt werden, unabh&auml;ngig vom Preis. Somit wird sichergestellt, dass Benutzer mit wenig oder keiner Kaufkraft nicht ausgeschlossen bleiben.<br><br>Der Preis und die Bezahlung kann im Nachhinein mit dem Herausgeber des Passes auf unbegrenzte Zeit verhandelt werden.<br>Mehr dazu in K&uuml;rze<br><br>Ich bringe dich jetzt zur&uuml;ck zum Hauptmen&uuml;.";
+                firstScrolledBottomMessageTitle = "Erwerben";
+                firstScrolledBottomMessageContent = "Tippe auf &apos;erwerben&apos; um den Pass zu erhalten.";
+			} else if (language == langEnglish) {
+				titleElement.innerHTML = 'Acquire Pass';
+				searchField.placeholder = "pass name";
+				searchPassTitle.innerHTML = 'Search Pass';
+				preRequTitle.innerHTML = 'Pre-Requisites';
+				acquirePriceTitle.innerHTML = 'Price';
+				acquireButton2.innerHTML = 'acquire';
+				acquireSuccessTitle = 'Acquired';
+				acquireSuccessMessage = 'The pass has been acquired.';
+				acquireFailTitle = 'Failed';
+				document.title = 'Acquire';
+				for_free_text = 'for free';
+				priceTextInfoTitle = 'Price';
+                priceTextInfoContent = 'This price is merely suggestive. The effective price of this pass can be later negotiated with the publisher in the section &apos;Profile&apos; &#8594; &apos;acquisitions&apos;.<br><br>The idea behind this is that a pass can be used immediatly without being paid for.<br><br>The only power that the publisher holds over this pass is that they can, at any point, choose to block or unblock this pass.<br><br>The blockage state can be negotiated as well.';
+                acquireSiteTitle = "Acquisition";
+				acquireSiteContent = "To begin with, you as a user can acquire a pass.<br><br>This pass is owned by the publisher, who offers their passes to the public. More on that later.<br><br>You can see the two search bars. Tap on one of them to receive further instructions.";
+                loginAlertTitle = 'Login';
+				loginAlertText = 'You need to login or register in order to use all the functions.';
+				acquireSelectText = 'Please search above and select the pass you would like to acquire.';
+                searchBarTapTitle = "Search";
+                searchBarTapContent = "Every pass consists of<br>&#9679; a title<br>&#9679; an identifier<br><br>In these search bars you can search by title or id, and a list of corresponding passes from the MemberPass database will be displayed.<br><br>Sit back and watch as I show you an example.";
+                foundPassFromSearchBarTitle = "Result";
+				foundPassFromSearchBarContent = "As you can see, a pass has been found.<br><br>Tap on it and scroll down to see a preview.";
+                firstAcquisitionMessageTitle = "Excellent";
+                firstAcquisitionMessageContent = "You have acquired your very first pass.<br><br>You may have noticed that there is a price, and that despite paying you were still able to acquire the pass.<br><br>Why?<br><br>Any membership can be obtained and used right away, regardless of what it costs.<br><br>This way, someone who doesn&apos;t have the means, is not excluded.<br><br>The price itself can be negotiated at a later point with the publisher.<br>More an that shortly.<br><br>I will now take you back to the main site.";
+                firstScrolledBottomMessageTitle = "Acquire";
+                firstScrolledBottomMessageContent = "Tap on &apos;acquire&apos; in order to obtain the pass.";
+			} else {
+				titleElement.innerHTML = 'Acquire Pass';
+				searchField.placeholder = "pass name";
+				searchPassTitle.innerHTML = 'Search Pass';
+				preRequTitle.innerHTML = 'Pre-Requisites';
+				acquirePriceTitle.innerHTML = 'Price';
+				acquireButton2.innerHTML = 'acquire';
+				acquireSuccessTitle = 'Acquired';
+				acquireSuccessMessage = 'The pass has been acquired.';
+				acquireFailTitle = 'Failed';
+				document.title = 'Acquire';
+				for_free_text = 'for free';
+				priceTextInfoTitle = 'Price';
+				priceTextInfoContent = 'This price is merely suggestive. The effective price of this pass can be later negotiated with the publisher in the section &apos;Profile&apos; -> &apos;acquisitions&apos;.<br><br>The idea behind this is that a pass can be used immediatly without being paid for.<br><br>The only power that the publisher holds over this pass is that they can, at any point, choose to block or unblock this pass.<br><br>The blockage state can be negotiated as well.';
+                acquireSiteTitle = "Acquisition";
+                acquireSiteContent = "Here you can acquire passes that others have published.<br><br>Search, get, use right away, and pay later or negotiate the price for how long you like.";
+                loginAlertTitle = 'Login';
+				loginAlertText = 'You need to login or register in order to use all the functions.';
+				acquireSelectText = 'Please search above and select the pass you would like to acquire.';
+                searchBarTapTitle = "";
+				searchBarTapContent = "";
+                foundPassFromSearchBarTitle = "";
+				foundPassFromSearchBarContent = "";
+                firstScrolledBottomMessageTitle = "";
+                firstScrolledBottomMessageContent = "";
+			}
+		}
+
+		function setLanguageAuto(){
+			setLanguage(currentLanguage);
+		}
+
+		setLanguage(currentLanguage);
+
+		function removeAllChildren(parent) {
+			while (parent.firstChild) {
+				parent.removeChild(parent.firstChild);
+			}
+		}
+
+
+		// socket communication
+
+		establishSocketConnection();
+
+		dispatchAsyncTask(() => {
+			searchPassProceedure();
+		}, 500, 0);
+
+		acquireButton2.addEventListener('click', function () {
+			if (localStorage.getItem(loggedInKey)) {
+				if (selectedPassID !== null) {
+					let current_dialog_number = generateRandomDialogNumber();
+
+					on_message_receive = function (data) {
+						try {
+							dict_object = JSON.parse(data);
+							if (dict_object.dialog_number == current_dialog_number + 1) {
+								let message = dict_object.message;
+								if (dict_object.status == true) {
+									//console.log("Received searched passes data: " + JSON.stringify(message)); 
+									if (localStorage.getItem(firstTimeAcquireButtonClickKey) === null && tutorialActive()) {
+										//localStorage.setItem(firstTimeAcquireButtonClickKey, false); // not here!! 
+										firstAcquireButtonClick = true;
+										createPopup(firstAcquisitionMessageTitle, firstAcquisitionMessageContent);
+									} else {
+										document.getElementById('popupTitle').innerHTML = acquireSuccessTitle;
+										document.getElementById('popupText').innerHTML = acquireSuccessMessage;
+										showPopupWindow();
+									}
+								} else if (dict_object.status == false) {
+									document.getElementById('popupTitle').innerHTML = acquireFailTitle;
+									document.getElementById('popupText').innerHTML = message;
+									showPopupWindow();
+								}
+							} else {
+								console.log("Received wrong dialog number.");
+							}
+						} catch (e) {
+							console.log("Qualcosa durante interpretazione della risposta di ricerca è andato male.");
+							console.error(e.message);
+						}
+					};
+
+					socket_send_message(
+						{
+							credentials: {
+								username: memorizedUserName,
+								password: memorizedUserPassword
+							},
+							acquire: {
+								pass_id: selectedPassID, // pass id is only the one of the source pass 
+							},
+							dialog_number: current_dialog_number
+						}
+					);
+				} else {
+					createPopup(document.title, acquireSelectText);
+				}
+			} else {
+				createPopup(loginAlertTitle, loginAlertText);
+			}
+		});
+
+        function initialAreaPreRequisitiFadeIn() {
+            let listElements = areaPreRequisiti.children;
+            var preAddWaitMillis = 0;
+            let preWaitIncrement = 50;
+            dispatchAsyncTask(() => {
+                for (var i = 0; i < listElements.length; i++) {
+                    let element = listElements[i];
+
+                    function updateOpacity(value) {
+                        element.style.opacity = String(value);
+                    }
+
+                    preAddWaitMillis += preWaitIncrement;
+                    dispatchAsyncTask(() => {
+                        executeContinuousAction(updateOpacity, true, 0.0, 1.0, 300, () => {
+                            element.style.opacity = '1.0';
+                        });
+                    }, preAddWaitMillis, 0)
+                }
+            }, 0, 0);
+        }
+
+		function searchPassProceedure(){
+			let current_dialog_number = generateRandomDialogNumber();
+
+			on_message_receive = function(data){
+					try{
+						dict_object = JSON.parse(data);
+						if (dict_object.dialog_number == current_dialog_number + 1){
+							let found_passes = dict_object.pass_data;
+							console.log("Received searched passes data: " + JSON.stringify(found_passes));
+
+							let areaPreRequisiti = document.getElementById('areaPreRequisiti');
+							removeAllChildren(areaPreRequisiti);
+							for (var i = 0; i < found_passes.length; i++){
+								var scaling = 1.0;
+								var trans_x = "0px";
+								var trans_y = "0px";
+								try{
+									scaling = found_passes[i].img_settings.scale;
+									trans_x = String(found_passes[i].img_settings.translate_x);
+									trans_y = String(found_passes[i].img_settings.translate_y);
+								}
+								catch(e){
+									console.log(`Error reading image settings. ${e}`);
+								}
+								let passTitle = found_passes[i].title;
+                                let pane_element = createScrollPaneImageContainer(
+                                    found_passes[i].pass_id,
+                                    found_passes[i].image,
+                                    found_passes[i].pre_requisites,
+                                    parseFloat(found_passes[i].price),
+                                    scaling,
+                                    trans_x,
+                                    trans_y,
+                                    passTitle,
+                                    found_passes[i].layers,
+                                    found_passes[i].style,
+                                    found_passes[i]
+								);
+                                pane_element.style.opacity = '0.0';
+								areaPreRequisiti.appendChild(pane_element); // only source passes should be listed 
+							}
+                            initialAreaPreRequisitiFadeIn();
+						}else{
+							console.log("Received wrong dialog number.");
+						}
+					}catch(e){
+						console.log("Qualcosa durante interpretazione della risposta di ricerca è andato male.");
+						console.error(e.message);
+					}
+			};
+
+			var pass_price = 0.0;
+			try{
+				pass_price = Float(euroSlider.value) + Float(centSlider.value)/100; // in euro 
+				// or should I do sth like  parseInt(centSlider.value, 10) ?
+			}catch(e){}
+
+			socket_send_message(
+					{
+		  				credentials: { 
+		  					username: memorizedUserName,
+							password: memorizedUserPassword
+		  				},
+						search: {
+							source_pass:  searchFieldID.value, // pass id is only the one of the source pass 
+							title: searchField.value,
+						},
+						dialog_number: current_dialog_number
+					}
+			);
+		}
+
+	const waitBetweenSearchesTimeMillis = 1000; // purpose/absicht shines through 
+	var dispatchSearchOpen = true;
+	var scheduleLockSet = false;
+
+	async function waitoutPause(){
+		dispatchSearchOpen = false;
+		await sleepInBackground(waitBetweenSearchesTimeMillis);
+		dispatchSearchOpen = true;
+		//console.log("Finished waitout.");
+	}
+
+	async function makeSearchRequest(){ // works as a scheduler / dispatcher; will be called on input 
+		if (!scheduleLockSet){
+			if (!dispatchSearchOpen){
+				scheduleLockSet = true;
+			}
+			//console.log("Before the while loop.");
+			while (!dispatchSearchOpen){
+				await sleepInBackground(200);
+			}
+			//console.log("Calling waitout puause.");
+			waitoutPause();
+			console.log("Sudden after input."); // this wouldn't be sudden if waitoutPause() werent async -> test it out 
+			searchPassProceedure();
+			scheduleLockSet = false;
+		}
+	}
+
+	/*function formatPriceToString(floatValue) {
+		// Convert float to string
+		var stringValue = floatValue.toString();
+
+		// Find the index of the decimal point
+		var decimalIndex = stringValue.indexOf('.');
+
+		// Extract the first part before the decimal point
+		var firstPart = stringValue.substring(0, decimalIndex + 1);
+
+		// Extract the second part after the decimal point
+		var secondPart = stringValue.substring(decimalIndex + 1);
+    
+		firstPart = firstPart.replace('.', ',');
+		let index = 0;
+		// Find the index of the first non-zero character
+		while (index < secondPart.length && secondPart[index] === '0') {
+			index++;
+		}
+		// Extract substring starting from the index of the first non-zero character
+		secondPart = secondPart.substring(index);
+
+		var final_string = firstPart + secondPart + '€';
+
+		if (floatValue < 0.01){
+			final_string = for_free_text;
+		}
+
+		return final_string;
+	}*/
+
+	function formatPriceToString(floatValue){
+		var stringValue = floatValue.toString();
+		const charArray = stringValue.split('');
+		var index = 0;
+		var array1 = [];
+		var array2 = [];
+		var string1 = "";
+		var string2 = "";
+		var array1Complete = false;
+		while (index < charArray.length){
+			let character = charArray[index];
+			if (array1Complete){
+				array2.push(charArray[index])
+			}
+			if (character === '.'){
+				array1Complete = true
+			}
+			if (!array1Complete){
+				array1.push(charArray[index])
+			}
+			index++;
+		}
+		string1 = array1.join('');
+		if (array2.length == 0){
+			string2 = ',0';
+		}else if (array2.length == 1){
+			if (array2[0] === '0'){
+				string2 = ',0';
+			}else{
+				string2 = ',' + array2[0] + '0';
+			}
+		}else{
+			var trimmedArray2 = [];
+			trimmedArray2.push(array2[0]);
+			trimmedArray2.push(array2[1]);
+			t1 = trimmedArray2[0];
+			t2 = trimmedArray2[1];
+        
+			if (t1 === '0' && t2 === '0'){
+				string2 = ',0';
+			}else if (t1 === '0'){
+				string2 = ',' + t2;
+			}else{
+				string2 = ',' + trimmedArray2.join('');
+			}
+		}
+    
+		finalString = string1 + string2 + '€';
+		if (floatValue < 0.01){
+			return finalString = for_free_text;
+		}
+		return finalString;
+	}
+
+	function createCheckSVG(){
+		// Create the <div> element
+		var div = document.createElement("div");
+
+		// Create the <svg> element
+		var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+		svg.setAttribute("width", "25px");
+		svg.setAttribute("height", "25px");
+		svg.setAttribute("viewBox", "0 0 24 24");
+		svg.setAttribute("fill", "none");
+
+		// Create the <path> element
+		var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+		path.setAttribute("d", "M4 12.6111L8.92308 17.5L20 6.5");
+		path.setAttribute("stroke", "#00CC00");
+		path.setAttribute("stroke-width", "2");
+		path.setAttribute("stroke-linecap", "round");
+		path.setAttribute("stroke-linejoin", "round");
+
+		// Append the <path> element to the <svg> element
+		svg.appendChild(path);
+
+		// Append the <svg> element to the <div> element
+		div.appendChild(svg);
+
+		return div;
+	}
+
+	function executeAutoClick(){
+		currentAutoClickBlocker.active = false;
+		currentAutoClickBlocker = new AutoClickBlocker();
+		dispatchAsyncTask(
+			async ()=>{
+				try{
+					console.log("Start auto click.");
+					let myAutoClickBlocker = currentAutoClickBlocker;
+					let max_attempts = 20;
+					let attempt_millis_time = 200;
+					var millisCount = 0;
+					while(myAutoClickBlocker.active && !(areaPreRequisiti.children.length === 1)){
+						await sleepInBackground(attempt_millis_time);
+						millisCount = millisCount + attempt_millis_time;
+					}
+					let effective_attempts = max_attempts - 2;
+					if (myAutoClickBlocker.active && millisCount < effective_attempts*attempt_millis_time){
+						// finished before timeout -> there is exactly 1 child 
+						let outerContainer = areaPreRequisiti;
+						try{
+							dispatchAsyncTask(
+								()=>{
+									imgElementContainer_sub_list = outerContainer.children[0].children[0].children;
+									//console.log(imgElementContainer_sub_list instanceof HTMLCollection);
+									Array.from(imgElementContainer_sub_list).forEach(function(element){
+										if (element.classList.contains("innerImageContainerStyle")){
+											//console.log("Performing click");
+											console_info("Performing click");
+											element.click();
+										}
+										//console.log("Class list");
+										//console.log(element.classList.toString());
+									});
+								}, 300, 0
+							);
+						}catch(e){
+							console.log("Hierarchy doesnt lead to the class innerImageContainerStyle");
+						}
+					}
+					console.log("Finished auto click.");
+				}catch(e){
+					console.log(`${e.message}`);
+				}
+			},
+			300,
+			0
+		);
+	}
+
+	function createScrollPaneImageContainer(pass_id, imageSource, pass_pre_requisites, pass_price, scaleFactor, trans_x, trans_y, passTitle, colorList, passStyle, passEntry) {
+		// Create the outermost div
+		let evenOuterDiv = document.createElement("div");
+		var outerDiv = document.createElement("div");
+		outerDiv.classList.add('areaPreRequisitiDiv');
+		outerDiv.style.position = "relative";
+
+		// image container div
+		var imgElementContainer = document.createElement("div");
+		imgElementContainer.classList.add('innerImageContainerStyle');
+		imgElementContainer.style.width = "100%";
+		imgElementContainer.style.height = "100%";
+		imgElementContainer.style.borderRadius = "50%";
+		imgElementContainer.style.overflow = "hidden";
+		imgElementContainer.style.position = "relative";
+
+		// Create the img element
+		var imgElement = document.createElement("img");
+		imgElement.id = "image";
+		imgElement.className = "innerImageStyle";
+		imgElement.src = imageSource;
+		imgElement.style.position = "absolute";
+		imgElement.style.left = trans_x;
+		imgElement.style.top = trans_y;
+		imgElement.style.width = "84.9226px";
+		imgElement.style.height = "56.1795px";
+		imgElement.style.opacity = "1";
+		imgElement.onload = function(){
+			try{
+				localScaleFactor = (outerDiv.offsetWidth / parseFloat(getComputedStyle(root).getPropertyValue('--imageDimensionReferenceInPixelUnits')));
+				scaleFactorTotal = localScaleFactor * scaleFactor;
+				imgElement.style.width = `${parseFloat(imgElement.naturalWidth)*scaleFactorTotal}px`;
+				imgElement.style.height = `${parseFloat(imgElement.naturalHeight)*scaleFactorTotal}px`;
+				imgElement.style.left = `${parseFloat(imgElement.style.left.replace('px', '')) * localScaleFactor}px`;
+				imgElement.style.top = `${parseFloat(imgElement.style.top.replace('px', '')) * localScaleFactor}px`;
+			}catch(e){
+				console.log(`Dimension conversion failed. ${e}`);
+			}
+		}
+
+		try{
+			if (passEntry.owns_pass){
+				let checkDiv = createCheckSVG();
+				checkDiv.className = 'checkElemento';
+				outerDiv.appendChild(checkDiv);
+			}
+		}catch(e){}
+
+		imgElementContainer.addEventListener('click', function(){
+
+			let cic = document.getElementById('circleImageContainer');
+			imageMainOnPass.src = imgElement.src;
+			imageMainOnPass.style.position = imgElement.style.position; // unnötig glaub ich 
+			try{
+				localScaleFactor = (cic.offsetWidth / parseFloat(getComputedStyle(root).getPropertyValue('--imageDimensionReferenceInPixelUnits')));
+				scaleFactorTotal = localScaleFactor * scaleFactor;
+				imageMainOnPass.style.width = `${parseFloat(imgElement.naturalWidth)*scaleFactorTotal}px`;
+				imageMainOnPass.style.height =`${parseFloat(imgElement.naturalHeight)*scaleFactorTotal}px`;
+				imageMainOnPass.style.left = `${parseFloat(trans_x.replace('px', '')) * localScaleFactor}px`;
+				imageMainOnPass.style.top = `${parseFloat(trans_y.replace('px', '')) * localScaleFactor}px`;
+			}catch(e){
+				console.log(`Dimension conversion for main pass image failed. ${e}`);
+			}
+			titleRectRegionDiv.innerHTML = passTitle;
+			try{
+				titleRectRegionDiv.style.color = colorList[4];
+			}catch(e){
+				titleRectRegionDiv.style.color = 'black';
+			}
+
+			try{
+				//currentlySelectedPassImageContainer.style.opacity = '0.99';
+                if (currentlySelectedPassImageContainer != imgElementContainer) {
+                    currentlySelectedPassImageContainer.style.opacity = '0.99';
+                }
+			}catch(e){}
+			//imgElementContainer.style.opacity = '0.7';
+			dispatchAsyncTask(() => {
+                if ((parseFloat(imgElementContainer.style.opacity) > 0.95) || imgElementContainer.style.opacity == '') {
+                    function updateOpacity(value) {
+                        imgElementContainer.style.opacity = String(value);
+                    }
+                    executeContinuousAction(updateOpacity, false, 1.0, 0.7, 200, () => { });
+                }
+			}, 0, 0);
+			currentlySelectedPassImageContainer = imgElementContainer;
+
+			addToHistory(pass_id);
+
+			console.log("NNNHHHDDDFFF");
+
+			selectedPassID = pass_id;
+			acquirePriceText.innerHTML = formatPriceToString(pass_price);
+
+			let secondaAreaPreRequisiti = document.getElementById('secondaAreaPreRequisiti');
+			removeAllChildren(secondaAreaPreRequisiti);
+
+			if (true){			
+				let current_dialog_number = generateRandomDialogNumber();
+
+				on_message_receive = function(data){
+						try{
+							dict_object = JSON.parse(data);
+							if (dict_object.dialog_number == current_dialog_number + 1){
+								let found_passes = dict_object.pass_data;
+								console.log("Received searched passes data: " + JSON.stringify(found_passes));
+								
+								/*
+								if ((found_passes.length == 0) || (found_passes.length > 1)){
+									throw "Amoount of found passes for the specified id should be exactly 1.";
+								}
+								*/
+
+								// add it to the scroll view
+
+								for (var i = 0; i < found_passes.length; i++){
+									let singlePassData = found_passes[i];
+									let preRequImageSource = found_passes[i].image;
+									let preRequImageSettings = found_passes[i].img_settings;
+									var scaleFactor = 1.0;
+									var trans_x = "0px";
+									var trans_y = "0px";
+									try{
+										scaleFactor = preRequImageSettings.scale;
+										trans_x = String(preRequImageSettings.translate_x);
+										trans_y = String(preRequImageSettings.translate_y);
+									}
+									catch(e){
+										console.log(`Error reading image settings. ${e}`);
+									}
+									let preReqPassID = found_passes[i].pass_id;
+									let preRequPassTitle = found_passes[i].title;
+
+									let evenOuterDiv = document.createElement("div");
+									/*var*/let outerDiv = document.createElement("div");
+									outerDiv.classList.add('areaPreRequisitiDiv');
+									outerDiv.style.position = "relative";
+
+									/*var*/let imgElementContainer2 = document.createElement("div"); // again, just as below: use 'let', not 'var' 
+									imgElementContainer2.classList.add('innerImageContainerStyle');
+									imgElementContainer2.style.width = "100%";
+									imgElementContainer2.style.height = "100%";
+									imgElementContainer2.style.borderRadius = "50%";
+									imgElementContainer2.style.overflow = "hidden";
+									imgElementContainer2.style.position = "relative";
+
+									let imgElement = document.createElement("img"); // use 'let', not 'var' 
+									imgElement.id = "image";
+									imgElement.className = "innerImageStyle";
+									imgElement.src = preRequImageSource;
+									imgElement.style.position = "absolute";
+									imgElement.style.left = trans_x;
+									imgElement.style.top = trans_y;
+									imgElement.style.width = "84.9226px";
+									imgElement.style.height = "56.1795px";
+									imgElement.style.opacity = "1";
+									let tempScaleFactor = scaleFactor;
+									imgElement.onload = function(){
+										//let tempImageElement = imgElement;
+										try{
+											localScaleFactor = (outerDiv.offsetWidth / parseFloat(getComputedStyle(root).getPropertyValue('--imageDimensionReferenceInPixelUnits')));
+											scaleFactorTotal = localScaleFactor * tempScaleFactor;
+											imgElement.style.width = `${parseFloat(imgElement.naturalWidth)*scaleFactorTotal}px`;
+											imgElement.style.height = `${parseFloat(imgElement.naturalHeight)*scaleFactorTotal}px`;
+											imgElement.style.left = `${parseFloat(imgElement.style.left.replace('px', '')) * localScaleFactor}px`;
+											imgElement.style.top = `${parseFloat(imgElement.style.top.replace('px', '')) * localScaleFactor}px`;
+											console.log(`localScaleFactor: ${localScaleFactor}, tempScaleFactor: ${tempScaleFactor}, imgElement.style.width: ${imgElement.style.width}, imgElement.style.height: ${imgElement.style.height}, imgElement.style.left: ${imgElement.style.left}, imgElement.style.top: ${imgElement.style.top}`);
+										}catch(e){
+											console.log(`Dimension conversion failed. ${e}`);
+										}
+									}
+
+									imgElementContainer2.appendChild(imgElement);
+									outerDiv.appendChild(imgElementContainer2);
+
+									try{
+										if (singlePassData.owns_pass){
+											let checkDiv = createCheckSVG();
+											checkDiv.className = 'checkElemento';
+											outerDiv.appendChild(checkDiv);
+										}
+									}catch(e){}
+									// reiehnfolge der appends ist wichtig glaube ich 
+
+									let titleDescriptionDiv = document.createElement("div");
+									titleDescriptionDiv.classList.add('areaPreRequisitiDivBottomTextDiv');
+									titleDescriptionDiv.innerHTML = preRequPassTitle;
+
+									evenOuterDiv.appendChild(outerDiv);
+									evenOuterDiv.appendChild(titleDescriptionDiv);
+
+									secondaAreaPreRequisiti.appendChild(evenOuterDiv);
+
+									imgElementContainer2.addEventListener('click', ()=>{
+										console.log(preReqPassID);
+										searchField.value = "";
+										mainSearchFieldInput();
+										searchFieldID.value = preReqPassID;
+										searchPassProceedure();
+										executeAutoClick();
+										addToHistory(preReqPassID);
+									});
+								}
+
+							}else{
+								console.log("Received wrong dialog number.");
+							}
+						}catch(e){
+							console.log("Errore durante richiesta di prerequisiti.");
+							console.error(e.message);
+						}
+				};
+
+				let formal_title_list = [];
+				for (var i = 0; i < pass_pre_requisites.length; i++){
+					formal_title_list.push("");
+				}
+				socket_send_message(
+						{
+		  					credentials: { 
+		  						username: memorizedUserName,
+								password: memorizedUserPassword
+		  					},
+							search_multiple: {
+								source_pass:  pass_pre_requisites, // pass id is only the one of the source pass 
+								title: formal_title_list,
+							},
+							dialog_number: current_dialog_number
+						}
+				);
+			}
+			readHexListIntoColorFields(colorList);
+			if (passStyle == styleVideo){
+				current_video_settings = {}; // elimina tutti i contenuti 
+				try{
+					current_video_settings.video = passEntry.video;
+					current_video_settings.translate_x = passEntry.video_settings.translate_x;
+					current_video_settings.translate_y = passEntry.video_settings.translate_y;
+					current_video_settings.scale = passEntry.video_settings.scale;
+				}catch(e){
+					console.log(`Error reading and setting video meta data. ${e.message}`);
+				}
+			}
+			canvasActivated = true;
+			setMainCanvas(passStyle);
+		});
+
+		// Append the img element to the image container
+		imgElementContainer.appendChild(imgElement);
+
+		let titleDescriptionDiv = document.createElement("div");
+		titleDescriptionDiv.classList.add('areaPreRequisitiDivBottomTextDiv');
+		titleDescriptionDiv.innerHTML = passTitle;
+
+		outerDiv.appendChild(imgElementContainer);
+
+		evenOuterDiv.appendChild(outerDiv);
+		evenOuterDiv.appendChild(titleDescriptionDiv);
+
+		return evenOuterDiv;
+	}
+	
+	// cache some image data in browser?
+
+	dispatchAsyncTask(
+		function(){
+			document.querySelectorAll('*').forEach(element => {
+				element.style.webkitTapHighlightColor = 'transparent';
+			});
+		},
+		1000,
+		0
+	);
+
+    </script>
+    
+</body>
+</html>
+
+<!--
+I am not the creator of the entire art, most of it I just used from other creators.
+
+Copyright (c) 2023  - https://www.cssvg.co/Cool%20SVG%20Animations%20On%20Codepen/
+
+Permission is hereby granted, free of charge, to any person 
+obtaining a copy of this software and associated documentation 
+files (the "Software"), to deal in the Software without restriction,
+ including without limitation the rights to use, copy, modify, 
+merge, publish, distribute, sublicense, and/or sell copies of 
+the Software, and to permit persons to whom the Software is 
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall 
+be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, 
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES 
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND 
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT 
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, 
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, 
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER 
+DEALINGS IN THE SOFTWARE.
+
+-->

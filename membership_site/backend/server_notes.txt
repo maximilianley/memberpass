@@ -1,0 +1,11 @@
+working version:
+- run_serrver.py
+- site_host_10.py
+- websocket_for_sites_2.py
+- data_manipulation_4.py
+
+
+installare moduli per python via il console:
+>>> import pip
+>>> pip.main(['help']) # non c'è bisogno di questo 
+>>> pip.main(['install', 'requests']) # 'requests' come esempio d'un modulo 

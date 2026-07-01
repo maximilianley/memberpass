@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mousedown Event Listener</title>
+    <style>
+        .clickable-div {
+            width: 100px;
+            height: 100px;
+            background-color: lightblue;
+            position: absolute;
+            top: 50px;
+            left: 50px;
+            z-index: 1;
+        }
+
+        .overlay-div {
+            width: 150px;
+            height: 150px;
+            background-color: rgba(255, 0, 0, 0.5);
+            position: absolute;
+            top: 75px;
+            left: 75px;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="clickable-div" id="myDiv">Mousedown me</div>
+    <div class="overlay-div"></div>
+
+    <script>
+        document.addEventListener('mousedown', function(event) {
+            var clickableDiv = document.getElementById('myDiv');
+
+            // Check if the click occurred within the bounds of the clickable div
+            if (event.target === clickableDiv) {
+                // Handle mousedown event here
+                console.log('Mousedown event detected!');
+            }
+        });
+    </script>
+
+</body>
+</html>

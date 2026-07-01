@@ -1,0 +1,2727 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+	    <meta charset="UTF-8">
+	    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="theme-color" content="#000000">
+		<title>Acquisitions</title>
+	    <link href='https://fonts.googleapis.com/css?family=Urbanist' rel='stylesheet'>
+	    <link href='https://fonts.googleapis.com/css?family=Roboto Mono' rel='stylesheet'>
+	    
+	    <style>
+	    	:root{
+				--descrizioneTitoloMisura: 25px;
+				--itemScritta2: 15px;
+				--itemScrittaMedia: 20px;
+				--subTitoloMisura: 30px;
+				--kleinerDurchmesser: 30px;
+				--optionDurchmesser: 20px;
+				--font1: 'Urbanist';
+				--font2: 'Roboto Mono';
+				--color1: #0acf6c;
+				--color1dimmed: rgba(10, 207, 108, 1.0);
+				--color1b: #089c52;
+				--color1piuScuro: #056436; /*#034324;*/
+				--color2: purple;
+				--color3: #3aff9c; /*var(--color1);*/
+				--spaceMargin: 10px;
+				--grigioStd: rgba(0, 0, 0, 0.4);
+				--fieldPercent: 85%;
+				--myRadius: 30px;
+				--miniButtonColor: #ffffff;
+			
+				--iconContainerWidth: 40px;
+				--iconContainerHeight: 40px;
+				--occhioFill: none;
+
+				--subContainerTextFadePoint: 90%;/*85%;*/
+				--popupButtonRadius: 30px;
+				--referenceWidth: 100%;
+
+				--factorFrom200: 1.0; /*0.5;*/
+            	--imageContainerDimension: calc(var(--factorFrom200) * 200px);
+				--groupingOptionOpacity: 0.3;
+				--popupButtonRadius: 30px;
+				--popupAnimationDurationMillis: 500;
+
+				--imageDimensionReferenceInPixelUnits: 100;
+				--mainsFontSize: 30px;
+				--mainsFontSizeSecondary: 25px; 
+				--cardTitleFontSize: 20px;
+				--mainsBottomMargin: 20px;
+				--textContainerMarginBottom: 20px;
+				--textContainerHeight: 130px;
+				--mainsSpaceMargin: 50px;
+				--sliderButtonColor: var(--color1);
+				--sliderThumbDimension: 20px;
+				--xCloseDimensions: 20px;
+				--fadeOutCardDurationMillis: 500;
+				--fadeOutTransfersListDurationMillis: 500;
+				--littleMenuIconFillColor: white;
+	    	}
+	    	
+	    	html{
+	    		min-height: 100%;
+	  		margin: 0;
+	  		padding: 0;
+	    	}
+	    
+		body {
+		    margin: 0;
+		    background: linear-gradient(to top left, #083d23 0%, #020c0a 30%, black 100%); /*#117a46 0%, #052414 20%,*/
+			/*-webkit-text-decoration-skip: objects;
+			text-decoration-skip: objects;*/
+			background-color: var(--color1);
+		}
+		
+		header {
+			height: 0;
+		}
+
+		.itemDesign{/* war frueher .credButton aus loginRegister.html */
+			position: relative;
+			width: var(--referenceWidth);
+			    height: 30px;
+			    border: 3px solid var(--color1);
+			    border-radius: var(--myRadius);
+			    font-size: var(--itemScritta2);
+			    font-family: var(--font1);
+			    background: linear-gradient(to right, var(--color1) 37%, transparent 42%); /*var(--color1); linear-gradient(to right, red 0%, blue 100%);*/
+				background-size: 200% 100%;
+				background-position: 100% 0%;
+			    color: var(--color1); /*black;*/
+			    cursor: pointer;
+			    margin-bottom: var(--spaceMargin);
+				/*transition: background-position 0.3s;*/
+				z-index: 1;
+		}
+
+		/*.itemDesign:hover{
+			background: yellow;
+			background: linear-gradient(to right, var(--color1piuScuro) 70%, transparent 100%);
+			background-position: 0% 0%;
+		}*/
+
+		.itemDesign3{
+			 width: var(--fieldPercent);
+			    height: var(--kleinerDurchmesser);/*46px*/
+			    border: none;
+			    border-radius: var(--myRadius);
+				font-weight: bold;
+			    font-size: var(--itemScritta2);
+			    font-family: var(--font1);
+			    background: var(--color1); /*linear-gradient(to right, red 0%, blue 100%);*/
+			    color: black;
+			    /*cursor: pointer;*/
+				cursor: pointer;
+			    margin-bottom: var(--spaceMargin);
+				transition: filter 0.3s;
+		}
+
+		.itemDesign3:hover{
+			filter: brightness(120%);
+		}
+
+		.itemDesign2{
+			width: var(--fieldPercent);
+			height: 46px;
+		    border: none;
+		    border-radius: var(--myRadius);
+	   	    font-size: var(--descrizioneTitoloMisura);
+			font-family: var(--font1);
+		    background: var(--color1);
+		    color: black;
+		    cursor: pointer;
+		    margin-bottom: var(--spaceMargin);
+			transition: filter 0.3s;
+		}
+
+		.itemDesign2:hover{
+			filter: brightness(120%);
+		}
+
+		.itemDesign4{
+			width: 100%;
+			height: 46px;
+		    border-radius: var(--myRadius);
+			border: 3px solid var(--color1);
+	   	    font-size: var(--descrizioneTitoloMisura);
+			font-family: var(--font1);
+		    background: transparent; /* none; */
+		    color: var(--color1);
+		    cursor: pointer;
+		    margin-bottom: var(--spaceMargin);
+			transition: filter 0.3s, background 0.3s, color 0.3s;
+		}
+
+		/*.itemDesign4:hover{
+			filter: brightness(120%);
+			background: var(--color1);
+			color: black;
+		}*/
+
+		.itemDesign4ClickAnimationStyle{
+			animation: itemDesign4ClickAnimation 0.4s linear 1;
+			animation-fill-mode: forwards;
+		}
+
+		 @keyframes itemDesign4ClickAnimation{
+		    0%{
+			    background: transparent;
+				color: var(--color1);
+		    }
+			50%{
+				background: var(--color1);
+				color: black;
+			}
+		    100%{
+			    background: transparent;
+				color: var(--color1);
+		    }
+	    }
+		
+		#contenuto {
+			display: flex;
+			flex: 1;
+			flex-direction: column;
+			justify-content: central;
+		    	align-items: center;
+        	}
+
+		.contenutoClass {
+			display: flex;
+			flex: 1;
+			flex-direction: column;
+			justify-content: center;
+		    align-items: center;
+		}
+
+		.alignSubElements{
+			display: flex;
+			flex: 1;
+			flex-direction: column;
+			justify-content: central;
+		    align-items: center;
+		}
+
+		.containerDiv{
+			position: relative;
+			width:100%;
+			display: flex;
+			flex: 1;
+			flex-direction: column;
+	    	align-items: center;
+		}
+
+		.containerDiv2{
+			position: relative;
+			display: flex;
+			flex: 1;
+			flex-direction: column;
+	    	align-items: center;
+		}
+
+		.infoIcon{
+			position: absolute;
+			/* margin-left: calc(var(--fieldPercent) - 3%); */
+			right: 15px;
+			top: -5px;
+			width: 12px;
+			height: 12px;
+			color: grey;
+			border: 1px solid grey;
+			border-radius: 50%;
+			background: none;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			text-align: center;
+			font-size: 10px;
+			font-family: var(--font1);
+			cursor: pointer;
+		}
+
+		.popup {
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4); /*puoi cambiare il colore di fondo come vuoi*/
+            display: none;
+        }
+
+	    @keyframes fadeInPopup{
+		    0%{
+			    opacity: 0.0;
+		    }
+		    100%{
+			    opacity: 1.0;
+		    }
+	    }
+
+		@keyframes fadeOutPopup{
+		    0%{
+			    opacity: 1.0;
+		    }
+		    100%{
+			    opacity: 0.0;
+		    }
+	    }
+
+            .popup-content {
+                position: relative;
+                background-color: #020c0a; /* #03120f; #020c0a; /*#2f0640;*/
+                /*margin: 30% auto;*/
+                left: calc(50% - 120px);
+                top: calc(50% - 170px);
+                padding: 20px;
+                border-radius: var(--popupButtonRadius);
+                width: 200px;
+                height: 300px;
+            }
+
+		.popup-content.animate {
+			animation: fadeInPopup 0.5s ease 1;
+		}
+
+		.popup-content-fadeout {
+			animation: fadeOutPopup 0.5s ease 1;
+		}
+
+		.popup-content button {
+			position: absolute;
+			bottom: var(--popupButtonRadius);
+			right: var(--popupButtonRadius);
+			color: var(--color3);
+			font-size: 20px;
+			background: none;
+			font-family: 'Urbanist';
+			outline: none;
+			border: none;
+        }
+        .show {
+            display: block;
+        }
+
+		.showFadeOutStyle{
+			animation: showFadeOut 0.3s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		@keyframes showFadeOut{
+		    0%{
+			    opacity: 1.0;
+		    }
+		    100%{
+			    opacity: 0.0;
+		    }
+	    }
+
+		.textSubContainer{
+			position: absolute;
+			display: flex;
+			align-items: center;
+			width: 77%; 
+			height: 100%; 
+			background: linear-gradient(to right, var(--color1) var(--subContainerTextFadePoint), transparent 101%);
+			-webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+			font-weight: bold;
+			font-family: var(--font1);
+			font-size: var(--itemScritta2);
+			white-space: nowrap;
+			margin-left: 10px;
+			overflow: hidden;
+			transition: color 0.3s;
+		}
+
+		.popupPassCard {
+            position: fixed;
+            z-index: 90;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.9); /*puoi cambiare il colore di fondo come vuoi*/
+            display: none;
+        }
+
+		.fadeInPopupPassCard{
+			animation: fadeInPopup 0.5s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		.fadeOutPopupPassCard{
+			animation: fadeOutPopup 0.5s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		.popupTransfersList {
+            position: fixed;
+            z-index: 85;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.9); /*puoi cambiare il colore di fondo come vuoi*/
+            display: none;
+        }
+
+		.fadeInpopupTransfersList{
+			animation: fadeInPopup 0.5s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		.fadeOutpopupTransfersList{
+			animation: fadeOutPopup 0.5s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		.scrollContainerPassCard{
+			width: 100%;
+			max-height: 100%;
+			overflow: auto;
+			display: flex;
+			flex-wrap: wrap;
+			/*margin-top: 70px;
+			margin-bottom: var(--spaceMargin);*/
+		}
+
+		.scrollContainerPassCard::-webkit-scrollbar {
+			/*background-color: transparent; For Webkit (Chrome, Safari) */
+			width: 0;
+			height: 0;
+		}
+
+		.passCardInnerContainer{
+			width: 100%;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			overflow: hidden;
+		}
+
+		.alignItemsCentrallyStyle{
+			width: 100%;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			overflow: hidden;
+		}
+
+		#circleImageContainer{
+		    width: var(--imageContainerDimension);
+			height: var(--imageContainerDimension);
+			border-radius: 50%;
+			margin-top: 80px;
+			/*margin-left: var(--circleImageContainerMarginRight);*/
+			margin-bottom: 10px;
+			background: none;
+			/*position: absolute;*/
+			position: relative;
+			border: none;
+			opacity: var(--onCanvasOpacity);
+			overflow: hidden;
+			/*z-index: 2;*/
+		}
+
+		#imageContainerImage{
+			position: absolute;
+		}
+
+		#cardTitleDiv {
+			width: 70%;
+			font-size: var(--cardTitleFontSize);
+			font-family: 'Urbanist';
+			color: var(--color1);
+			background: transparent;
+			line-height: 1;
+			text-align: center;
+			margin-bottom: 70px;
+		}
+
+		.mainsText{
+			color: var(--color1);
+			font-family: 'Urbanist';
+			font-size: var(--mainsFontSize);
+			margin-bottom: var(--mainsBottomMargin);
+		}
+
+		.mainsText2{
+			color: var(--color1);
+			font-family: 'Urbanist';
+			font-size: var(--mainsFontSize);
+			margin-bottom: var(--mainsBottomMargin);
+		}
+
+		.mainsText3{
+			color: white;
+			font-family: 'Urbanist';
+			font-size: var(--mainsFontSizeSecondary);
+			margin-bottom: var(--mainsBottomMargin);
+		}
+
+		/*.textSubContainer:hover{
+			color: brown; /*rgba(10, 207, 108, 0.1); red;      
+		}*/
+
+		.scrollContainer{
+			width: var(--fieldPercent);
+			max-height: 400px; /*350px;*/
+			overflow: auto;
+			display: flex;
+			flex-wrap: wrap;
+			margin-bottom: var(--spaceMargin);
+		}
+
+		.scrollContainer::-webkit-scrollbar {
+			/*background-color: transparent; For Webkit (Chrome, Safari) */
+			width: 0;
+			height: 0;
+		}
+
+		.popupScrollContainer{
+			width: 100%;
+			max-height: 250px;
+			overflow: auto;
+			display: flex;
+			flex-wrap: wrap;
+		}
+
+		.popupScrollContainer::-webkit-scrollbar {
+			width: 0;
+			height: 0;
+		}
+
+		.outerContainerCircles{
+			position: absolute; 
+			width: 50%; 
+			height: 30px; 
+			background: none; 
+			right: 0;
+			z-index: -2;
+		}
+
+		.innerContainerCircles{
+			width: 100%; 
+			height: 100%; 
+			position: relative; 
+			background: none; 
+			display: flex; 
+			align-items: center;
+			z-index: 4;
+		}
+
+
+
+		.circleOption{
+			width: var(--optionDurchmesser); 
+			height: var(--optionDurchmesser); 
+			border-radius: calc(var(--optionDurchmesser) / 2); 
+			/*background: red;*/ 
+			border: 1px solid var(--color1);
+			position: absolute;
+			z-index: 3;
+		}
+
+		@keyframes fadeInOption{
+		    0%{
+			    background: transparent;
+		    }
+		    100%{
+			    background: var(--color1);
+		    }
+	    }
+
+		.animateSelectIn {
+			animation: fadeInOption 0.3s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		@keyframes fadeOutOption{
+		    0%{
+			    background: var(--color1);
+		    }
+		    100%{
+			    background: transparent;
+		    }
+	    }
+
+		.animateSelectOut {
+			animation: fadeOutOption 0.3s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+
+
+		.circleOption2Container{
+			width: var(--optionDurchmesser); 
+			height: var(--optionDurchmesser); 
+			border-radius: calc(var(--optionDurchmesser) / 2); 
+			/*background: red;*/ 
+			border: 1px solid var(--color1);
+			position: absolute;
+			opacity: var(--groupingOptionOpacity);
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			overflow: hidden;
+			z-index: 3;
+		}
+
+		.circleOption2{
+			width: 110%;
+			height: 110%;
+			/*border-radius: calc(var(--optionDurchmesser) / 2);*/
+		}
+
+		@keyframes groupAnim{
+		    0%{
+			    opacity: var(--groupingOptionOpacity);
+		    }
+		    100%{
+			    opacity: 1.0;
+		    }
+	    }
+
+		.animateGrouping {
+			animation: groupAnim 0.3s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		@keyframes ungroupAnim{
+		    0%{
+			    opacity: 1.0;
+		    }
+		    100%{
+			    opacity: var(--groupingOptionOpacity);
+		    }
+	    }
+
+		.animateUngrouping {
+			animation: ungroupAnim 0.3s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		@keyframes fadeInOption2{
+		    0%{
+			    background: transparent;
+				border: 1px solid transparent;
+		    }
+		    100%{
+			    background: var(--color1);
+				border: 1px solid var(--color1);
+		    }
+	    }
+
+		.animateSelectIn2 {
+			animation: fadeInOption2 0.3s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		@keyframes fadeOutOption2{
+		    0%{
+			    background: var(--color1);
+				border: 1px solid var(--color1);
+		    }
+		    100%{
+			    background: transparent;
+				border: 1px solid transparent;
+		    }
+	    }
+
+		.animateSelectOut2 {
+			animation: fadeOutOption2 0.3s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		@keyframes clickGroup{
+		    0%{
+			    background: var(--color1);
+				/*outline: 0px solid var(--color1);*/
+				border: 0px solid var(--color1);
+				color: black;
+		    }
+		    100%{
+			    background: transparent;
+				/*outline: 3px solid var(--color1);*/
+				border: 3px solid var(--color1);
+				color: var(--color1);
+		    }
+	    }
+
+		@keyframes clickUngroup{
+		    0%{
+			    background: transparent;
+				/*outline: 3px solid var(--color1);*/
+				border: 3px solid var(--color1);
+				color: var(--color1);
+		    }
+		    100%{
+			    background: var(--color1);
+				/*outline: 0px solid var(--color1);*/
+				border: 0px solid var(--color1);
+				color: black;
+		    }
+	    }
+
+		.clickGroupAnim{
+			animation: clickGroup 0.3s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		.clickUngroupAnim{
+			animation: clickUngroup 0.3s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		#textContainerDestra {
+  			border-top-left-radius: 20px; /*100px;*/
+			width: 100%; /*90%*/;
+			height: var(--textContainerHeight);
+			background-color: transparent;
+			box-shadow: 9px -10px 15px -5px var(--color1dimmed); /*-10px -10px 15px -5px var(--color1dimmed);*/ /*rgba(150, 0, 0, 0.5);*/
+			margin-bottom: var(--textContainerMarginBottom);
+			overflow: hidden;
+		}
+
+		#textContainerSinistra {
+			border-bottom-right-radius: 20px; /*100px;*/
+			width: 100%; /*90%; /*300px;*/
+			height: var(--textContainerHeight);
+			background-color: transparent;
+			box-shadow: -9px 10px 15px -5px var(--color1dimmed); /*10px 10px 15px -5px var(--color1dimmed);*/
+			margin-bottom: var(--textContainerMarginBottom);
+			overflow: hidden;
+		}
+
+	.slider {
+	  -webkit-appearance: none;
+	  width: 98%; /*200px;*/
+	  height: 7px;
+	  border-radius: 5px;
+	  background: darkgrey;
+	  outline: none;
+	  /*border: 1px solid #000;*/
+	  opacity: 0.7;
+	  -webkit-transition: .2s;
+	  transition: opacity .2s;
+	}
+
+	.slider:hover {
+	  opacity: 1;
+	}
+
+	.slider::-webkit-slider-thumb {
+	  -webkit-appearance: none;
+	  appearance: none;
+	  width: var(--sliderThumbDimension);
+	  height: var(--sliderThumbDimension);
+	  border-radius: 50%;
+	  background: var(--sliderButtonColor);
+	  cursor: pointer;
+	}
+
+	.slider::-moz-range-thumb {
+	  width: 25px;
+	  height: 25px;
+	  border-radius: 50%;
+	  background: var(--sliderButtonColor);
+	  cursor: pointer;
+	}
+
+	.sliderContainer{
+		width: 70%;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.alignHorizontallyStyle{
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.blockedStateAnimate{
+		animation: blockBlinkAnimation 6s linear infinite;
+	}
+
+		@keyframes blockBlinkAnimation{
+		    0%{
+				color: white;
+		    }
+			15%{
+				color: darkred;
+			}
+			17%{
+				color: darkred;
+			}
+			33%{
+				color: white;
+			}
+		    100%{
+				color: white;
+		    }
+	    }
+
+		.textEditClass{
+    		resize: none;
+			font-size: 20px;
+			font-family: 'Urbanist';
+			color: var(--color1);
+			outline: none;
+			border: none;
+			background: none;
+		}
+    
+		.textEditClass::-webkit-scrollbar {
+			width: 0;
+			height: 0;
+		}
+
+		.conclusionButtonStyle{
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			height: 40px; /*30px;*/
+			width: auto; /*100px;*/
+			border: 3px solid var(--color1);
+			border-radius: 30px;
+			font-size: 25px; /*15px;*/
+			font-family: 'Urbanist';
+			background: none;
+			color: var(--color1);
+			cursor: pointer;
+		}
+
+		.paymentContainer{
+			width: var(--fieldPercent);
+		}
+
+		.miniButton{
+			min-width: 50px;
+			height: 20px;
+		    border: 1px solid white;
+		    border-radius: var(--myRadius);
+		    background: none;
+		    cursor: pointer;
+		}
+
+		.alignHorizontallyStyle{
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+		}
+
+		@keyframes paymentContainerFadeIn{
+		    0%{
+			    opacity: 0.0;
+		    }
+		    100%{
+			    opacity: 1.0;
+		    }
+	    }
+
+		@keyframes paymentContainerFadeOut{
+		    0%{
+			    opacity: 1.0;
+		    }
+		    100%{
+			    opacity: 0.0;
+		    }
+	    }
+
+		.paymentContainerFadeInStyle{
+			animation: paymentContainerFadeIn 0.7s linear 1;
+			animation-fill-mode: forwards;
+		}
+
+		.paymentContainerFadeOutStyle{
+			animation: paymentContainerFadeOut 0.5s linear 1;
+			animation-fill-mode: forwards;
+		}
+
+		@keyframes paypalButtonFadeOut{
+		    0%{
+			    opacity: 1.0;
+		    }
+		    100%{
+			    opacity: 0.3;
+		    }
+	    }
+
+		@keyframes paypalButtonFadeIn{
+		    0%{
+			    opacity: 0.3;
+		    }
+		    100%{
+			    opacity: 1.0;
+		    }
+	    }
+
+		.paypalButtonFadeOutStyle{
+			animation: paypalButtonFadeOut 0.5s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		.paypalButtonFadeInStyle{
+			animation: paypalButtonFadeIn 0.5s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+            .textAreaBlinkAnimationStyle {
+                animation: textAreaBlinkAnimation 1.3s ease-in-out 1;
+            }
+
+            @keyframes textAreaBlinkAnimation {
+                0% {
+                    background: rgba(10, 207, 108, 0.0);
+                }
+                25% {
+                    background: rgba(10, 207, 108, 0.25);
+                }
+                50% {
+                    background: rgba(10, 207, 108, 0.0);
+                }
+                75% {
+                    background: rgba(10, 207, 108, 0.25);
+                }
+                100% {
+                    background: rgba(10, 207, 108, 0.0);
+                }
+            }
+
+            .littleOptionBlinkAnimationStyle {
+                animation: littleOptionBlinkAnimation 1.3s ease-in-out 1;
+            }
+
+            @keyframes littleOptionBlinkAnimation {
+                0% {
+                    background: rgba(10, 207, 108, 0.0);
+                }
+
+                25% {
+                    background: rgba(10, 207, 108, 1.0);
+                }
+
+                50% {
+                    background: rgba(10, 207, 108, 0.0);
+                }
+
+                75% {
+                    background: rgba(10, 207, 108, 1.0);
+                }
+
+                100% {
+                    background: rgba(10, 207, 108, 0.0);
+                }
+            }
+		
+	    </style>
+	</head>
+	<body>
+	    <div id="contenuto">
+			<div id="goBackArrow" style="position: absolute; left: 10px; cursor: pointer;">
+				<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--color1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down" style="transform: rotate(90deg); margin-bottom: 0px; margin-top: 10px; -webkit-tap-highlight-color: transparent;">    
+					<line x1="12" y1="5" x2="12" y2="19" style="-webkit-tap-highlight-color: transparent;"></line>
+					<polyline points="19 12 12 19 5 12" style="-webkit-tap-highlight-color: transparent;"></polyline>    
+				</svg>
+			</div>
+	    	<div id="pageTitle" style="font-size: 50px; color: var(--color1); font-family: var(--font1); margin-top: 70px; margin-bottom: 30px; display: block;">
+	    	Acquisitions
+	    	</div>
+
+			<div id="mainScrollContainer" class="scrollContainer">
+				<!--div class="itemDesign">
+					<div class="textSubContainer">
+						Yo mama so fat, she look like the moon.
+					</div>
+					<div class="outerContainerCircles">
+						<div class="innerContainerCircles">
+							<div class="circleOption" style="right: calc(calc(var(--kleinerDurchmesser) - var(--optionDurchmesser)) / 2);"></div>
+							<div class="circleOption2Container" style="right: var(--kleinerDurchmesser);">
+								<div class="circleOption2"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="itemDesign">
+					<div class="textSubContainer">
+						Yo mama so fat, she look like the moon.
+					</div>
+					<div class="outerContainerCircles">
+						<div class="innerContainerCircles">
+							<div class="circleOption" style="right: calc(calc(var(--kleinerDurchmesser) - var(--optionDurchmesser)) / 2);"></div>
+							<div class="circleOption2Container" style="right: var(--kleinerDurchmesser);">
+								<div class="circleOption2"></div>
+							</div>
+						</div>
+					</div>
+				</div-->
+			</div>
+
+			<div class="containerDiv">
+				<button id="groupingButt" class="itemDesign3">
+					Group
+				</button>
+				<div id="groupingInfoButton" class="infoIcon">
+					<b>i</b>
+				</div>
+			</div>
+
+			<div id="paymentContainerDiv" class="containerDiv" style="display: none;">
+				<div class="paymentContainer containerDiv2">
+					<div id="littleMenuIcon" class="contenutoClass" style="width: 20px; height: 20px; border-radius: 50%; background: none; position: absolute; right: 20px; top: 80px; cursor: pointer;">
+						<svg class="svg-icon" viewBox="0 0 20 20">
+							<path fill="var(--littleMenuIconFillColor)" d="M3.314,4.8h13.372c0.41,0,0.743-0.333,0.743-0.743c0-0.41-0.333-0.743-0.743-0.743H3.314
+								c-0.41,0-0.743,0.333-0.743,0.743C2.571,4.467,2.904,4.8,3.314,4.8z M16.686,15.2H3.314c-0.41,0-0.743,0.333-0.743,0.743
+								s0.333,0.743,0.743,0.743h13.372c0.41,0,0.743-0.333,0.743-0.743S17.096,15.2,16.686,15.2z M16.686,9.257H3.314
+								c-0.41,0-0.743,0.333-0.743,0.743s0.333,0.743,0.743,0.743h13.372c0.41,0,0.743-0.333,0.743-0.743S17.096,9.257,16.686,9.257z"></path>
+						</svg>
+					</div>
+					<div id="bankTransferTitleDiv" style="color: white; font-size: var(--descrizioneTitoloMisura); font-family: var(--font1); font-weight: bold; margin-bottom: 50px; margin-top: 90px;">
+						Bank Transfer
+					</div>
+					<div id="descriptionCodeTextDiv" style="color: white; font-size: var(--itemScritta2); font-family: var(--font1); margin-bottom: 10px;">
+						Description Code
+					</div>
+					<div style="color: white; font-size: var(--descrizioneTitoloMisura); font-family: var(--font2); margin-bottom: 10px;">
+						<a id="codeDescriptionDiv">-</a>
+					</div>
+					<div id="miniButtonContainer" class="miniButton containerDiv2" style="margin-bottom: 50px; margin-top: 5px;">
+						<div class="alignHorizontallyStyle">
+							<div style="width: 15px;"></div>
+							<div id="regenerateCodeTextDiv" style="color: var(--miniButtonColor); font-size: var(--itemScritta2); font-family: var(--font1);">Regenerate</div>
+							<div style="width: 5px;"></div>
+							<div style="height: 15px;">
+								<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="var(--miniButtonColor)" height="15px" width="15px" version="1.1" id="Capa_1" viewBox="0 0 489.533 489.533" xml:space="preserve">
+									<g>
+										<path d="M268.175,488.161c98.2-11,176.9-89.5,188.1-187.7c14.7-128.4-85.1-237.7-210.2-239.1v-57.6c0-3.2-4-4.9-6.7-2.9   l-118.6,87.1c-2,1.5-2,4.4,0,5.9l118.6,87.1c2.7,2,6.7,0.2,6.7-2.9v-57.5c87.9,1.4,158.3,76.2,152.3,165.6   c-5.1,76.9-67.8,139.3-144.7,144.2c-81.5,5.2-150.8-53-163.2-130c-2.3-14.3-14.8-24.7-29.2-24.7c-17.9,0-31.9,15.9-29.1,33.6   C49.575,418.961,150.875,501.261,268.175,488.161z"/>
+									</g>
+								</svg>
+							</div>
+							<div style="width: 15px;"></div>
+						</div>
+					</div>
+					<div id="transferIBANTextDiv" style="color: white; font-size: var(--itemScritta2); font-family: var(--font1); margin-bottom: 10px;">
+						Transfer to IBAN:
+					</div>
+					<div style="color: white; font-size: var(--itemScrittaMedia); font-family: var(--font2); margin-bottom: 50px;">
+						<a>DE30 7004 0048 0406 0224 00</a>
+					</div>
+					<div id="payAmountDescriptionDiv" style="color: white; font-size: var(--itemScritta2); font-family: var(--font1); margin-bottom: 10px; margin-top: 0px;">
+						Pay amount
+					</div>
+					<div id="payAmountAmountDiv" style="color: white; font-size: var(--mainsFontSizeSecondary); font-family: var(--font1); margin-bottom: 50px;">
+						10,80RS
+					</div>
+					<button id="confirmTransferButton" class="itemDesign4" style="margin-bottom: 50px; width: 100%;">
+						Confirm
+					</button>
+					<div class="alignHorizontallyStyle" style="margin-bottom: 100px; margin-top: 50px;">
+						<div style="color: white; background: white; height: 1px; width: 80px;"></div>
+						<div style="width: 5px;"></div>
+						<div id="orSeparatorDiv" style="color: white; font-size: var(--itemScritta2); font-family: var(--font1);">or</div>
+						<div style="width: 5px;"></div>
+						<div style="color: white; background: white; height: 1px; width: 80px;"></div>
+					</div>
+					<button id="payPaypal1Button" class="itemDesign2" style="margin-bottom: 10px; width: 100%;">
+						<div style="width: 100%; display: flex; text-align: center; justify-content: center; align-items: center;">
+							<div class="alignHorizontallyStyle">
+								<div margin-top: 5px;>
+									<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-paypal" viewBox="0 0 16 16">
+										<path d="M14.06 3.713c.12-1.071-.093-1.832-.702-2.526C12.628.356 11.312 0 9.626 0H4.734a.7.7 0 0 0-.691.59L2.005 13.509a.42.42 0 0 0 .415.486h2.756l-.202 1.28a.628.628 0 0 0 .62.726H8.14c.429 0 .793-.31.862-.731l.025-.13.48-3.043.03-.164.001-.007a.35.35 0 0 1 .348-.297h.38c1.266 0 2.425-.256 3.345-.91q.57-.403.993-1.005a4.94 4.94 0 0 0 .88-2.195c.242-1.246.13-2.356-.57-3.154a2.7 2.7 0 0 0-.76-.59l-.094-.061ZM6.543 8.82a.7.7 0 0 1 .321-.079H8.3c2.82 0 5.027-1.144 5.672-4.456l.003-.016q.326.186.548.438c.546.623.679 1.535.45 2.71-.272 1.397-.866 2.307-1.663 2.874-.802.57-1.842.815-3.043.815h-.38a.87.87 0 0 0-.863.734l-.03.164-.48 3.043-.024.13-.001.004a.35.35 0 0 1-.348.296H5.595a.106.106 0 0 1-.105-.123l.208-1.32z"/>
+									</svg>
+								</div>
+								<div>aypal</div>
+							</div>
+						</div>
+					</button>
+					<button id="payStrifeButton" class="itemDesign2" style="margin-bottom: 10px; width: 100%; display: none;">
+						Strife
+					</button>
+					<div id="payPaypalAmountDescriptionDiv" style="color: white; font-size: var(--itemScritta2); font-family: var(--font1); margin-bottom: 10px; margin-top: 40px;">
+						Pay amount
+					</div>
+					<div id="payAmountPaypalAmountDivOuterDiv" style="position: relative;">
+						<div id="payAmountPaypalAmountDiv" style="color: white; font-size: var(--mainsFontSizeSecondary); font-family: var(--font1); margin-bottom: 100px;">
+							10,80RS
+						</div>
+						<div id="paypalInfoButton" class="infoIcon" style="top: -5px; right: -17px; border: 1px solid white; color: white;">
+							<b>i</b>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<button id="payButton" class="itemDesign2" style="display: none; margin-bottom: 10px;">
+			    Pay
+			</button>
+
+			<div id="popupPassCardDiv" class="popupPassCard">
+				<div id="cardScrollDiv" class="scrollContainerPassCard">
+					<div id="innerCardScrollDiv" class="passCardInnerContainer">
+						<!--div style="width: 100px; height: 100px; background: red;"></div>
+						<div style="width: 100px; height: 100px; background: green;"></div>
+						<div style="width: 100px; height: 100px; background: red;"></div>
+						<div style="width: 100px; height: 100px; background: green;"></div>
+						<div style="width: 100px; height: 100px; background: red;"></div>
+						<div style="width: 100px; height: 100px; background: green;"></div>
+						<div style="width: 100px; height: 100px; background: red;"></div>
+						<div style="width: 100px; height: 100px; background: green;"></div-->
+						<div style="width: 100%; height: var(--xCloseDimensions); position: relative; background: none;">
+							<div id="closeCardX" style="background: none; height:var(--xCloseDimensions); width: var(--xCloseDimensions); position: absolute; right: 10px; top: 10px; border-radius: 50%; overflow: hidden;">
+								<svg id="svgXsign" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="var(--color1)" version="1.1" id="Capa_1" viewBox="0 0 460.775 460.775" xml:space="preserve">
+									<path d="M285.08,230.397L456.218,59.27c6.076-6.077,6.076-15.911,0-21.986L423.511,4.565c-2.913-2.911-6.866-4.55-10.992-4.55  c-4.127,0-8.08,1.639-10.993,4.55l-171.138,171.14L59.25,4.565c-2.913-2.911-6.866-4.55-10.993-4.55  c-4.126,0-8.08,1.639-10.992,4.55L4.558,37.284c-6.077,6.075-6.077,15.909,0,21.986l171.138,171.128L4.575,401.505  c-6.074,6.077-6.074,15.911,0,21.986l32.709,32.719c2.911,2.911,6.865,4.55,10.992,4.55c4.127,0,8.08-1.639,10.994-4.55  l171.117-171.12l171.118,171.12c2.913,2.911,6.866,4.55,10.993,4.55c4.128,0,8.081-1.639,10.992-4.55l32.709-32.719  c6.074-6.075,6.074-15.909,0-21.986L285.08,230.397z"/>
+								</svg>
+							</div>
+						</div>
+						<div id="circleImageContainer">
+							<img id="imageContainerImage"></img>
+						</div>
+						<div id="cardTitleDiv">sdfljsdf sdfljsf sdfj sdfljsfh sflbkjhdsfljh fsdbljhdsflkjh dfbljdhfljh dfbljhdf</div>
+						<div style="margin-bottom: var(--mainsSpaceMargin);"></div>
+						<div id="negotiationTitle" class="mainsText" style="margin-bottom: 40px;"></div>
+						<div style="position: relative; width: 100%; height: var(--textContainerHeight); margin-bottom: 10px;">
+							<div id="textContainerDestra" spellcheck="false" style="position: absolute; right: -20px;">
+								<textarea id="textAreaDestra" class="textEditClass" style="position: absolute; width: 70%; height: calc(var(--textContainerHeight) - 15px); left: 20px; top: 15px;"></textarea>
+							</div>
+						</div>
+						<div style="position: relative; width: 100%; height: var(--textContainerHeight); margin-bottom: 0px;">
+							<div id="textContainerSinistra" spellcheck="false" style="position: absolute; left: -20px;">
+								<!--textarea id="textAreaSinistra" readonly class="textEditClass" style="position: absolute; width: 70%; max-height: calc(var(--textContainerHeight) - 15px); right: 0; bottom: 0;">Un mwssaggio.</textarea-->
+								<textarea id="textAreaSinistra" readonly class="textEditClass" style="position: absolute; width: 70%; height: calc(var(--textContainerHeight) - 15px); right: 0; bottom: 0;">Un messaggio.</textarea>
+							</div>
+						</div>
+						<div style="margin-bottom: var(--mainsSpaceMargin);"></div>
+						<div style="margin-bottom: 100px;"></div>
+						<div id="originalPriceDescriptionDiv" class="mainsText2"></div>
+						<div id="originalPriceAmountDiv" class="mainsText3"></div>
+						<div style="margin-bottom: var(--mainsSpaceMargin);"></div>
+						<div id="settledPriceDescriptionDiv" class="mainsText2"></div>
+						<div id="settledPriceAmountDiv" class="mainsText3"></div>
+						<div style="margin-bottom: var(--mainsSpaceMargin);"></div>
+						<div id="paidPriceDescriptionDiv" class="mainsText2"></div>
+						<div id="paidPriceAmountDiv" class="mainsText3"></div>
+						<div style="margin-bottom: var(--mainsSpaceMargin);"></div>
+						<div id="remainingDescriptionDiv" class="mainsText2"></div>
+						<div class="sliderContainer" style="margin-bottom: 20px;">
+							<div id="minRangeAmount" style="margin-right: 5px; font-family: 'Urbanist'; color: white;">0</div>
+							<input id="paySlider" type="range" min="0" max="10" value="0" class="slider">
+							<div id="maxRangeAmount" style="margin-left: 5px; font-family: 'Urbanist'; color: white;">10</div>
+						</div>
+						<div id="payRemainingAmountDiv" class="mainsText3">0,0&#8364;</div>
+						<div style="margin-bottom: var(--mainsSpaceMargin);"></div>
+						<div id="blockStateDiv" class="mainsText2" style="margin-bottom: 5px;"></div>
+						<div id="blockStateValueDiv" class="mainsText3"></div>
+						<div style="margin-bottom: var(--mainsSpaceMargin);"></div>
+						<div class="alignHorizontallyStyle">
+							<button id="confirmButton" class="conclusionButtonStyle">rreeffee</button>
+							<div style="width: 30px;"></div>
+							<button id="cancelButton" class="conclusionButtonStyle">rreeffee</button>
+						</div>
+						<div style="margin-bottom: var(--mainsSpaceMargin);"></div>
+					</div>
+				</div>
+			</div>
+
+			<div id="popupTransfersListDiv" class="popupTransfersList">
+				<div class="alignItemsCentrallyStyle">
+					<div id="transfersListContainerTitle" style="font-size: 25px; font-family: Urbanist; color: var(--color1); margin-bottom: 25px;">Letzte Ueberweisungen</div>
+					<div id="transfersListContainer" class="alignItemsCentrallyStyle" style="width: 100%;"></div>
+					<!--div style="width: 75%; font-size: 25px; font-family: Urbanist; color: var(--color1); margin-bottom: 15px;">1) sdfkjh sdjfhd</div-->
+					<!--div style="width: 75%; font-size: 25px; font-family: Urbanist; color: var(--color1); margin-bottom: 15px;">2) sdfkjh sdjfhd</div-->
+					<button id="closeTransfersList" class="itemDesign4" style="width: 85%; margin-top: 50px;">
+					chiudi
+					</button>
+				</div>
+			</div>
+
+			<div id="myPopup" class="popup">
+				<div class="popup-content">
+					<div id="popupScrollContainerDiv" class="popupScrollContainer">
+						<p id="popupTitle" style="color: var(--color3); font-size: 30px; font-family: 'Urbanist';">
+							  Popup Title!
+						</p>
+						<div style="width: 90%; height: 1px;"></div>
+						<p id="popupText" style="font-family: 'Urbanist'; color: var(--color3); font-size: 20px; margin: 0;">
+							This is a popup box! Leggi e chiudi quando hai finito.
+						</p>
+					</div>
+					<button id="closePopup">
+						  ok
+					</button>
+				</div>
+			</div>
+		</div>
+
+	</body>
+	<script src="/general_code_2.js"></script>
+	<script>
+		const root = document.documentElement;
+		
+		let windowWidth = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+		let windowWidthPercent = String(getComputedStyle(root).getPropertyValue('--fieldPercent'));
+		let sezioneWidth = (parseFloat(windowWidthPercent)/100) * windowWidth + 5*3;//3 is the margin thicknes in px// + 1*parseInt(String(getComputedStyle(root).getPropertyValue('--myRadius'))) - 0;
+
+		const innerCardScrollDiv = document.getElementById('innerCardScrollDiv');
+		const cardScrollDiv = document.getElementById('cardScrollDiv');
+		const mainScrollContainer = document.getElementById('mainScrollContainer');
+		const circleImageContainer = document.getElementById('circleImageContainer');
+		const cardTitleDiv = document.getElementById('cardTitleDiv');
+		const imageContainerImage = document.getElementById('imageContainerImage');
+		const negotiationTitleDiv = document.getElementById('negotiationTitle');
+		const paypalButton = document.getElementById('payPaypal1Button');
+		const littleMenuIcon = document.getElementById('littleMenuIcon');
+        const textContainerDestraDiv = document.getElementById('textContainerDestra');
+		const closeTransfersListButton = document.getElementById('closeTransfersList');
+		const openPaymentsButton = document.getElementById('groupingButt');
+        const closePopupButton = document.getElementById('closePopup');
+		var transfersListFirstTime = true;
+		var outstanding_passes_list = [];
+
+		var groupButtonTextGroup = 'Group';
+		var groupButtonTextUngroup = 'Ungroup';
+
+		const originalPriceDescriptionDiv = document.getElementById('originalPriceDescriptionDiv');
+		var originalPriceDescription = "Initial Price";
+		const originalPriceAmountDiv = document.getElementById('originalPriceAmountDiv');
+
+		const settledPriceDescriptionDiv = document.getElementById('settledPriceDescriptionDiv');
+		var settledPriceDescription = "Settled";
+		const settledPriceAmountDiv = document.getElementById('settledPriceAmountDiv');
+
+		const paidPriceDescriptionDiv = document.getElementById('paidPriceDescriptionDiv');
+		var paidPriceDescription = "Paid Amount";
+		const paidPriceAmountDiv = document.getElementById('paidPriceAmountDiv');
+
+		const remainingDescriptionDiv = document.getElementById('remainingDescriptionDiv');
+		var remainingDescription = "Pay remaining";
+		const payRemainingAmountDiv = document.getElementById('payRemainingAmountDiv');
+
+		const paySlider = document.getElementById('paySlider');
+		const minRangeAmount = document.getElementById('minRangeAmount');
+		const maxRangeAmount = document.getElementById('maxRangeAmount');
+
+		const closeCardX = document.getElementById('closeCardX');
+		const svgXsign = document.getElementById('svgXsign');
+
+		const paymentContainerDiv = document.getElementById('paymentContainerDiv');
+		const miniButtonContainer = document.getElementById('miniButtonContainer');
+		var bankTransferAmount = 0.0;
+		const confirmTransferButton = document.getElementById('confirmTransferButton');
+		const codeDescriptionDiv = document.getElementById('codeDescriptionDiv');
+		var codeDescriptionContent = '';
+
+		const blockStateDiv = document.getElementById('blockStateDiv');
+		var blockStateDescription = 'State';
+		var blockStateActive = 'active';
+		var blockStateBlocked = 'blocked';
+		var blockStatePreReqBlocked = 'blocked (PR)';
+		const blockStateValueDiv = document.getElementById('blockStateValueDiv');
+
+		const cancelButton = document.getElementById('cancelButton');
+		var cancelButtonDescription = 'Cancel';
+		const confirmButton = document.getElementById('confirmButton');
+		var confirmButtondescription = 'Confirm';
+		const payAmountAmountDiv = document.getElementById('payAmountAmountDiv');
+		const payAmountPaypalAmountDiv = document.getElementById('payAmountPaypalAmountDiv');
+
+		var popupTitleContent = 'Grouping';
+		var popupTextContent = 'You may group your pending payments into a single payment. Select the elements you want to group.<br><br>Roma ha dei buoni maritozzi.&#10;Sciao, sono Alessandro Borghese.';
+
+		var payAmountDescription = 'Pay amount';
+		var bankTransferTitle = 'Bank Transfer';
+		var descriptionCodeText = 'Description Code';
+		var regenerateCodeText = 'Regenerate';
+		var transferIBANText = 'Transfer to IBAN';
+		var confirmTransferButtonText = 'Confirm';
+
+		const paypalPercentageCut = 2.99;
+		const paypalMinChargeEuro = 0.3;
+
+		var negotiationTitle = "Negotiation";
+		let groupingSelectded = false;
+		var clickLock = false;
+
+		var serverTooLongToRespondTitle = 'Server';
+		var serverTooLongToRespondText = 'Server took too long to respond.';
+		var paypalInfoTitle = "GGG";
+		var paypalInfoContent = "RRR";
+		var listElementsMainView = [];
+        const preFadeListElementOpacity = 0.0;
+
+		dispatchAsyncTask(
+			()=>{
+				if (!localStorage.getItem(transfersListKey)) {
+					// Create a list with 10 entries
+					var list = [];
+					for (var i = 1; i <= transfersListAmount; i++) {
+						list.push("no transfer : " + formatPriceToString(0));
+					}
+					// Convert the list to a JSON string and store it in localStorage
+					localStorage.setItem(transfersListKey, JSON.stringify(list));
+				}
+			},
+			200,
+			0
+		);
+
+		dispatchAsyncTask(() => {
+			executeTutorialChainStep(firstTimeOnAcquisitionsKey, firstToAccountSettingsKey, 0,
+				pickTextByLanguage([
+					'', '', 'Acquisitions', ''
+				]),
+				pickTextByLanguage([
+					'',
+					'',
+					'On this page you manage all the passes that you have acquired and which are still open.<br><br>&apos;open&apos; means that the pass still has to be negotiated with the publisher, for ex. because it is still being paid off, or because more time may be necessary to negotiate.',
+					''
+				]),
+				() => {
+					function showAnotherPopup() {
+						dispatchAsyncTask(() => {
+							createPopup(
+								pickTextByLanguage([
+									'',
+									'',
+									'View',
+									''
+								]),
+								pickTextByLanguage([
+									'',
+									'',
+                                    `As you can see there is an item with the title &apos;${tutorialPassTitle}&apos;. This is the pass you acquired at the beginning of this tutorial.<br><br>Tap on the item to open the outstanding data for this pass.`,
+									''
+								])
+							);
+						}, 2000, 0);
+                        closePopupButton.removeEventListener('click', showAnotherPopup);
+					}
+					closePopupButton.addEventListener('click', showAnotherPopup);
+				}
+			);
+		}, 2000, 0);
+
+		dispatchAsyncTask(() => {
+			try {
+				mainScrollContainer.children[0].children[0].addEventListener('click', () => {
+					executeTutorialChainStep(acquisitionPassCardScrollContainerTutorialKey, firstTimeOnAcquisitionsKey, 2000,
+						pickTextByLanguage([
+							'', '', 'Overview', ''
+						]),
+						pickTextByLanguage([
+							'',
+							'',
+							'Now you see all the details about this pass.<br><br>I will walk you through each point step by step.',
+							''
+						]),
+						() => {
+							function nextScroll() {
+								closePopupButton.removeEventListener('click', nextScroll);
+								dispatchAsyncTask(() => {
+									function updateScroll(value) {
+                                        cardScrollDiv.scrollTo(0, value);
+									}
+                                    new FixedEaseInOutAnimation(updateScroll, cardScrollDiv.scrollTop, 334.0, () => {
+										dispatchAsyncTask(() => {
+                                            createPopup(
+                                                pickTextByLanguage([
+                                                    '', '', 'Negotiation', ''
+                                                ]),
+                                                pickTextByLanguage([
+                                                    '',
+                                                    '',
+                                                    'In here you can write a message for the publisher of this pass. This is the most useful section for the negotiation, as you can let the publisher know exactly how you intend to pay the pass, how much time you might need, or even ask to pay later but to keep using the pass.<br><br>In short you can work out the conditions between eachother.',
+                                                    ''
+                                                ])
+                                            );
+                                            function showTextAreaAnimation() {
+                                                closePopupButton.removeEventListener('click', showTextAreaAnimation);
+                                                dispatchAsyncTask(() => {
+													textContainerDestraDiv.classList.add('textAreaBlinkAnimationStyle');
+													dispatchAsyncTask(() => {
+														createPopup(
+															pickTextByLanguage([
+																'', '', 'Text Area', ''
+															]),
+															pickTextByLanguage([
+																'',
+																'',
+																'This is the area in which you can write (the upper area).<br><br>The lower area on the other hand shows the message that the publisher wrote to you.<br><br>Note that this is not a chat, but rather a status message for the other party to read. The status reamins there as long as you don&apos;t change it again.',
+																''
+															])
+														);
+                                                        textContainerDestraDiv.classList.remove('textAreaBlinkAnimationStyle');
+														function nextScrollToPriceIndicators() {
+															closePopupButton.removeEventListener('click', nextScrollToPriceIndicators);
+															dispatchAsyncTask(() => {
+																new FixedEaseInOutAnimation(updateScroll, parseFloat(cardScrollDiv.scrollTop), 872.0, () => {
+																	dispatchAsyncTask(() => {
+                                                                        createPopup(
+                                                                            pickTextByLanguage([
+                                                                                '', '', '3 indicators', ''
+                                                                            ]),
+                                                                            pickTextByLanguage([
+                                                                                '',
+                                                                                '',
+                                                                                'What do they mean?<br><br>1. original price:<br>this is the initial price the publisher chose to give this pass.<br>This is the price you saw when you acquired the pass for the first time.<br><br>2. settled price:<br>this is the actual price for the pass you and the publisher currently agreed on. This value is never higher than the original price.<br><br>3. paid amount:<br>indicates how much of the settled amount has been paid already.',
+                                                                                ''
+                                                                            ])
+																		);
+																		function nextScrollToSlider() {
+																			closePopupButton.removeEventListener('click', nextScrollToSlider);
+																			dispatchAsyncTask(() => {
+																				new FixedEaseInOutAnimation(updateScroll, parseFloat(cardScrollDiv.scrollTop), 1177.0, () => {
+																					dispatchAsyncTask(() => {
+                                                                                        createPopup(
+                                                                                            pickTextByLanguage([
+                                                                                                '', '', 'Slider', ''
+                                                                                            ]),
+                                                                                            pickTextByLanguage([
+                                                                                                '',
+                                                                                                '',
+                                                                                                'Choose how much of the remaining amount you would like to pay for this pass.<br><br>Slide the slider knob to any position. Don&apos;t worry, no payment will actually happen yet.<br><br>Try it!',
+                                                                                                ''
+                                                                                            ])
+																						);
+																						function configuratePaySliderForTutorial() {
+																							closePopupButton.removeEventListener('click', configuratePaySliderForTutorial);
+																							function showAfterSlideInfoForTouch() {
+																								showAfterSlideInfo();
+																							}
+                                                                                            function showAfterSlideInfoForMouse() {
+                                                                                                showAfterSlideInfo();
+                                                                                            }
+																							function showAfterSlideInfo() {
+																								paySlider.removeEventListener('touchend', showAfterSlideInfoForTouch);
+																								paySlider.removeEventListener('mouseup', showAfterSlideInfoForMouse);
+																								dispatchAsyncTask(() => {
+                                                                                                    createPopup(
+                                                                                                        pickTextByLanguage([
+                                                                                                            '', '', 'Status', ''
+                                                                                                        ]),
+                                                                                                        pickTextByLanguage([
+                                                                                                            '',
+                                                                                                            '',
+                                                                                                            'This last field indicates the status of this pass. There are two possible states<br><br>&#9679; active<br>&#9679; blocked<br><br>&apos;blocked&apos; means that the publisher has disabled your pass. As long as it is blocked, you can&apos;t use it (verification won&apos;t work).<br><br>In such a case, you may look at the message areas above to see why the publisher blocked the pass, talk to them, and see if or when they can unblock it again.',
+                                                                                                            ''
+                                                                                                        ])
+																									);
+																									function showLastMessage() {
+																										closePopupButton.removeEventListener('click', showLastMessage);
+																										dispatchAsyncTask(() => {
+                                                                                                            createPopup(
+                                                                                                                pickTextByLanguage([
+                                                                                                                    '', '', 'Confirm', ''
+                                                                                                                ]),
+                                                                                                                pickTextByLanguage([
+                                                                                                                    '',
+                                                                                                                    '',
+                                                                                                                    'Lastly, after you made all these changes (writing a message and setting the amount to be paid), you need to tap on &apos;confirm&apos;, otherwise everything gets discarded again.',
+                                                                                                                    ''
+                                                                                                                ])
+																											);
+																											function showPaymentsTutorialInfo() {
+                                                                                                                confirmButton.removeEventListener('click', showPaymentsTutorialInfo);
+																												cancelButton.removeEventListener('click', showPaymentsTutorialInfo);
+																												dispatchAsyncTask(() => {
+                                                                                                                    createPopup(
+                                                                                                                        pickTextByLanguage([
+                                                                                                                            '', '', 'Payments', ''
+                                                                                                                        ]),
+                                                                                                                        pickTextByLanguage([
+                                                                                                                            '',
+                                                                                                                            '',
+                                                                                                                            'The last part of this screen is about how to perform actual payments.<br><br>Tap on &apos;open payments&apos; to receive a quick overview of all the options.',
+                                                                                                                            ''
+                                                                                                                        ])
+                                                                                                                    );
+																												}, 2000, 0);
+																											}
+																											confirmButton.addEventListener('click', showPaymentsTutorialInfo);
+																											cancelButton.addEventListener('click', showPaymentsTutorialInfo);
+																										}, 2000, 0);
+																									}
+                                                                                                    closePopupButton.addEventListener('click', showLastMessage);
+																								}, 1000, 0);
+																							}
+																							paySlider.addEventListener('touchend', showAfterSlideInfoForTouch);
+                                                                                            paySlider.addEventListener('mouseup', showAfterSlideInfoForMouse);
+																						}
+                                                                                        closePopupButton.addEventListener('click', configuratePaySliderForTutorial);
+																					}, 1500, 0);
+																				}).run();
+																			}, 1000, 0);
+																		}
+                                                                        closePopupButton.addEventListener('click', nextScrollToSlider);
+																	}, 800, 0);
+																}).run();
+															}, 1000, 0);
+														}
+                                                        closePopupButton.addEventListener('click', nextScrollToPriceIndicators);
+													}, 2000, 0);
+                                                }, 1000, 0);
+                                            }
+                                            closePopupButton.addEventListener('click', showTextAreaAnimation);
+										}, 1000, 0);
+									}).run();
+								}, 700, 0);
+							}
+							closePopupButton.addEventListener('click', nextScroll);
+						}
+					);
+				});
+			} catch (e) { }
+		}, 2000, 0);
+
+		goBackArrow.addEventListener('click', ()=>{
+			let redirect = localStorage.getItem(fromSettingsRedirectKey);
+			if (redirect == redirectYes){
+				localStorage.setItem(fromSettingsRedirectKey, redirectNo);
+				window.history.back();
+			}else{
+				nullifyRedirects();
+				window.location.href = "login_register_4.html";
+			}
+		});
+
+		function calculatePaypalPayment(amount){
+			/*
+			if (amount < paypalMinChargeEuro){
+				return paypalMinChargeEuro;
+			}
+			return amount + amount*paypalPercentageCut/100;
+			*/
+			return amount + Math.max(paypalMinChargeEuro, amount*paypalPercentageCut/100);
+		}
+
+		function showCardPopup(){
+			let cardPopup = document.getElementById('popupPassCardDiv');
+			cardPopup.classList.remove('fadeOutPopupPassCard');
+			cardPopup.classList.add('fadeInPopupPassCard');
+			cardPopup.style.display = "flex";
+		}
+
+		function closeCardPopup(){
+			let cardPopup = document.getElementById('popupPassCardDiv');
+			cardPopup.classList.remove('fadeInPopupPassCard');
+			cardPopup.classList.add('fadeOutPopupPassCard');
+			dispatchAsyncTask(
+				function(){
+					cardPopup.style.display = "none";
+					clickLock = false;
+				}, parseInt(getComputedStyle(root).getPropertyValue('--fadeOutCardDurationMillis')), 0
+			)
+		}
+
+		littleMenuIcon.addEventListener('click', ()=>{
+			if (!clickLock){
+				clickLock = true;
+				try{
+					console.log("KKKKKKKK");
+					let transferList = JSON.parse(localStorage.getItem(transfersListKey));
+					console.log(transferList.toString());
+					transfersListContainer.innerHTML = '';
+					for (var i = 0; i < transferList.length; i++){
+						//console.log("zz78 9");
+						let entry = document.createElement('div');
+						entry.style.color = 'white';// 'var(--color1)';
+						entry.style.width = '75%';
+						entry.style.fontSize = '17px';
+						entry.style.fontFamily = 'Roboto Mono';
+						entry.style.marginBottom = '10px';
+						var numbering_string = String(i + 1);
+						//entry.innerHTML = `${i+1}) ${transferList[i].toString()}`;
+						if (numbering_string.length < 2) {
+                            numbering_string = '&nbsp;' + numbering_string;
+						}
+						entry.innerHTML = `${numbering_string}) ${transferList[i].toString()}`;
+						transfersListContainer.appendChild(entry);
+					}
+				}catch(e){console.log(e.message);}
+				popupTransfersListDiv.classList.remove('fadeOutpopupTransfersList');
+				popupTransfersListDiv.classList.add('fadeInpopupTransfersList');
+				popupTransfersListDiv.style.display = 'flex';
+				if (transfersListFirstTime){
+					dispatchAsyncTask(()=>{
+						//closeTransfersListButton.style.width = (closeTransfersListButton.offsetWidth + 20) + 'px';
+					}, 100, 0);
+					transfersListFirstTime = false;
+				}
+				littleMenuIcon.style.background = 'white';
+                root.style.setProperty('--littleMenuIconFillColor', 'black');
+				dispatchAsyncTask(() => {
+					littleMenuIcon.style.background = 'none';
+                    root.style.setProperty('--littleMenuIconFillColor', 'white');
+				}, 500, 0);
+			}
+		});
+
+		closeTransfersListButton.addEventListener('click', ()=>{
+			closeTransfersListButton.style.background = 'var(--color1)';
+			closeTransfersListButton.style.color = 'black';
+			dispatchAsyncTask(()=>{
+					popupTransfersListDiv.classList.remove('fadeInpopupTransfersList');
+					popupTransfersListDiv.classList.add('fadeOutpopupTransfersList');
+					dispatchAsyncTask(
+						()=>{
+							popupTransfersListDiv.style.display = 'none';
+							closeTransfersListButton.style.background = 'none';
+							closeTransfersListButton.style.color = 'var(--color1)';
+							clickLock = false;
+						},
+						parseInt(getComputedStyle(root).getPropertyValue('--fadeOutTransfersListDurationMillis')),
+						0
+					);
+				},
+				200, 0
+			);
+		});
+
+		const rightCircleOptionActivated = false; // activate or deactivate right option 
+		function configurateMainScrollViewElements(){
+			// here it configurates the circle options 
+			const elements = document.querySelectorAll('.circleOption');
+			elements.forEach(function(element) {
+				if (rightCircleOptionActivated){
+					element.addEventListener('click', function(){
+						if (element.classList.contains('animateSelectIn')){
+							element.classList.remove('animateSelectIn');
+							element.classList.add('animateSelectOut');
+						}else{
+							element.classList.remove('animateSelectOut');
+							element.classList.add('animateSelectIn');
+						}
+						//element.classList.toggle('animateSelect');
+					});
+				}else{
+					element.style.opacity = '0.3';
+				}
+			});
+
+			/*const elements2 = document.querySelectorAll('.circleOption2');
+			elements2.forEach(function(element) {
+				element.addEventListener('click', function(){
+					if (groupingSelectded){
+						if (element.classList.contains('animateSelectIn2')){
+							element.classList.remove('animateSelectIn2');
+							element.classList.add('animateSelectOut2');
+						}else{
+							element.classList.remove('animateSelectOut2');
+							element.classList.add('animateSelectIn2');
+						}
+						//element.classList.toggle('animateSelect');
+					}
+				});
+			});*/
+
+			//var groupButtonTextGroup = 'Group';
+			//var groupButtonTextUngroup = 'Ungroup';
+
+			const elements3 = document.querySelectorAll('.circleOption2Container');
+			const groupingButt = document.getElementById('groupingButt');
+			groupingButt.innerHTML = groupButtonTextGroup;
+			groupingButt.addEventListener('click', function(){
+
+				if (groupingSelectded){
+
+					elements3.forEach(function(element){
+					
+						element.classList.remove('animateGrouping');
+						element.classList.add('animateUngrouping');
+					
+						/*root.style.setProperty('--groupingOptionOpacity', '0.3');*/
+					});
+
+					groupingButt.innerHTML = groupButtonTextGroup;
+					groupingButt.classList.remove('clickGroupAnim');
+					groupingButt.classList.add('clickUngroupAnim');
+					groupingSelectded = false;
+
+					paymentContainerDiv.classList.remove('paymentContainerFadeInStyle');
+					paymentContainerDiv.classList.add('paymentContainerFadeOutStyle');
+					dispatchAsyncTask(
+						() => {
+							paymentContainerDiv.style.display = 'none';
+						},500, 0
+					);
+
+				}else{
+
+					elements3.forEach(function(element){
+					
+						element.classList.remove('animateUngrouping');
+						element.classList.add('animateGrouping');
+					
+						/*root.style.setProperty('--groupingOptionOpacity', '1.0');*/
+					});
+
+					groupingButt.innerHTML = groupButtonTextUngroup;
+					groupingButt.classList.remove('clickUngroupAnim');
+					groupingButt.classList.add('clickGroupAnim');
+					groupingSelectded = true;
+
+					paymentContainerDiv.classList.remove('paymentContainerFadeOutStyle');
+					paymentContainerDiv.classList.add('paymentContainerFadeInStyle');
+					paymentContainerDiv.style.display = 'flex';
+
+				}
+
+				executeTutorialChainStep(firstOpenPaymentsScreenKey, acquisitionPassCardScrollContainerTutorialKey, 3000,
+					pickTextByLanguage([
+						'', '', 'Payments', ''
+					]),
+                    pickTextByLanguage([
+						'',
+						'',
+						'Here you can make the payments for your outstanding passes.<br><br>There are two options to pay:<br>&#9679; Bank transfer<br>&#9679; online payment<br><br>I will briefly explain the two options for better clarity.',
+						''
+					]),
+					() => {
+						function clickOnListOptionTutorial() {
+							closePopupButton.removeEventListener('click', clickOnListOptionTutorial);
+							dispatchAsyncTask(() => {
+                                function updateScroll(value) {
+                                    window.scrollTo(0, value);
+                                }
+								new FixedEaseInOutAnimation(updateScroll, window.scrollY, 0.0, () => {
+									dispatchAsyncTask(() => {
+										let circleOptionList = mainScrollContainer.querySelectorAll('.circleOption2');
+										let firstOption = circleOptionList[0];
+                                        firstOption.classList.add('littleOptionBlinkAnimationStyle');
+										dispatchAsyncTask(() => {
+                                            firstOption.classList.remove('littleOptionBlinkAnimationStyle');
+                                            createPopup(
+                                                pickTextByLanguage([
+                                                    '', '', 'Button', ''
+                                                ]),
+                                                pickTextByLanguage([
+                                                    '',
+                                                    '',
+                                                    'You remember how you chose the price on the slider just now.<br><br>Now, if you actually want to pay the amount you chose, you have to press this little button.<br><br>Don&apos;t worry, nothing will happen yet.<br>Try it.',
+                                                    ''
+                                                ])
+											);
+											function blinkAgain() {
+												closePopupButton.removeEventListener('click', blinkAgain);
+												dispatchAsyncTask(() => {
+													firstOption.classList.add('littleOptionBlinkAnimationStyle');
+													dispatchAsyncTask(() => {
+														firstOption.classList.remove('littleOptionBlinkAnimationStyle');
+														function optionClickTutorialProcedure() {
+                                                            if (firstOption.classList.contains('animateSelectIn2')) {
+																firstOption.removeEventListener('click', optionClickTutorialProcedure);
+																dispatchAsyncTask(() => {
+																	new FixedEaseInOutAnimation(updateScroll, window.scrollY, 288.0, () => {
+																		dispatchAsyncTask(() => {
+                                                                            createPopup(
+                                                                                pickTextByLanguage([
+                                                                                    '', '', 'Amount', ''
+                                                                                ]),
+                                                                                pickTextByLanguage([
+                                                                                    '',
+                                                                                    '',
+                                                                                    'As you can see, now that you selected the option, the corresponding amount is shown under &apos;Pay amount&apos;.<br><br>Right now there is only one pass to be selected. But when you have multiple passes and you select more than one for payment, all the values are added up and the total gets displayed here.',
+                                                                                    ''
+                                                                                ])
+                                                                            );
+																		}, 2500, 0);
+																		function showTransferInfo() {
+																			closePopupButton.removeEventListener('click', showTransferInfo);
+																			dispatchAsyncTask(() => {
+                                                                                createPopup(
+                                                                                    pickTextByLanguage([
+                                                                                        '', '', 'Transfer', ''
+                                                                                    ]),
+                                                                                    pickTextByLanguage([
+                                                                                        '',
+                                                                                        '',
+                                                                                        'To do a bank transfer of the shown amount, you have to perform 3 steps:<br>&#9679; generate payment code<br>&#9679; confirm<br>&#9679; transfer the money using the payment code<br><br>So let&apos;s start with step 1.<br><br>Tap on the button &apos;regenerate&apos;.',
+                                                                                        ''
+                                                                                    ])
+                                                                                );
+																			}, 1000, 0);
+																		}
+                                                                        closePopupButton.addEventListener('click', showTransferInfo);
+																	}).run();
+																}, 1000, 0);
+															}
+														}
+														firstOption.addEventListener('click', optionClickTutorialProcedure);
+													}, 2000, 0);
+												}, 800, 0);
+											}
+											closePopupButton.addEventListener('click', blinkAgain);
+										}, 2000, 0);
+									}, 500, 0);
+								}).run();
+							}, 1500, 0);
+						}
+						closePopupButton.addEventListener('click', clickOnListOptionTutorial);
+					}
+				);
+			});
+
+			const groupingInfoButton = document.getElementById('groupingInfoButton');
+			groupingInfoButton.addEventListener('click', function(){
+				document.getElementById('popupTitle').innerHTML = popupTitleContent;
+				document.getElementById('popupText').innerHTML = popupTextContent;
+				showPopupWindow();
+			});
+
+			const paypalInfoButton = document.getElementById('paypalInfoButton');
+			paypalInfoButton.addEventListener('click', function(){
+				document.getElementById('popupTitle').innerHTML = paypalInfoTitle;
+				document.getElementById('popupText').innerHTML = paypalInfoContent;
+				showPopupWindow();
+			});
+		}
+
+		miniButtonContainer.addEventListener('click', function(){
+			miniButtonContainer.style.background = 'white';
+			document.documentElement.style.setProperty('--miniButtonColor', 'black');
+			dispatchAsyncTask(
+				() => {
+					miniButtonContainer.style.background = 'black';
+					document.documentElement.style.setProperty('--miniButtonColor', 'white');
+				}, 200, 0
+			);
+			generateTransactionCode();
+		});
+
+		payAmountAmountDiv.innerHTML = formatPriceToString(bankTransferAmount);
+		payAmountPaypalAmountDiv.innerHTML = formatPriceToString(calculatePaypalPayment(bankTransferAmount));
+
+		const popupContentElement = document.querySelector('.popup-content');
+
+		function showPopupWindow(){
+			popupContentElement.classList.remove('popup-content-fadeout');
+			myPopup.classList.add("show");
+            popupScrollContainerDiv.scrollTop = 0;
+			popupContentElement.classList.toggle('animate');
+		}
+
+        function createPopup(title, content) {
+            document.getElementById('popupTitle').innerHTML = title;
+            document.getElementById('popupText').innerHTML = content;
+            showPopupWindow();
+        }
+
+		function closePopupWindow(){
+			dispatchAsyncTask(
+				()=>{
+					myPopup.classList.remove("show");
+				},
+				parseInt(getComputedStyle(root).getPropertyValue('--popupAnimationDurationMillis')), 
+				0
+			);
+			dispatchAsyncTask(
+				()=>{
+					myPopup.classList.add('showFadeOutStyle');
+					dispatchAsyncTask(()=>{myPopup.classList.remove('showFadeOutStyle');}, 300, 0);
+				},
+				200, 
+				0
+			);
+			popupContentElement.classList.add('popup-content-fadeout');
+			popupContentElement.classList.toggle('animate');
+		}
+
+		closePopup.addEventListener("click", function () {
+			closePopupWindow();
+		});
+		window.addEventListener("click", function (event) {
+			if (event.target == myPopup) {
+				closePopupWindow();
+			}
+		});
+
+		/*const storedValue = localStorage.getItem('myKey');
+		console.log("Retreived value of myKey:");
+        console.log(storedValue);*/
+
+		const langItaliano = '1';
+		const langDeutsch = '2';
+		const langEnglish = '3';
+		const languagePreferenceKey = 'languageMPSite';
+		var currentLanguage = localStorage.getItem(languagePreferenceKey);
+
+		function setLanguage(language){
+
+			let titleElement = document.getElementById('pageTitle');
+			let groupingButton = document.getElementById('groupingButt');
+			let payButton = document.getElementById('payButton');
+			let popupTitle = document.getElementById('popupTitle');
+			let popupText = document.getElementById('popupText');
+
+			if (language == langItaliano){
+				titleElement.innerHTML = 'Aquisti';
+				payButton.innerHTML = 'Pagare';
+				popupTitleContent = 'Gruppamento';
+				groupButtonTextGroup = 'apri pagamenti';
+				groupButtonTextUngroup = 'chiudi pagamenti';
+				popupTextContent = 'Puoi gruppare diversi pagamenti in un unico pagamento. Scegli gl&apos;elementi da gruppare.<br><br>Per scegliere un elemento dalla lista premi il pulsante circolare alla sinistra. Apri area di pagamenti prima.'; //Roma ha dei buoni maritozzi.&#10;Sciao, sono Alessandro Borghese.';
+				document.title = 'Acquisti';
+				negotiationTitle = 'Negoziato';
+				settledPriceDescription = 'prezzo negoziato';
+				originalPriceDescription = 'prezzo iniziale';
+				paidPriceDescription = 'pagato';
+				remainingDescription = "pagare restante";
+				blockStateDescription = 'stato';
+				blockStateBlocked = 'bloccato';
+				blockStatePreReqBlocked = 'bloccato (PR)';
+				blockStateActive = 'attivo';
+				confirmButtondescription = 'conferma';
+				cancelButtonDescription = 'torna';
+				serverTooLongToRespondTitle = 'Servitore';
+				serverTooLongToRespondText = 'Il servitore impiegha troppo tempo per rispondere.<br><br>Perfavore riprovaci.';
+				payAmountDescription = 'Pagare';
+				bankTransferTitle = 'Bonifico';
+				descriptionCodeText = 'codice identificatorio';
+				regenerateCodeText = 'rigenera';
+				transferIBANText = 'IBAN beneficiario';
+				confirmTransferButtonText = 'conferma';
+				closeTransfersListButton.innerHTML = 'chiudi';
+				transfersListContainerTitle.innerHTML = 'Ultimi Bonifici';
+				paypalInfoTitle = "Paypal";
+				paypalInfoContent = "Il prezzo con Paypal &eacute; al minimo 0,30 EUR. In oltre Paypal richiede un 2,99% in pi&uacute; del prezo originale.<br><br>Questo &eacute; il motivo per il prezzo elevato.";
+				orSeparatorDiv.innerHTML = "o";
+			}else if (language == langDeutsch){
+				titleElement.innerHTML = 'Erwerbe';
+				payButton.innerHTML = 'Bezahlen';
+				popupTitleContent = 'Gruppierung';
+				groupButtonTextGroup = 'Menu &ouml;ffnen';
+				groupButtonTextUngroup = 'Menu schlie&szlig;en';
+				popupTextContent = 'Du kannst mehrere einzelne ausstehende Bezahlungen in einer einzigen Bezahlung zusammenfassen.<br><br>W&auml;hle die Elemente die zu einer Gruppe geh&ouml;ren sollen, indem du den linken Kreis antippst. &Ouml;ffne daf&uuml;r erst das Menu.';
+				document.title = 'Erworbene Paesse';
+				negotiationTitle = 'Verhandlung';
+				originalPriceDescription = 'urspr&uuml;nglich';
+				settledPriceDescription = 'aktueller Preis';
+				paidPriceDescription = 'bezahlt';
+				remainingDescription = "zahlen verbleibend";
+				blockStateDescription = 'Status';
+				blockStateBlocked = 'blockiert';
+				blockStatePreReqBlocked = 'blockiert (PR)';
+				blockStateActive = 'aktiv';
+				confirmButtondescription = 'best&auml;tigen';
+				cancelButtonDescription = 'zur&uuml;ck';
+				serverTooLongToRespondTitle = 'Server';
+				serverTooLongToRespondText = 'Der Server braucht zu lange zum Antworten.<br><br>Bitte probiers nochmal.';
+				payAmountDescription = 'Betrag';
+				bankTransferTitle = '&Uuml;berweisung';
+				descriptionCodeText = 'Verwendungszweck';
+				regenerateCodeText = 'regenerieren';
+				transferIBANText = 'Empf&auml;nger IBAN';
+				confirmTransferButtonText = 'best&auml;tigen';
+				closeTransfersListButton.innerHTML = 'schlie&szlig;en';
+				transfersListContainerTitle.innerHTML = 'Letzte &Uuml;berweisungen';
+				paypalInfoTitle = "Paypal";
+				paypalInfoContent = "Der Mindestpreis bei Paypal btr&auml;gt 0,30 EUR. Des Weiteren erhebt Paypal 2,99% auf den Originalpreis.";
+				orSeparatorDiv.innerHTML = "oder";
+			}else if (language == langEnglish){
+				titleElement.innerHTML = 'Acquisitions';
+				payButton.innerHTML = 'Pay';
+				popupTitleContent = 'Grouping';
+				groupButtonTextGroup = 'open payments';
+				groupButtonTextUngroup = 'close payments';
+				popupTextContent = 'You may group your pending payments into a single payment.<br><br>Select the elements you want to group by tapping on the left circle. But open payments menu first.';
+				document.title = 'Acquisitions';
+				negotiationTitle = 'Negotiation';
+				settledPriceDescription = 'Settled price';
+				originalPriceDescription = 'Original price';
+				paidPriceDescription = 'Paid amount';
+				remainingDescription = "Pay remaining";
+				blockStateDescription = 'State';
+				blockStateBlocked = 'blocked';
+				blockStatePreReqBlocked = 'blocked (PR)';
+				blockStateActive = 'active';
+				confirmButtondescription = 'confirm';
+				cancelButtonDescription = 'cancel';
+				serverTooLongToRespondTitle = 'Server';
+				serverTooLongToRespondText = 'The server took too long to respond.<br><br>Please try again.';
+				payAmountDescription = 'Pay amount';
+				bankTransferTitle = 'Bank Transfer';
+				descriptionCodeText = 'Description Code';
+				regenerateCodeText = 'Regenerate';
+				transferIBANText = 'Transfer to IBAN';
+				confirmTransferButtonText = 'Confirm';
+				closeTransfersListButton.innerHTML = 'close';
+				transfersListContainerTitle.innerHTML = 'Last Transfers';
+				paypalInfoTitle = "Paypal";
+				paypalInfoContent = "Paypal asks a minimum payment of 0,30EUR. Moreover Paypal asks for an additional 2,99% of the original price.";
+				orSeparatorDiv.innerHTML = "or";
+			}else{
+				titleElement.innerHTML = 'Acquisitions';
+				payButton.innerHTML = 'Pay';
+				popupTitleContent = 'Grouping';
+				groupButtonTextGroup = 'open payments';
+				groupButtonTextUngroup = 'close payments';
+				popupTextContent = 'You may group your pending payments into a single payment.<br><br>Select the elements you want to group by tapping on the left circle. But open payments menu first.';
+				document.title = 'Acquisitions';
+				negotiationTitle = 'Negotiation';
+				settledPriceDescription = 'Settled Price';
+				originalPriceDescription = 'Original Price';
+				paidPriceDescription = 'Paid Amount';
+				remainingDescription = "Pay remaining";
+				blockStateDescription = 'State';
+				blockStateBlocked = 'blocked';
+				blockStatePreReqBlocked = 'blocked (PR)';
+				blockStateActive = 'active';
+				confirmButtondescription = 'confirm';
+				cancelButtonDescription = 'cancel';
+				serverTooLongToRespondTitle = 'Server';
+				serverTooLongToRespondText = 'The server took too long to respond.<br><br>Please try again.';
+				payAmountDescription = 'Pay amount';
+				bankTransferTitle = 'Bank Transfer';
+				descriptionCodeText = 'Description Code';
+				regenerateCodeText = 'Regenerate';
+				transferIBANText = 'Transfer to IBAN';
+				confirmTransferButtonText = 'Confirm';
+				closeTransfersListButton.innerHTML = 'close';
+				transfersListContainerTitle.innerHTML = 'Last Transfers';
+				paypalInfoTitle = "Paypal";
+				paypalInfoContent = "Paypal asks a minimum payment of 0,30EUR. Moreover Paypal asks for an additional 2,99% of the original price.";
+				orSeparatorDiv.innerHTML = "or";
+			}
+		}
+
+		setLanguage(currentLanguage);
+
+		dispatchAsyncTask(
+			()=>{
+				payAmountDescriptionDiv.innerHTML = payAmountDescription;
+				payPaypalAmountDescriptionDiv.innerHTML = payAmountDescription;
+				bankTransferTitleDiv.innerHTML = bankTransferTitle;
+				descriptionCodeTextDiv.innerHTML = descriptionCodeText;
+				regenerateCodeTextDiv.innerHTML = regenerateCodeText;
+				transferIBANTextDiv.innerHTML = transferIBANText;
+				confirmTransferButton.innerHTML = confirmTransferButtonText;
+			}, 200, 0
+		);
+
+		function adaptButtonDimesnsions(){
+			try{
+				//console.log(`offset width = ${closeTransfersListButton.offsetWidth}`);
+				//closeTransfersListButton.style.width = (closeTransfersListButton.offsetWidth + 20) + 'px';
+			}catch(e){}
+		}
+
+		dispatchAsyncTask(function(){
+			adaptButtonDimesnsions();
+		}, 1000, 0);
+
+		function formatPriceToString(floatValue){
+			var stringValue = floatValue.toString();
+			const charArray = stringValue.split('');
+			var index = 0;
+			var array1 = [];
+			var array2 = [];
+			var string1 = "";
+			var string2 = "";
+			var array1Complete = false;
+			while (index < charArray.length){
+				let character = charArray[index];
+				if (array1Complete){
+					array2.push(charArray[index])
+				}
+				if (character === '.'){
+					array1Complete = true
+				}
+				if (!array1Complete){
+					array1.push(charArray[index])
+				}
+				index++;
+			}
+			string1 = array1.join('');
+			if (array2.length == 0){
+				string2 = ',0';
+			}else if (array2.length == 1){
+				if (array2[0] === '0'){
+					string2 = ',0';
+				}else{
+					string2 = ',' + array2[0] + '0';
+				}
+			}else{
+				var trimmedArray2 = [];
+				trimmedArray2.push(array2[0]);
+				trimmedArray2.push(array2[1]);
+				t1 = trimmedArray2[0];
+				t2 = trimmedArray2[1];
+        
+				if (t1 === '0' && t2 === '0'){
+					string2 = ',0';
+				}else if (t1 === '0'){
+					string2 = ',' + t2;
+				}else{
+					string2 = ',' + trimmedArray2.join('');
+				}
+			}
+    
+			finalString = string1 + string2 + '&#8364;';
+			/*if (floatValue < 0.01){
+				return finalString = for_free_text;
+			}*/
+			return finalString;
+		}
+
+		function addOutstandingDataToMainScrollView(pass_entry){
+			let entry_index = outstanding_passes_list.length;
+			outstanding_passes_list.push(pass_entry);
+			try{
+				pass_entry.payment_configuration.grouping_status;
+			}catch(e){
+				pass_entry.payment_configuration = {
+					going_to_pay_amount: 0.0,
+                    grouping_status: false,
+                    checklist_status: false
+				};
+			}
+			if (pass_entry.payment_configuration.grouping_status){
+				bankTransferAmount = bankTransferAmount + pass_entry.payment_configuration.going_to_pay_amount;
+				payAmountAmountDiv.innerHTML = formatPriceToString(bankTransferAmount);
+				payAmountPaypalAmountDiv.innerHTML = formatPriceToString(calculatePaypalPayment(bankTransferAmount));
+			}
+
+			// Create the main div with class "itemDesign"
+			let itemDesignDiv = document.createElement("div");
+			itemDesignDiv.classList.add("itemDesign");
+
+			// Create the div with class "textSubContainer" and add text content
+			let textSubContainerDiv = document.createElement("div");
+			textSubContainerDiv.classList.add("textSubContainer");
+			textSubContainerDiv.textContent = pass_entry.title;
+
+			// Create the div with class "outerContainerCircles"
+			let outerContainerCirclesDiv = document.createElement("div");
+			outerContainerCirclesDiv.classList.add("outerContainerCircles");
+
+			// Create the div with class "innerContainerCircles"
+			let innerContainerCirclesDiv = document.createElement("div");
+			innerContainerCirclesDiv.classList.add("innerContainerCircles");
+
+			// Create the div with class "circleOption"
+			let circleOptionDiv = document.createElement("div");
+			circleOptionDiv.classList.add("circleOption");
+			circleOptionDiv.style.right = "calc(calc(var(--kleinerDurchmesser) - var(--optionDurchmesser)) / 2)";
+
+			// Create the div with class "circleOption2Container"
+			let circleOption2ContainerDiv = document.createElement("div");
+			circleOption2ContainerDiv.classList.add("circleOption2Container");
+			circleOption2ContainerDiv.style.right = "var(--kleinerDurchmesser)";
+
+			// Create the div with class "circleOption2"
+			let circleOption2Div = document.createElement("div");
+			circleOption2Div.classList.add("circleOption2");
+			if (pass_entry.payment_configuration.grouping_status){
+				circleOption2Div.classList.add('animateSelectIn2');
+			}
+			circleOption2Div.addEventListener('click', function(){
+				if (groupingSelectded){
+					if (circleOption2Div.classList.contains('animateSelectIn2')){
+						circleOption2Div.classList.remove('animateSelectIn2');
+						circleOption2Div.classList.add('animateSelectOut2');
+						// subtract price to pay amount 
+						try{
+							let pg = pass_entry.payment_configuration;
+							bankTransferAmount = Math.max(bankTransferAmount - pg.going_to_pay_amount, 0.0);
+							payAmountAmountDiv.innerHTML = formatPriceToString(bankTransferAmount);
+							payAmountPaypalAmountDiv.innerHTML = formatPriceToString(calculatePaypalPayment(bankTransferAmount));
+							pg.grouping_status = false;
+						}catch(e){}
+					}else{
+						circleOption2Div.classList.remove('animateSelectOut2');
+						circleOption2Div.classList.add('animateSelectIn2');
+						// add price to pay amount 
+						try{
+							let pg = pass_entry.payment_configuration;
+							bankTransferAmount = bankTransferAmount + pg.going_to_pay_amount;
+							payAmountAmountDiv.innerHTML = formatPriceToString(bankTransferAmount);
+							payAmountPaypalAmountDiv.innerHTML = formatPriceToString(calculatePaypalPayment(bankTransferAmount));
+							pg.grouping_status = true;
+						}catch(e){}
+					}
+				}
+			});
+
+			// Append the circleOption2Div to the circleOption2ContainerDiv
+			circleOption2ContainerDiv.appendChild(circleOption2Div);
+
+			// Append the circleOptionDiv and circleOption2ContainerDiv to the innerContainerCirclesDiv
+			innerContainerCirclesDiv.appendChild(circleOptionDiv);
+			innerContainerCirclesDiv.appendChild(circleOption2ContainerDiv);
+
+			// Append the innerContainerCirclesDiv to the outerContainerCirclesDiv
+			outerContainerCirclesDiv.appendChild(innerContainerCirclesDiv);
+
+			// Append all divs to the main div
+			itemDesignDiv.appendChild(textSubContainerDiv);
+			itemDesignDiv.appendChild(outerContainerCirclesDiv);
+
+			textSubContainerDiv.addEventListener('click', function(){
+				if (!clickLock){
+					clickLock = true;
+					imageContainerImage.src = pass_entry.image;
+					imageContainerImage.onload = function(){
+						try{
+							localScaleFactor = circleImageContainer.offsetWidth / parseFloat(getComputedStyle(root).getPropertyValue('--imageDimensionReferenceInPixelUnits'));
+							scaleFactorTotal = localScaleFactor * parseFloat(pass_entry.img_settings.scale);
+							imageContainerImage.style.width = `${parseFloat(imageContainerImage.naturalWidth)*scaleFactorTotal}px`;
+							imageContainerImage.style.height = `${parseFloat(imageContainerImage.naturalHeight)*scaleFactorTotal}px`;
+							imageContainerImage.style.left = `${parseFloat(String(pass_entry.img_settings.translate_x).replace('px', '')) * localScaleFactor}px`;
+							imageContainerImage.style.top = `${parseFloat(String(pass_entry.img_settings.translate_y).replace('px', '')) * localScaleFactor}px`;
+						}catch(e){
+							console.log(`Dimension conversion failed. ${e}`);
+						}
+					}
+
+					try{
+						dispatchAsyncTask(function(){cardScrollDiv.scrollTop = 0;}, 30, 0);
+
+						cardTitleDiv.innerHTML = `${pass_entry.title}`;
+						negotiationTitleDiv.innerHTML = negotiationTitle;
+						textAreaDestra.value = pass_entry.outstanding_data.negotiation.message_instance_owner;
+						textAreaSinistra.value = pass_entry.outstanding_data.negotiation.message_source_owner;
+						originalPriceDescriptionDiv.innerHTML = originalPriceDescription;
+						originalPriceAmountDiv.innerHTML = formatPriceToString(pass_entry.price);
+						settledPriceDescriptionDiv.innerHTML = settledPriceDescription;
+						settledPriceAmountDiv.innerHTML = formatPriceToString(pass_entry.outstanding_data.settled_price);
+						paidPriceDescriptionDiv.innerHTML = paidPriceDescription;
+						paidPriceAmountDiv.innerHTML = formatPriceToString(pass_entry.outstanding_data.paid_price_amount) + ' / ' + formatPriceToString(pass_entry.outstanding_data.settled_price);
+						remainingDescriptionDiv.innerHTML = remainingDescription;
+
+						paySlider.min = '0';
+						let sliderMaxNumeric = 100*(pass_entry.outstanding_data.settled_price - pass_entry.outstanding_data.paid_price_amount)
+						paySlider.max = String(sliderMaxNumeric);
+						try{
+							paySlider.value = Math.min(sliderMaxNumeric, parseInt(pass_entry.payment_configuration.going_to_pay_amount * 100)).toString();
+						}catch(e){
+							paySlider.value = '0';
+						}
+						payRemainingAmountDiv.innerHTML = formatPriceToString(parseFloat(paySlider.value)/100);
+
+						minRangeAmount.innerHTML = formatPriceToString(0.0); // '0,0'
+						maxRangeAmount.innerHTML = formatPriceToString(pass_entry.outstanding_data.settled_price - pass_entry.outstanding_data.paid_price_amount); // String(pass_entry.outstanding_data.settled_price - pass_entry.outstanding_data.paid_price_amount);
+						paySlider.addEventListener('input', function(){
+							payRemainingAmountDiv.innerHTML = formatPriceToString(parseFloat(paySlider.value)/100);
+						});
+
+						blockStateDiv.innerHTML = blockStateDescription;
+						if (pass_entry.source_block){
+							blockStateValueDiv.innerHTML = blockStateBlocked;
+							blockStateValueDiv.classList.add('blockedStateAnimate');
+						}else if(pass_entry.pre_requisite_block){
+							blockStateValueDiv.innerHTML = blockStatePreReqBlocked;
+							blockStateValueDiv.classList.add('blockedStateAnimate');
+						}else{
+							blockStateValueDiv.innerHTML = blockStateActive;
+							blockStateValueDiv.classList.remove('blockedStateAnimate');
+						}
+
+						itemDesignDiv.style.background = 'var(--color1)';
+						textSubContainerDiv.style.background = 'linear-gradient(to right, black var(--subContainerTextFadePoint), transparent 101%)';
+						textSubContainerDiv.style.backgroundClip = 'text';
+						textSubContainerDiv.style.webkitBackgroundClip = 'text';
+
+						let confirmButtonProcedure = function(){
+							confirmButton.style.background = 'var(--color1)';
+							confirmButton.style.color = 'black';
+
+							newPayAmountValue = parseFloat(paySlider.value) / 100;
+							if (circleOption2Div.classList.contains('animateSelectIn2')){
+								bankTransferAmount = Math.max(bankTransferAmount - pass_entry.payment_configuration.going_to_pay_amount, 0.0) + newPayAmountValue;
+								payAmountAmountDiv.innerHTML = formatPriceToString(bankTransferAmount);
+								payAmountPaypalAmountDiv.innerHTML = formatPriceToString(calculatePaypalPayment(bankTransferAmount));
+							}
+							pass_entry.payment_configuration.going_to_pay_amount = newPayAmountValue;
+							pass_entry.outstanding_data.negotiation.message_instance_owner = textAreaDestra.value;
+							orderUpdateInstancePassData(pass_entry);
+							closeCardProcedure();
+						}
+
+						let closeCardXProcedure = function(){
+							closeCardProcedure();
+							closeCardX.style.background = 'var(--color1)';
+							svgXsign.setAttribute('fill', 'black');
+							dispatchAsyncTask(function(){
+								closeCardX.style.background = 'black';
+								svgXsign.setAttribute('fill', 'var(--color1)');
+							}, 200, 0);
+						}
+
+						function closeCardProcedure(){
+
+							// remove all locally set eventListeners 
+							try{
+								confirmButton.removeEventListener("click", confirmButtonProcedure);
+								closeCardX.removeEventListener("click", closeCardXProcedure);
+								console.log("Event Listeners removed.");
+							}catch(e){}
+
+							closeCardPopup();
+							itemDesignDiv.style.background = 'none';
+							textSubContainerDiv.style.background = 'linear-gradient(to right, var(--color1) var(--subContainerTextFadePoint), transparent 101%)';
+							textSubContainerDiv.style.backgroundClip = 'text';
+							textSubContainerDiv.style.webkitBackgroundClip = 'text';
+						}
+
+						confirmButton.innerHTML = confirmButtondescription;
+						confirmButton.style.background = 'none';
+						confirmButton.style.color = 'var(--color1)';
+						confirmButton.addEventListener('click', confirmButtonProcedure);
+
+						cancelButton.innerHTML = cancelButtonDescription;
+						cancelButton.style.background = 'var(--color1)';
+						cancelButton.style.color = 'black';
+						cancelButton.addEventListener('click', function(){
+							cancelButton.style.background = 'none';
+							cancelButton.style.color = 'var(--color1)';
+							closeCardProcedure();
+						});
+
+						confirmButton.style.width = 'auto';
+						cancelButton.style.width = 'auto';
+
+						dispatchAsyncTask(function(){
+							confirmButton.style.width = (confirmButton.offsetWidth + 20) + 'px';
+							cancelButton.style.width = (cancelButton.offsetWidth + 20) + 'px';
+						}, 100, 0);
+
+						closeCardX.addEventListener('click', closeCardXProcedure);
+
+						showCardPopup();
+					}catch(e){
+						console.log(`Setting outstanding information for card failed. ${e}`);
+					}
+				}
+			});
+
+			// Append the main div to the scroll div
+			// mainScrollContainer.appendChild(itemDesignDiv);
+			return itemDesignDiv;
+		}
+
+		function fillMainScrollContainer() {
+			for (var i = 0; i < listElementsMainView.length; i++) {
+                listElementsMainView[i].style.opacity = String(preFadeListElementOpacity);
+                mainScrollContainer.appendChild(listElementsMainView[i]);
+            }
+		}
+
+        function mainScrollContainerFadeIn() {
+            let listElements = mainScrollContainer.children;
+            var preAddWaitMillis = 0;
+            let preWaitIncrement = 50;
+            dispatchAsyncTask(() => {
+                for (var i = 0; i < listElements.length; i++) {
+                    let element = listElements[i];
+
+                    function updateOpacity(value) {
+                        element.style.opacity = String(value);
+                    }
+
+                    preAddWaitMillis += preWaitIncrement;
+                    dispatchAsyncTask(() => {
+                        executeContinuousAction(updateOpacity, true, 0.0, 1.0, 300, () => { });
+                    }, preAddWaitMillis, 0)
+                }
+            }, 0, 0);
+        }
+
+		confirmTransferButton.addEventListener('click', function(){
+			// create transfer entry for server first, and wait for response
+			try{
+				confirmTransferButton.classList.add('itemDesign4ClickAnimationStyle');
+				dispatchAsyncTask(() => {confirmTransferButton.classList.remove('itemDesign4ClickAnimationStyle');}, 400, 0);
+			}catch(e){console.log("EEEEEEEERRRR"); console.log(e.toString());}
+			orderSetTransaction();
+			//orderUpdateMultipleInstancePassesData();
+		});
+
+		// socket communication
+		establishSocketConnection();
+
+		function requestOutstandingData(){
+			// maybe I should only send when the user is logged in .. so check for login state first. And if not logged in, show popup. 
+
+			let current_dialog_number = generateRandomDialogNumber();
+
+			on_message_receive = function(data){
+				try{
+					dict_object = JSON.parse(data);
+					console.log(String(JSON.stringify(dict_object)));
+					if (dict_object.dialog_number == current_dialog_number + 1){
+						let outstanding_passes = dict_object.pass_data;
+						for (var i = 0; i < outstanding_passes.length; i++){
+							let pass_entry = outstanding_passes[i];
+							let listElement = addOutstandingDataToMainScrollView(pass_entry);
+
+							/*{
+							  "pass_id": "15596229601",
+							  "owner": "9378520235",
+							  "ga": false,
+							  "va": true,
+							  "source_pass": "58043213946",
+							  "source_block": false,
+							  "pre_requisite_block": false,
+							  "outstanding_data": {
+								"settled_price": 4.37,
+								"paid_price_amount": 0,
+								"acquisition_state": false,
+								"negotiation": {
+								  "message_source_update": false,
+								  "message_source_owner": "",
+								  "message_owner_update": false,
+								  "message_instance_owner": ""
+								}
+							  },
+							  "title": "Pizza alla Diavola 2",
+							  "image": "58043213946.png",
+							  "img_settings": {
+								"scale": 0.1484763888888889,
+								"translate_x": "-110.027px",
+								"translate_y": "-94.3525px"
+							  }
+							}*/
+							listElementsMainView.push(listElement);
+
+						}
+						// the following call has to be done in a specific sequence .. when the elements actually exist 
+						fillMainScrollContainer();
+						configurateMainScrollViewElements();
+						mainScrollContainerFadeIn();
+					}else{
+						console.log("Received wrong dialog number.");
+					}
+				}catch(e){
+					console.log("Qualcosa durante richiesta della lista � andato male.");
+					console.error(e.message);
+				}
+			};
+
+			socket_send_message(
+				{
+		  			credentials: { 
+		  				username: memorizedUserName,
+						password: memorizedUserPassword
+		  			},
+					list_instance_outstandings: {},
+					dialog_number: current_dialog_number
+				}
+			);
+		};
+
+		function orderUpdateInstancePassData(pass_entry){
+
+			let current_dialog_number = generateRandomDialogNumber();
+
+			on_message_receive = function(data){}; // muss ein on_message_receive haben, selbst wenn es leer ist,.. weil es immer ausgel�st wird wenn eine response zur�ckgeschickt wird 
+
+			socket_send_message(
+				{
+		  			credentials: { 
+		  				username: memorizedUserName,
+						password: memorizedUserPassword
+		  			},
+					update_instance_pass: {
+						pass_id: pass_entry.pass_id,
+						payment_configuration: pass_entry.payment_configuration,
+						negotiation: {
+							message_instance_owner: pass_entry.outstanding_data.negotiation.message_instance_owner
+						}
+					},
+					dialog_number: current_dialog_number
+				}
+			);
+		};
+
+		function orderUpdateMultipleInstancePassesData(){
+
+			let current_dialog_number = generateRandomDialogNumber();
+			console.log('ewewew 7788');
+			console.log(JSON.stringify(outstanding_passes_list));
+
+			on_message_receive = function(data){};
+
+			socket_send_message(
+				{
+		  			credentials: { 
+		  				username: memorizedUserName,
+						password: memorizedUserPassword
+		  			},
+					update_multiple_instance_passes: outstanding_passes_list,
+					dialog_number: current_dialog_number
+				}
+			);
+		};
+
+		function generateTransactionCode(){
+
+			let current_dialog_number = generateRandomDialogNumber();
+
+			on_message_receive = function(data){
+				try{
+					dict_object = JSON.parse(data);
+					if (dict_object.dialog_number == current_dialog_number + 1){
+						console.log("Received response for code generation:\n" + JSON.stringify(dict_object));
+						codeDescriptionContent = dict_object.transaction_code;
+						codeDescriptionDiv.innerHTML = codeDescriptionContent;
+						executeTutorialChainStep(firstTutorialGenerateCodeKey, firstOpenPaymentsScreenKey, 2000,
+							pickTextByLanguage([
+                            '', '', 'Confirm', ''
+							]),
+                            pickTextByLanguage([
+                                '',
+                                '',
+                                'Step 2:<br>After you generated the code, you need to tap &apos;confirm&apos;.<br><br>This won&apos;t transfer the money, but it is an important step, because you are letting the server know, that a transfer is about to arrive.<br><br>Tap!',
+                                ''
+                            ]), () => { });
+					}else{
+						console.log("Received wrong dialog number.");
+					}
+				}catch(e){}
+			};
+
+			socket_send_message(
+				{
+		  			credentials: { 
+		  				username: memorizedUserName,
+						password: memorizedUserPassword
+		  			},
+					generate_transaction_code: {},
+					dialog_number: current_dialog_number
+				}
+			);
+		};
+
+		function orderSetTransaction(){
+
+			let current_dialog_number = generateRandomDialogNumber();
+			let transfer_data = []
+			var totalAmount = 0.0;
+			for (var i = 0; i < outstanding_passes_list.length; i++){
+				entry = outstanding_passes_list[i]
+				if (entry.payment_configuration.grouping_status){
+					transfer_data.push(
+						{
+							pass_id: entry.pass_id,
+							going_to_pay_amount: entry.payment_configuration.going_to_pay_amount
+						}
+					);
+					totalAmount += entry.payment_configuration.going_to_pay_amount;
+				}
+			}
+			console.log(`code description: ${codeDescriptionContent}`);
+
+			on_message_receive = function(data){
+				try{
+					dict_object = JSON.parse(data);
+					if (dict_object.dialog_number == current_dialog_number + 1){
+						console.log("Received transaction response:\n" + JSON.stringify(dict_object));
+						if (dict_object.status == true) {
+							executeTutorialChainStepWithDefault(firstTutorialTransferConfirmKey, firstTutorialGenerateCodeKey, 1000,
+                                pickTextByLanguage([
+                                    '', '', 'Make Transfer', ''
+                                ]),
+                                pickTextByLanguage([
+                                    '',
+                                    '',
+                                    'Very good, now you have informed the server about your transfer.<br><br>Step 3 is one you have to do yourself, which is:<br>you have to enter your online banking account and transfer the amount.<br><br>You have to transfer using the data shown here in the payment menu:<br><br>&#9679; IBAN<br>&#9679; the code you just generated<br><br>You have to include this code in your transfer, otherwise MemberPass won&apos;t be able to attribute the transfer to you, and you will receive back the money.',
+                                    ''
+                                ]),
+								() => {
+									function afterTransferInfo() {
+										closePopupButton.removeEventListener('click', afterTransferInfo);
+										dispatchAsyncTask(() => {
+											createPopup(
+                                                pickTextByLanguage([
+                                                    '', '', 'Processor', ''
+                                                ]),
+                                                pickTextByLanguage([
+                                                    '',
+                                                    '',
+                                                    'As you might have noticed, making a bank transfer is a little tedious.<br><br>You have to do all the things here, and then you STILL have to transfer the money yourself.<br><br>Although this is the less costly option, you can also pay via a payment processor (right now only Paypal).<br><br>The payment is immediate, but a percentage is added because of the processor&apos;s services.<br><br>Just scroll a little further down, in case you haven&apos;t seen it yet.',
+                                                    ''
+                                                ])
+											);
+											function endPaymentTutorialInfo() {
+												closePopupButton.removeEventListener('click', endPaymentTutorialInfo);
+												dispatchAsyncTask(() => {
+                                                    createPopup(
+                                                        pickTextByLanguage([
+                                                            '', '', 'Finished', ''
+                                                        ]),
+                                                        pickTextByLanguage([
+                                                            '',
+                                                            '',
+                                                            'This is it for payments. I will now take you back.',
+                                                            ''
+                                                        ])
+													);
+													function goBackToPreviousPage() {
+														closePopupButton.removeEventListener('click', goBackToPreviousPage);
+														dispatchAsyncTask(() => {
+                                                            nullifyRedirects();
+                                                            window.location.href = "login_register_4.html";
+														}, 2000, 0);
+													}
+                                                    closePopupButton.addEventListener('click', goBackToPreviousPage);
+												}, 2000, 0);
+											}
+                                            closePopupButton.addEventListener('click', endPaymentTutorialInfo);
+										}, 2000, 0);
+									}
+									closePopupButton.addEventListener('click', afterTransferInfo);
+								},
+								() => {
+                                    document.getElementById('popupTitle').innerHTML = 'Success';
+                                    document.getElementById('popupText').innerHTML = "The server has received your transaction details. Please remember to provide the transfer code in your transfer, so we know it's you. You may transfer whenever you like.";
+                                    showPopupWindow();
+								}
+							);
+                            codeDescriptionDiv.innerHTML = '-';
+                            try {
+                                let transfersList = JSON.parse(localStorage.getItem(transfersListKey));
+                                transfersList.pop();
+                                let newEntry = `${codeDescriptionContent} : ${formatPriceToString(totalAmount)}`;
+                                transfersList.unshift(newEntry);
+                                localStorage.setItem(transfersListKey, JSON.stringify(transfersList));
+							} catch (e) { }
+
+						}else if (dict_object.status == false){
+							document.getElementById('popupTitle').innerHTML = 'Error';
+							document.getElementById('popupText').innerHTML = dict_object.message;
+							showPopupWindow();
+						}
+					}else{
+						console.log("Received wrong dialog number.");
+					}
+				}catch(e){
+					console.log("Qualcosa durante richiesta di trasferimento � andato storto.");
+					console.error(e.message);
+				}
+			};
+
+			on_receive_timeout = function () {
+				createPopup(
+					pickTextByLanguage([
+						'', '', 'Timeout', ''
+					]),
+					pickTextByLanguage([
+						'',
+						'',
+						'Communication with server took too long.<br><br>Check your interenet, or try later if it&apos;s our fault.',
+						''
+					])
+				);
+			}
+
+			socket_send_message_with_timeout(
+				{
+		  			credentials: { 
+		  				username: memorizedUserName,
+						password: memorizedUserPassword
+		  			},
+					set_transaction: {
+						transaction_code: codeDescriptionContent,
+						pass_data: transfer_data,
+					},
+					dialog_number: current_dialog_number
+				}, 2500
+			);
+		};
+
+		function make_paypal_payment(){
+
+			paypalButton.classList.remove('paypalButtonFadeInStyle');
+			paypalButton.classList.add('paypalButtonFadeOutStyle');
+
+			let current_dialog_number = generateRandomDialogNumber();
+			let transfer_data = []
+			for (var i = 0; i < outstanding_passes_list.length; i++){
+				entry = outstanding_passes_list[i]
+				if (entry.payment_configuration.grouping_status){
+					transfer_data.push(
+						{
+							pass_id: entry.pass_id,
+							going_to_pay_amount: entry.payment_configuration.going_to_pay_amount
+						}
+					);
+				}
+			}
+
+			on_message_receive = function(data){
+				try{
+					paypalButton.classList.remove('paypalButtonFadeOutStyle');
+					paypalButton.classList.add('paypalButtonFadeInStyle');
+
+					dict_object = JSON.parse(data);
+					if (dict_object.dialog_number == current_dialog_number + 1){
+						console.log("Received generate paypal request response:\n" + JSON.stringify(dict_object));
+						if (dict_object.status == true){
+							localStorage.setItem(fromSettingsRedirectKey, redirectNo); // to return to the settings screen, and not the paypal payment website 
+							let checkout_link = dict_object.message;
+							window.location.href = checkout_link;
+						}else if (dict_object.status == false){
+							document.getElementById('popupTitle').innerHTML = 'Error';
+							document.getElementById('popupText').innerHTML = dict_object.message;
+							showPopupWindow();
+						}
+					}else{
+						console.log("Received wrong dialog number.");
+					}
+				}catch(e){
+					console.log("Qualcosa durante richiesta di pagamento paypal � andato storto.");
+					console.error(e.message);
+				}
+			};
+
+			on_receive_timeout = function(){
+				paypalButton.classList.remove('paypalButtonFadeOutStyle');
+				paypalButton.classList.add('paypalButtonFadeInStyle');
+				document.getElementById('popupTitle').innerHTML = serverTooLongToRespondTitle;
+				document.getElementById('popupText').innerHTML = serverTooLongToRespondText;
+				showPopupWindow();
+			};
+
+			socket_send_message_with_timeout(// finish, actually implement this funtion 
+				{
+		  			credentials: { 
+		  				username: memorizedUserName,
+						password: memorizedUserPassword
+		  			},
+					paypal_tansaction: {
+						pass_data: transfer_data,
+					},
+					dialog_number: current_dialog_number
+				},
+				10000 // 10s 
+			);
+		};
+
+		paypalButton.addEventListener('click', make_paypal_payment);
+
+		ensureDispatchOfProcedure(requestOutstandingData);
+
+		dispatchAsyncTask(
+			function(){
+				document.querySelectorAll('*').forEach(element => {
+					element.style.webkitTapHighlightColor = 'transparent';
+				});
+			},
+			1000,
+			0
+		);
+
+	</script>
+</html>
+

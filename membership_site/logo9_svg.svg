@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg viewBox="76.625 175.981 369.413 182.243" xmlns="http://www.w3.org/2000/svg" xmlns:bx="https://boxy-svg.com">
+  <defs>
+    <linearGradient gradientUnits="userSpaceOnUse" x1="256.173" y1="155.27" x2="256.173" y2="337.52" id="gradient-1" gradientTransform="matrix(0.428695, -0.903449, 2.584457, 1.22635, -595.183197, 134.496925)">
+      <stop offset="0" style=""/>
+      <stop offset="1" style="stop-color: rgb(69, 1, 71);"/>
+    </linearGradient>
+    <linearGradient gradientUnits="userSpaceOnUse" x1="256.173" y1="155.27" x2="256.173" y2="337.52" id="gradient-0" gradientTransform="matrix(1, 0, 0, 1, 5.164948, 20.708244)">
+      <stop offset="0" style="stop-color: rgb(0% 0% 0% / 0)"/>
+      <stop offset="1" style="stop-color: rgb(0% 0% 0% / 0)"/>
+    </linearGradient>
+    <style bx:fonts="Urbanist">@import url(https://fonts.googleapis.com/css2?family=Urbanist%3Aital%2Cwght%400%2C100..900%3B1%2C100..900&amp;display=swap);</style>
+  </defs>
+  <rect x="76.626" y="175.978" width="369.425" height="182.25" style="paint-order: fill; fill: url('#gradient-1'); fill-rule: nonzero; stroke-miterlimit: 4.02; stroke: url('#gradient-0'); transform-origin: 261.338px 267.103px;"/>
+  <path d="M 416.728 191.708 L 427.466 191.708 C 430.063 191.708 432.166 193.852 432.166 196.497 L 432.166 215.661 C 432.166 218.308 430.063 220.452 427.466 220.452 L 426.819 220.452 L 426.82 217.684 C 428.341 217.354 429.48 215.983 429.48 214.336 L 429.48 197.824 C 429.48 195.935 427.978 194.401 426.124 194.401 L 418.069 194.401 C 416.412 194.401 415.038 195.623 414.764 197.23 L 412.026 197.23 L 412.026 196.497 C 412.026 193.852 414.13 191.708 416.728 191.708 Z" style="fill: rgba(242, 46, 232, 1.0); stroke: rgba(0, 0, 0, 1.0); stroke-width: 0px; paint-order: fill; filter: blur(0px); opacity: 1.0;" transform="matrix(1, 0, 0, 1, 8.881784197001252e-16, 0)"/>
+  <rect style="fill: rgba(242, 46, 232, 1.0); stroke-width: 0px; paint-order: fill; stroke: rgba(242, 46, 232, 1.0); filter: blur(0px); opacity: 1.0;" transform="matrix(1, 0, -0.0004540000227279961, 1, 378.3595275878906, 181.11669921875)" x="25.827" y="18.847" width="20.139" height="28.744" rx="4.001" ry="4.001"/>
+  <text style="fill: rgb(242, 46, 232); font-family: Urbanist; font-size: 49px; font-weight: 369; white-space: pre;" x="117" y="285.249" transform="matrix(1, 0, 0, 1, 8.881784197001252e-16, 0)">Member</text>
+  <rect style="fill: rgb(242, 46, 232); stroke-width: 0px; paint-order: fill; stroke: rgb(242, 46, 232); filter: blur(0px); opacity: 1;" transform="matrix(1, 0, -0.0004540000227279961, 1, 267.0989685058594, 212.73699951171875)" x="38.473" y="28.763" width="30" height="43.868" rx="8.002" ry="8.002"/>
+  <text style="fill: #400142; font-family: Urbanist; font-size: 49px; font-weight: 551; white-space: pre;" x="307.735" y="285.626" transform="matrix(1, 0, 0, 1, 8.881784197001252e-16, 0)">P</text>
+  <text style="fill: rgb(242, 46, 232); font-family: Urbanist; font-size: 49px; font-weight: 369; white-space: pre;" x="337.539" y="287.626" transform="matrix(1, 0, 0, 1.0021120309829712, 8.881784197001252e-16, -2.6202259063720703)">ass</text>
+</svg>

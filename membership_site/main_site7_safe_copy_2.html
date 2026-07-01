@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#140014">
+    <tilte>Member Pass</title>
+    <link href='https://fonts.googleapis.com/css?family=Urbanist' rel='stylesheet'>
+    <!--link rel="icon" href="/memberpassIcon.ico" sizes="any" -->
+    <link rel="icon" type="image/x-icon" href="/memberpassIcon.ico">
+    
+    <style>
+    	:root{
+        	    --titleTopMargin: 200px;
+                --titleFontSize: 50px;
+                --titleColor: #f22ee8;
+                --titleBottomMargin: 50px;
+                --secondButtonColor: rgba(150, 120, 0, 1.0);
+                --separatorWidth: 200px;
+                --separatorBottomMargin: 150px;
+                --buttonWidth: 250px;
+                --buttonHeight: 150px;
+                --buttonBackgroundColor: #f5d505;
+                --buttonBottomMargin: 140px;
+                --buttonFontSize: 50px;
+                --buttonFontSize2: 35px;
+                --buttonFontSize3: 45px;
+                --logoWidth: 40px;
+                --logoRatio: 1.4;
+                --logoCardBorderRadius: 8px;
+                --logoCardBorderRadius2: 8px;
+                --logoCardBorderRadiusSub: 8px;
+                --logoBorderDicke: 4px;
+                --outlineHideColor: #200121; /*#220123;*/
+                --spaceWidth: 15px;
+                --border1Factor: 1.5;
+                --translateXinitial: 30px;
+                --translateYinitial: 30px;
+                --logoDrawing2left: 22px;/*25px;*/
+                --logoDrawing2Bottom: 23px;/*27px;*/
+                --popupButtonRadius: 30px;
+                --endAnimationOpacity: 0.05; /* 1.0; */ 
+    	}
+    	
+    	html{
+    		min-height: 100%;
+  			margin: 0;
+  			padding: 0;
+    	}
+    
+        body {
+            margin: 0;
+            /*padding: 0;*/
+            /*background: linear-gradient(-45deg, #f5a905, #f5bd05, #f5d505, #f5ed05);*/
+            /*webkit ist fue chrome spezifisch
+            background-image: linear-gradient(to top, #a18cd1 0%, #fbc2eb 100%);*/
+            background: linear-gradient(to top left, #450147 0%, black 100%);
+            background-color: #250025;
+        }
+
+        /* rotate content in landscape mode, to keep content in portrait (vertical) */
+        /*@media screen and (orientation: landscape) {
+            body {
+                transform: rotate(-90deg);
+                transform-origin: left top;
+                width: 100vh;
+                overflow-x: hidden;
+                position: fixed;
+                top: 100%;
+                left: 0;
+            }
+        }*/
+        
+        header {
+        	height: 0;
+        }
+        
+        #contenuto {
+        	display: flex;
+        	flex: 1;
+        	flex-direction: column;
+        	justify-content: central;
+            	align-items: center;
+        }
+
+        #subContainerLogoDrawing {
+            position: absolute;
+            width: calc(var(--logoWidth) + calc(2 * calc(var(--border1Factor) * var(--logoBorderDicke))));
+            height: calc(calc(var(--logoRatio) * var(--logoWidth)) + calc(2 * calc(var(--border1Factor) * var(--logoBorderDicke))));
+            background-color: var(--outlineHideColor);
+            border-radius: var(--logoCardBorderRadiusSub);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #logoDrawing {
+            width: var(--logoWidth);
+            height: calc(var(--logoRatio) * var(--logoWidth));
+            /*border: calc(var(--border1Factor) * var(--logoBorderDicke)) solid var(--outlineHideColor);*/
+            background-color: var(--titleColor);
+            border-radius: var(--logoCardBorderRadius);
+        }
+
+        #logoDrawing2 {
+            position: absolute;
+            width: calc(var(--logoWidth) - calc(2 * var(--logoBorderDicke)));
+            height: calc(calc(var(--logoRatio) * var(--logoWidth)) - calc(2 * var(--logoBorderDicke)));
+            border: var(--logoBorderDicke) solid var(--titleColor);
+            background: none;
+            border-radius: var(--logoCardBorderRadius2);
+            left: var(--logoDrawing2left);
+            bottom: var(--logoDrawing2Bottom);
+            z-index: -1;
+        }
+
+        #logoDrawingContainer {
+            position: relative;
+            width: calc(var(--logoWidth) + calc(2 * calc(var(--border1Factor) * var(--logoBorderDicke))));
+            height: calc(calc(var(--logoRatio) * var(--logoWidth)) + calc(2 * calc(var(--border1Factor) * var(--logoBorderDicke))));
+        }
+
+        .animateLogoPart1{
+            animation: logoAnimation1 3s ease 1;
+            animation-fill-mode: forwards;
+        }
+
+        @keyframes logoAnimation1{
+        	0% {
+                left: var(--translateXinitial);
+                bottom: var(--translateYinitial);
+                opacity: 0;
+        	}
+        	36% {
+        		left: 0;
+                bottom: 0;
+                opacity: 1;
+        	}
+            100% {
+        		left: 0;
+                bottom: 0;
+                opacity: 1;
+        	}
+        }
+
+        .animateLogoPart2{
+            animation: logoAnimation2 3s ease 1;
+            animation-fill-mode: forwards;
+        }
+
+        @keyframes logoAnimation2{
+        	0% {
+                left: 52px;/*calc(var(--logoDrawing2Left) + var(--translateXinitial));*/
+                bottom: 53px;/*calc(var(--logoDrawing2Bottom) + var(--translateYinitial));*/
+                opacity: 0;
+        	}
+        	10% {
+        		left: 52px;/*calc(var(--logoDrawing2Left) + var(--translateXinitial));*/
+                bottom: 53px;/*calc(var(--logoDrawing2Bottom) + var(--translateYinitial));*/
+                opacity: 0;
+        	}
+            46% {
+        		left: 22px;/*var(--logoDrawing2Left);*/
+                bottom: var(--logoDrawing2Bottom);
+                opacity: 1;
+        	}
+            100% {
+        		left: 22px;/*var(--logoDrawing2Left);*/
+                bottom: var(--logoDrawing2Bottom);
+                opacity: 1;
+        	}
+        }
+        
+        .buttonDesign2{
+        	width: var(--buttonWidth);
+        	height: var(--buttonHeight);
+            -webkit-tap-highlight-color: transparent;
+        	font-family: Urbanist;
+  			font-size: var(--buttonFontSize3);
+  			background-color: rgba(70, 48, 0, 0.0);/*#f0f723;*/
+           	color: rgba(225, 180, 0, 1.0);
+           	cursor: pointer;
+           	border-radius: 40px;
+           	border: 3px solid rgba(70, 48, 0, 1.0);
+           	/*font-weight: bold;*/
+            margin-bottom: var(--buttonBottomMargin);
+            transition: background-color 0.3s;
+            animation: buttonBorderAnimation2 7s ease-in-out infinite;
+        }
+		
+		.buttonDesign{
+        	width: var(--buttonWidth);
+        	height: var(--buttonHeight);
+            -webkit-tap-highlight-color: transparent;
+            text-align: center;
+        	font-family: Urbanist;
+  			font-size: var(--buttonFontSize3);
+  			background-color: rgba(80, 0, 80, 0.0);/*#f0f723;*/
+           	color: var(--titleColor);
+           	cursor: pointer;
+           	border-radius: 40px;
+           	border: 3px solid rgba(80, 0, 80, 1.0);
+           	/*font-weight: bold;*/
+            margin-bottom: var(--buttonBottomMargin);
+            transition: background-color 0.3s;
+            animation: buttonBorderAnimation 7s ease-in-out infinite;
+        }
+        
+        .buttonDesign:hover{
+        	background-color: rgba(80, 0, 80, 1.0); /*saturate(120%);*/
+        }
+		
+		.buttonDesign2:hover{
+        	background-color: rgba(70, 48, 0, 1.0); /*saturate(120%); rgba(100, 80, 0, 1.0); */
+        }
+        
+        @keyframes buttonBorderAnimation{
+        	0% {
+        		border: 3px solid rgba(80, 0, 80, var(--endAnimationOpacity));
+        	}
+        	50% {
+        		border: 3px solid rgba(80, 0, 80, 0.0);
+        	}
+        	100% {
+        		border: 3px solid rgba(80, 0, 80, var(--endAnimationOpacity));
+        	}
+        }
+		
+		@keyframes buttonBorderAnimation2{
+        	0% {
+        		border: 3px solid rgba(70, 48, 0, 1.0);
+        	}
+        	50% {
+        		border: 3px solid rgba(70, 48, 0, 0.0);
+        	}
+        	100% {
+        		border: 3px solid rgba(70, 48, 0, 1.0);
+        	}
+        }
+        
+        #create{
+        	/*background-color: none;*/
+        }
+        
+        #view{
+        	/*background-color: none;*/
+        }
+        
+        #aquire{
+        	/*background-color: none;*/
+        }
+		
+		#loginRegister{
+			font-size: var(--buttonFontSize2);
+		}
+
+        #titleContainer{
+            margin-top: var(--titleTopMargin);
+            margin-bottom: var(--titleBottomMargin);
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        #title{
+        	font-family: 'Urbanist';
+        	font-size: var(--titleFontSize);
+            color: var(--titleColor);
+        }
+
+        .titleAnimationClass{
+            animation: titleAnimation 2s ease-in-out 1;
+            animation-fill-mode: forwards;
+        }
+
+        @keyframes titleAnimation{
+        	0% {
+        		opacity: 0;
+        	}
+        	100% {
+        		opacity: 1;
+        	}
+        }
+        
+        #separator {
+          width: var(--separatorWidth); /* Set the width of the separator to 100% */
+          height: 1px; /* Set the desired height for the line */
+          background-color: var(--titleColor); /* Customize the line color */
+          margin-bottom: var(--separatorBottomMargin);
+        }
+        
+        @media (max-width: 600px) {
+            /* Styles for small screens */
+            
+            #title{}
+        }
+
+        .popup {
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4); /*puoi cambiare il colore di fondo come vuoi*/
+            display: none;
+        }
+
+	    @keyframes fadeInPopup{
+		    0%{
+			    opacity: 0.0;
+		    }
+		    100%{
+			    opacity: 1.0;
+		    }
+	    }
+
+	    .popup-content {
+			position: relative;
+			background-color: #2f0640;
+			margin: 30% auto;
+			padding: 20px;
+			border-radius: var(--popupButtonRadius);
+			width: 200px;
+			height: 300px;
+		}
+
+		.popup-content.animate {
+			animation: fadeInPopup 0.5s ease 1;
+		}
+
+		.popup-content button {
+			position: absolute;
+			bottom: var(--popupButtonRadius);
+			right: var(--popupButtonRadius);
+			color: pink;
+			font-size: 20px;
+			background: none;
+			font-family: 'Urbanist';
+			outline: none;
+			border: none;
+        }
+        .show {
+            display: block;
+        }
+
+        .popupScrollContainer{
+			width: 100%;
+			max-height: 250px;
+			overflow: auto;
+			display: flex;
+			flex-wrap: wrap;
+		}
+
+		.popupScrollContainer::-webkit-scrollbar {
+			width: 0;
+			height: 0;
+		}
+
+        .alignHorizontallyStyle{
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+		}
+        
+    </style>
+</head>
+<body>
+    <div id="contenuto">
+        <div id="titleContainer">
+    	    <div id="title"></div>
+            <div style="width: var(--spaceWidth);"></div>
+            <div id="logoDrawingContainer">
+                <div id="subContainerLogoDrawing">
+                    <div id="logoDrawing"></div>
+                </div>
+                <div id="logoDrawing2"></div>
+            </div>
+        </div>
+        <div id="separator"></div>
+    	<button id="create" class="buttonDesign"></button>
+    	<button id="view" class="buttonDesign"></button>
+    	<button id="aquire" class="buttonDesign" style="font-size: 45px;"></button>
+		<!--button id="loginRegister" class="buttonDesign2"></button-->
+        <!--div><svg width="80px" height="80px" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" stroke-width="3" stroke="#000000" fill="none"><path d="M30,52.16c.81-2.07,7.06-17,19.76-19.86a.09.09,0,0,0,0-.18c-2.14-.86-15.22-6.57-19.38-20.26a.09.09,0,0,0-.18,0c-.51,2.27-3.94,14.43-20,20a.1.1,0,0,0,0,.19c2.24.38,13.48,3.14,19.62,20.15A.1.1,0,0,0,30,52.16Z"/><path d="M48.79,25.08c.29-.74,2.52-6.07,7.06-7.09a0,0,0,0,0,0-.07c-.76-.3-5.43-2.34-6.92-7.23a0,0,0,0,0-.07,0c-.18.82-1.4,5.16-7.14,7.13a0,0,0,0,0,0,.07c.8.14,4.81,1.12,7,7.2A0,0,0,0,0,48.79,25.08Z"/></svg></div-->
+        <button id="loginRegister" class="buttonDesign"></button>
+        <div style="width: 100%; height: 140px; margin-top: 50px; background: rgba(0, 0, 0, 0.3);">
+            <div style="position: relative; width: 100%; height: 100%;">
+                <div style="position: absolute; top: 25px; left: 25px;">
+                    <div class="alignHorizontallyStyle" style="width: auto;">
+                        <div style="color: var(--titleColor); font-family: 'Urbanist'; font-size: 20px; margin-bottom: 5px;">MemberPass</div>
+                        <div style="width: 5px;"></div>
+                        <div>
+                            <svg width="20px" height="20px" viewBox="0 0 111 111" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M 51.221 1.381 L 83.221 1.381 C 90.953 1.381 97.221 7.649 97.221 15.381 L 97.221 71.381 C 97.221 79.113 90.953 85.381 83.221 85.381 L 81.292 85.381 L 81.296 77.29 C 85.823 76.335 89.221 72.317 89.221 67.506 L 89.221 19.256 C 89.221 13.733 84.744 9.256 79.221 9.256 L 55.221 9.256 C 50.289 9.256 46.191 12.826 45.371 17.523 L 37.221 17.523 L 37.221 15.381 C 37.221 7.649 43.489 1.381 51.221 1.381 Z" style="fill: rgb(242, 46, 232); stroke: rgb(0, 0, 0); stroke-width: 0px; paint-order: fill;"/>
+                                <rect style="fill: rgb(242, 46, 232); stroke-width: 0px; paint-order: fill; stroke: rgb(242, 46, 232);" transform="matrix(1, 0, -0.00046300000394694507, 1, -63.07661056518555, -29.571067810058594)" x="76.941" y="55.077" width="60" height="84" rx="14.003" ry="14.003"/>
+                            </svg>
+                        </div>
+                        <!-- https://boxy-svg.com/  svg editor export und import svg file -->
+                    </div>
+                    <div style="color: var(--titleColor); font-family: 'Arial'; font-size: 12px; margin-bottom: 5px;">by Maximilian Ley</div>
+                </div>
+                <div class="alignHorizontallyStyle" style="width: 120px; margin-top: 0px; position: absolute; bottom: 10px; right: 10px;">
+                    <div style="color: var(--titleColor); font-family: 'Arial'; margin-top: 0px; font-size: 12px;">made in Heilbronn</div>
+                    <div style="width: 5px;"></div>
+                    <div>
+                        <svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-de" viewBox="0 0 640 480" width="14px" height="10px">
+                          <path fill="#fc0" d="M0 320h640v160H0z"/>
+                          <path fill="#000001" d="M0 0h640v160H0z"/>
+                          <path fill="red" d="M0 160h640v160H0z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+	    </div>
+
+        <div id="myPopup" class="popup">
+            <div class="popup-content">
+                <div class="popupScrollContainer">
+                    <p id="popupTitle" style="color: pink; font-size: 30px; font-family: 'Urbanist';">
+                          Popup Title!
+                    </p>
+                    <div style="width: 90%; height: 1px;"></div>
+                    <p id="popupText" style="font-family: 'Urbanist'; color: pink; font-size: 20px; margin: 0;">
+				        This is a popup box! Leggi e chiudi quando hai finito.
+			        </p>
+                </div>
+                <button id="closePopup">
+			        ok
+                </button>
+            </div>
+        </div>
+
+    </div>
+    
+    <script src="/general_code.js"></script>
+    <script>
+    	const titleElement = document.getElementById('title');
+	titleElement.textContent = 'MemberPass';
+    titleElement.classList.add('titleAnimationClass');
+
+    document.getElementById('subContainerLogoDrawing').classList.add('animateLogoPart1');
+    document.getElementById('logoDrawing2').classList.add('animateLogoPart2');
+    
+    	const create = document.getElementById('create');
+    	const viewButt = document.getElementById('view');
+    	const aquire = document.getElementById('aquire');
+		const loginRegister = document.getElementById('loginRegister');
+	create.textContent = 'create';
+	viewButt.textContent = 'view';
+	aquire.textContent = 'acquire';
+	loginRegister.textContent = 'login / register';
+	
+	create.addEventListener('click', function() {
+  		window.location.href = "create_11.html"; // create_4 checks the window ratio between height and width, and then chooses create_6 for mobile dvcs if necessary
+	});
+	viewButt.addEventListener('click', function() {
+  		window.location.href = "view_15.html";
+	});
+	aquire.addEventListener('click', function() {
+  		window.location.href = "acquire_4.html";
+	});
+	loginRegister.addEventListener('click', function() {
+  		window.location.href = "login_register_3.html";
+	});
+
+    const popupContentElement = document.querySelector('.popup-content');
+
+	function showPopupWindow(){
+		myPopup.classList.add("show");
+		popupContentElement.classList.toggle('animate');
+	}
+
+	function closePopupWindow(){
+		myPopup.classList.remove("show");
+		popupContentElement.classList.toggle('animate');
+	}
+
+    closePopup.addEventListener("click", function () {
+        closePopupWindow();
+    });
+    window.addEventListener("click", function (event) {
+        if (event.target == myPopup) {
+            closePopupWindow();
+        }
+    });
+
+        const langItaliano = '1';
+		const langDeutsch = '2';
+		const langEnglish = '3';
+		const languagePreferenceKey = 'languageMPSite';
+		var currentLanguage = localStorage.getItem(languagePreferenceKey);
+
+        function setLanguage(language){
+
+			let createButton = document.getElementById('create');
+			let viewButton = document.getElementById('view');
+            let acquireButton = document.getElementById('aquire');
+            document.title = 'MemberPass';
+
+			if (language == langItaliano){
+				createButton.innerHTML = 'creare';
+				viewButton.innerHTML = 'mostra';
+                acquireButton.innerHTML = 'aquista';
+			}else if (language == langDeutsch){
+				createButton.innerHTML = 'erstellen';
+				viewButton.innerHTML = 'zeigen';
+                acquireButton.innerHTML = 'holen';
+			}else if (language == langEnglish){
+				createButton.innerHTML = 'create';
+				viewButton.innerHTML = 'view';
+                acquireButton.innerHTML = 'acquire';
+			}else{
+				createButton.innerHTML = 'create';
+				viewButton.innerHTML = 'view';
+                acquireButton.innerHTML = 'acquire';
+			}
+		}
+
+		function setLanguageAuto(){
+			setLanguage(currentLanguage);
+		}
+
+		setLanguage(currentLanguage);
+
+        dispatchAsyncTask(
+			function(){
+				document.querySelectorAll('*').forEach(element => {
+					element.style.webkitTapHighlightColor = 'transparent';
+				});
+			},
+			500,
+			0
+		);
+	
+    </script>
+    <!-- heremita -->
+</body>
+</html>
+

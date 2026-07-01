@@ -1,0 +1,7 @@
+file che sono stati cambiati dopo coppiare tutto da ubuntu su windows:
+
+- view_7.html
+
+
+
+Se vuoi coppiare questi file un altra volta su ubuntu, considera anche darli un nome nuovo, come per esempio view_8.html invece di 'soprascrivere' il vecchio view_7.html.

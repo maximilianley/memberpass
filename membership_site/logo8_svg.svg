@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg viewBox="71.5 155 369.4 182" style="" xmlns="http://www.w3.org/2000/svg" xmlns:bx="https://boxy-svg.com">
+  <defs>
+    <linearGradient gradientUnits="userSpaceOnUse" x1="256.173" y1="155.27" x2="256.173" y2="337.52" id="gradient-1" gradientTransform="matrix(0.428695, -0.903449, 2.584457, 1.22635, -600.348159, 113.788688)">
+      <stop offset="0" style=""/>
+      <stop offset="1" style="stop-color: rgb(69, 1, 71);"/>
+    </linearGradient>
+    <linearGradient gradientUnits="userSpaceOnUse" x1="256.173" y1="155.27" x2="256.173" y2="337.52" id="gradient-0">
+      <stop offset="0" style="stop-color: rgb(0% 0% 0% / 0)"/>
+      <stop offset="1" style="stop-color: rgb(0% 0% 0% / 0)"/>
+    </linearGradient>
+    <style bx:fonts="Urbanist">@import url(https://fonts.googleapis.com/css2?family=Urbanist%3Aital%2Cwght%400%2C100..900%3B1%2C100..900&amp;display=swap);</style>
+  </defs>
+  <rect x="71.461" y="155.27" width="369.425" height="182.25" style="paint-order: fill; fill: url('#gradient-1'); fill-rule: nonzero; stroke-miterlimit: 4.02; stroke: url('#gradient-0'); transform-origin: 256.173px 246.395px;"/>
+  <path d="M 411.563 171 L 422.301 171 C 424.898 171 427.001 173.144 427.001 175.789 L 427.001 194.953 C 427.001 197.6 424.898 199.744 422.301 199.744 L 421.654 199.744 L 421.655 196.976 C 423.176 196.646 424.315 195.275 424.315 193.628 L 424.315 177.116 C 424.315 175.227 422.813 173.693 420.959 173.693 L 412.904 173.693 C 411.247 173.693 409.873 174.915 409.599 176.522 L 406.861 176.522 L 406.861 175.789 C 406.861 173.144 408.965 171 411.563 171 Z" style="fill: rgba(242, 46, 232, 1.0); stroke: rgba(0, 0, 0, 1.0); stroke-width: 0px; paint-order: fill; filter: blur(0px); opacity: 1.0;" transform="matrix(0.9999999999999999, 0, 0, 0.9999999999999999, -8.881784197001252e-16, 0)"/>
+  <rect style="fill: rgba(242, 46, 232, 1.0); stroke-width: 0px; paint-order: fill; stroke: rgba(242, 46, 232, 1.0); filter: blur(0px); opacity: 1.0;" transform="matrix(0.9999999999999999, 0, -0.00045400002272799606, 0.9999999999999999, 373.1946105957031, 160.40844726562497)" x="25.827" y="18.847" width="20.139" height="28.744" rx="4.001" ry="4.001"/>
+  <text style="fill: rgb(242, 46, 232); font-family: Urbanist; font-size: 49px; font-weight: 369; white-space: pre;" x="115.296" y="264.541" transform="matrix(0.9999999999999999, 0, 0, 0.9999999999999999, -8.881784197001252e-16, 0)">MemberPass</text>
+</svg>

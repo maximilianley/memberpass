@@ -1,0 +1,17 @@
+users:
+{user-id, username, (email), (numero telefono), password, {passes}, (iban)}
+
+passes:
+{pass-id, owner, ga, va, src pass}
+{pass-id, owner, ga, va, {pre-requisites}, prezzo, style, {layer colors}, title, img file, {img settings}, {instance passes}, {pending codes}}  // none obligatory (in the system) ?
+code: number or QR
+
+----------------------
+
+1. bei "user > passes" sind alle Pässe (als die Pass-IDs) drinne die der user besitzt, sowohl source- als auch instance-passes
+2. jedem pass auch eine Liste "pre_requisite_of" geben, in dem alle src_passes aufgelistet sind, die direkt diesen pass als pre_requisite/vorraussetzung benutzen
+
+
+
+users.txt und passes.txt sollten nur lesbar sein und nur mit Administrationsrechten schreibbar sein. Das Problem ist, 
+wenn ein Zeichen fehlt, oder so, ist das ganze file hin. JSON-Syntax muss genau stimmen.

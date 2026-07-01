@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+    
+    :root{
+    	--cerchioAltezza: 200px;
+    	--cerchioLarghezza: 200px;
+    }
+    
+    body{
+    	background: black;
+    }
+    
+        #cropImg {
+	  width: 200px;
+	  height: 200px;
+	  border-radius: 50%;
+	  overflow: hidden;
+	}
+
+	.crop img {
+	  /*width: 400px;
+	  height: 300px;
+	  margin: -75px 0 0 -100px;
+	  margin: -50% 0 0 -50%;*/
+	}
+	
+	#cropImgBorder {
+	  width: 200px;
+	  height: 200px;
+	  border-radius: 50%;
+	  border: 0px solid #aaa;
+	  position: absolute;
+	  z-index: 2;
+	}
+	
+	#my_image {
+		width: 200%;
+		height: auto;
+		/*margin: -50% 0 0 -50%;*/
+		top: 100%;
+    		left: 100%;
+    		pointer-events: none;
+    		z-index: 1;
+	}
+	
+	/*#my_image {
+		top: 200%;
+    		left: 100%;
+    		pointer-events: none;
+    		opacity: 1;
+    		z-index: 1;
+	}*/
+	
+	#image_container{}
+	
+    </style>
+</head>
+<body>
+
+<!-- This is an image that exists online -->
+    <div id="cropImg">
+    	<div id="cropImgBorder"></div>
+    	<div id="image_container">
+        	<img id="my_image" src="https://i.stack.imgur.com/wPh0S.jpg" alt="Donald Duck">
+        </div>
+    </div>
+</body>
+    <script>
+    
+    	function sleep(ms) {
+    		return new Promise(resolve => setTimeout(resolve, ms));
+	}
+	
+	async function setImage() {
+    		console.log('Start');
+    		await sleep(1000);
+    		console.log('After timeout');
+    		
+    		var image = document.getElementById('my_image');
+    		
+    		// Get the width and height of the image
+	        var width = image.width;
+	        var height = image.height;
+
+	        // Log the width and height to the console (you can use these values as needed)
+	        console.log('Width:', width, 'Height:', height);
+	        
+	        var h2 = 100*(height/(2*200));
+	        var w2 = 100*(width/(2*200));
+	        var h1 = 100*(height/(200));
+	        var w1 = 100*(width/(200)); // 200 hardcoded, ma use la variabile
+	        /*image.style.height = '${h1}';
+	        image.style.width = '${w1}';
+	        image.style.top = '${h2}%';
+	        image.style.left = '${w2}%';*/
+	}
+	
+	setImage();
+    
+    	document.addEventListener('DOMContentLoaded', function() {
+	    const container = document.getElementById('cropImg');
+	    const innerContainer = document.getElementById('image_container');
+	    const cropBorder = document.getElementById('cropImgBorder');
+	    var image = document.getElementById('my_image');
+	    //const circle = document.getElementById('circle');
+
+	    let isDragging = false;
+	    let startX, startY, startTranslateX, startTranslateY;
+	    
+	    let scale = 1.0;
+
+	    container.addEventListener('mousedown', (e) => {
+	    	if (!isDragging){
+			isDragging = true;
+			container.style.overflow = 'visible';
+			cropBorder.style.border = '4px solid rgba(0, 255, 255, 0.5)';
+			image.style.opacity = '0.5';
+			startX = e.clientX;
+			startY = e.clientY;
+			startTranslateX = parseFloat(getComputedStyle(innerContainer).transform.split(', ')[4]) || 0;
+			startTranslateY = parseFloat(getComputedStyle(innerContainer).transform.split(', ')[5]) || 0;
+		}
+	    });
+	    
+	    document.addEventListener('mousemove', (e) => {
+		if (!isDragging) return;
+
+		const offsetX = e.clientX - startX;
+		const offsetY = e.clientY - startY;
+
+		const newTranslateX = startTranslateX + offsetX;
+		const newTranslateY = startTranslateY + offsetY;
+
+		innerContainer.style.transform = `translate(${newTranslateX}px, ${newTranslateY}px)`;
+	    });
+	    
+	    document.addEventListener('mouseup', () => {
+	    	if (isDragging){
+			isDragging = false;
+			container.style.overflow = 'hidden';
+			cropBorder.style.border = '0px solid #aaa';
+			image.style.opacity = '1.0';
+			startTranslateX = parseFloat(getComputedStyle(innerContainer).transform.split(', ')[4]) || 0;
+			startTranslateY = parseFloat(getComputedStyle(innerContainer).transform.split(', ')[5]) || 0;
+		}
+	    });
+
+	    container.addEventListener('wheel', (e) => {
+		e.preventDefault();
+
+		scale += e.deltaY * -0.001;
+		scale = Math.min(Math.max(0.3, scale), 5); // Limit the scale between 0.5 and 2
+
+		image.style.transform = `translate(${startTranslateX}px, ${startTranslateY}px) scale(${scale})`;
+	    });
+	    
+	    console.log("Document loaded");
+	    /*image.addEventListener('load', function() {
+	    	console.log("Image ok");
+	    // Get the width and height of the image
+	    var width = image.width;
+	    var height = image.height;
+
+	    // Log the width and height to the console (you can use these values as needed)
+	    console.log('Width:', width, 'Height:', height);
+	    });*/
+	});
+    </script>
+
+</html>
+

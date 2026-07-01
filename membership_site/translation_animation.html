@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  /* Define initial path style */
+  #animated-circle {
+    fill: blue;
+  }
+</style>
+</head>
+<body>
+
+<svg height="100" width="100">
+  <!-- Define the path element with an initial path -->
+  <path id="animated-circle" d="M 25 17 A 6 6, 0, 1, 1, 26 17" fill="blue"/>
+  Sorry, your browser does not support inline SVG.  
+</svg>
+
+<script>
+  const circle = document.getElementById("animated-circle");
+  const animationDuration = 5000; // 5 seconds (in milliseconds)
+
+  // Function to animate the circle's translation
+  function animateCircle() {
+    let x = 25;
+    let growing = true;
+
+    // Update the circle's translation
+    function updateCircle() {
+      if (growing) {
+        x += 1;
+        if (x >= 45) {
+          growing = false;
+        }
+      } else {
+        x -= 1;
+        if (x <= 25) {
+          growing = true;
+        }
+      }
+
+      // Update the translation transform
+      circle.setAttribute("transform", `translate(${x} 0)`);
+
+      if (x === 45) {
+        // Animation complete
+        clearTimeout(animationTimeout);
+      } else {
+        animationTimeout = setTimeout(updateCircle, animationDuration / 80); // Adjust the timing
+      }
+    }
+
+    // Start the animation
+    let animationTimeout = setTimeout(updateCircle, 0);
+  }
+
+  // Call the animation function
+  animateCircle();
+</script>
+
+</body>
+</html>
+

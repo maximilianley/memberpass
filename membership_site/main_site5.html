@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://fonts.googleapis.com/css?family=Urbanist' rel='stylesheet'>
+    
+    <style>
+    	:root{
+        	--titleTopMargin: 200px;
+            --titleFontSize: 50px;
+            --titleColor: #f22ee8;
+            --titleBottomMargin: 50px;
+			--secondButtonColor: rgba(150, 120, 0, 1.0);
+            --separatorWidth: 200px;
+            --separatorBottomMargin: 150px;
+            
+            --buttonWidth: 250px;
+            --buttonHeight: 150px; /* 5/3 proporzione */
+            --buttonBackgroundColor: #f5d505; /*#ffa500; #ffbb00;*/
+            --buttonBottomMargin: 140px;
+            --buttonFontSize: 50px;
+			--buttonFontSize2: 35px;
+    	}
+    	
+    	html{
+    		min-height: 100%;
+  			margin: 0;
+  			padding: 0;
+    	}
+    
+        body {
+            margin: 0;
+            /*padding: 0;*/
+            /*background: linear-gradient(-45deg, #f5a905, #f5bd05, #f5d505, #f5ed05);*/
+            /*webkit ist fue chrome spezifisch
+            background-image: linear-gradient(to top, #a18cd1 0%, #fbc2eb 100%);*/
+            background: linear-gradient(to top left, #450147 0%, black 100%);
+        }
+        
+        header {
+        	height: 0;
+        }
+        
+        #contenuto {
+        	display: flex;
+        	flex: 1;
+        	flex-direction: column;
+        	justify-content: central;
+            	align-items: center;
+        }
+        
+        .buttonDesign2{
+        	width: var(--buttonWidth);
+        	height: var(--buttonHeight);
+        	font-family: Urbanist;
+  			font-size: var(--buttonFontSize);
+  			background-color: rgba(100, 80, 0, 0.0);/*#f0f723;*/
+           	color: rgba(225, 180, 0, 1.0);
+           	cursor: pointer;
+           	border-radius: 40px;
+           	border: 3px solid rgba(100, 80, 0, 0.4);
+           	/*font-weight: bold;*/
+            margin-bottom: var(--buttonBottomMargin);
+            transition: background-color 0.3s;
+            animation: buttonBorderAnimation2 7s ease-in-out infinite;
+        }
+		
+		.buttonDesign{
+        	width: var(--buttonWidth);
+        	height: var(--buttonHeight);
+            text-align: center;
+        	font-family: Urbanist;
+  			font-size: var(--buttonFontSize);
+  			background-color: rgba(80, 0, 80, 0.0);/*#f0f723;*/
+           	color: var(--titleColor);
+           	cursor: pointer;
+           	border-radius: 40px;
+           	border: 3px solid rgba(80, 0, 80, 1.0);
+           	/*font-weight: bold;*/
+            margin-bottom: var(--buttonBottomMargin);
+            transition: background-color 0.3s;
+            animation: buttonBorderAnimation 7s ease-in-out infinite;
+        }
+        
+        .buttonDesign:hover{
+        	background-color: rgba(80, 0, 80, 1.0); /*saturate(120%);*/
+        }
+		
+		.buttonDesign2:hover{
+        	background-color: rgba(100, 80, 0, 0.4); /*saturate(120%);*/
+        }
+        
+        @keyframes buttonBorderAnimation{
+        	0% {
+        		border: 3px solid rgba(80, 0, 80, 1.0);
+        	}
+        	50% {
+        		border: 3px solid rgba(80, 0, 80, 0.0);
+        	}
+        	100% {
+        		border: 3px solid rgba(80, 0, 80, 1.0);
+        	}
+        }
+		
+		@keyframes buttonBorderAnimation2{
+        	0% {
+        		border: 3px solid rgba(100, 80, 0, 0.4);
+        	}
+        	50% {
+        		border: 3px solid rgba(100, 80, 0, 0.0);
+        	}
+        	100% {
+        		border: 3px solid rgba(100, 80, 0, 0.4);
+        	}
+        }
+        
+        #create{
+        	/*background-color: none;*/
+        }
+        
+        #view{
+        	/*background-color: none;*/
+        }
+        
+        #aquire{
+        	/*background-color: none;*/
+        }
+		
+		#loginRegister{
+			font-size: var(--buttonFontSize2);
+		}
+        
+        #title{
+        	margin-top: var(--titleTopMargin);
+        	font-family: 'Urbanist';
+        	font-size: var(--titleFontSize);
+            margin-bottom: var(--titleBottomMargin);
+            color: var(--titleColor);
+        }
+        
+        #separator {
+          width: var(--separatorWidth); /* Set the width of the separator to 100% */
+          height: 1px; /* Set the desired height for the line */
+          background-color: var(--titleColor); /* Customize the line color */
+          margin-bottom: var(--separatorBottomMargin);
+        }
+        
+        @media (max-width: 600px) {
+            /* Styles for small screens */
+            
+            #title{}
+        }
+
+        .popup {
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4); /*puoi cambiare il colore di fondo come vuoi*/
+            display: none;
+        }
+
+	    @keyframes fadeInPopup{
+		    0%{
+			    opacity: 0.0;
+		    }
+		    100%{
+			    opacity: 1.0;
+		    }
+	    }
+
+	    .popup-content {
+			position: relative;
+			background-color: #2f0640;
+			margin: 30% auto;
+			padding: 20px;
+			border-radius: var(--popupButtonRadius);
+			width: 200px;
+			height: 300px;
+		}
+
+		.popup-content.animate {
+			animation: fadeInPopup 0.5s ease 1;
+		}
+
+		.popup-content button {
+			position: absolute;
+			bottom: var(--popupButtonRadius);
+			right: var(--popupButtonRadius);
+			color: pink;
+			font-size: 20px;
+			background: none;
+			font-family: 'Urbanist';
+			outline: none;
+			border: none;
+        }
+        .show {
+            display: block;
+        }
+        
+    </style>
+</head>
+<body>
+    <div id="contenuto">
+    	<div id="title"></div>
+        <div id="separator"></div>
+    	<button id="create" class="buttonDesign"></button>
+    	<button id="view" class="buttonDesign"></button>
+    	<button id="aquire" class="buttonDesign" style="font-size: 45px;"></button>
+		<button id="loginRegister" class="buttonDesign2"></button>
+
+        <div id="myPopup" class="popup">
+            <div class="popup-content">
+                <p style="color:pink; font-size: 30px; font-family: 'Urbanist';">
+                      Popup Title!
+                </p>
+                <p style="font-family: 'Urbanist'; color: pink; font-size: 20px;">
+				    This is a popup box! Leggi e chiudi quando hai finito.
+			    </p>
+                <button id="closePopup">
+				      ok
+                </button>
+            </div>
+        </div>
+
+    </div>
+    
+    <script>
+    	const titleElement = document.getElementById('title');
+	titleElement.textContent = 'Member Pass';
+    
+    	const create = document.getElementById('create');
+    	const viewButt = document.getElementById('view');
+    	const aquire = document.getElementById('aquire');
+		const loginRegister = document.getElementById('loginRegister');
+	create.textContent = 'create';
+	viewButt.textContent = 'view';
+	aquire.textContent = 'acquire';
+	loginRegister.textContent = 'login / register';
+	
+	create.addEventListener('click', function() {
+  		window.location.href = "create_8.html"; // create_4 checks the window ratio between height and width, and then chooses create_6 for mobile dvcs if necessary
+	});
+	viewButt.addEventListener('click', function() {
+  		window.location.href = "view_12.html";
+	});
+	aquire.addEventListener('click', function() {
+  		window.location.href = "acquire_2.html";
+	});
+	loginRegister.addEventListener('click', function() {
+  		window.location.href = "login_register_3.html";
+	});
+
+    const popupContentElement = document.querySelector('.popup-content');
+
+	function showPopupWindow(){
+		myPopup.classList.add("show");
+		popupContentElement.classList.toggle('animate');
+	}
+
+	function closePopupWindow(){
+		myPopup.classList.remove("show");
+		popupContentElement.classList.toggle('animate');
+	}
+
+    closePopup.addEventListener("click", function () {
+        closePopupWindow();
+    });
+    window.addEventListener("click", function (event) {
+        if (event.target == myPopup) {
+            closePopupWindow();
+        }
+    });
+
+        const langItaliano = '1';
+		const langDeutsch = '2';
+		const langEnglish = '3';
+		const languagePreferenceKey = 'languageMPSite';
+		var currentLanguage = localStorage.getItem(languagePreferenceKey);
+
+        function setLanguage(language){
+
+			let createButton = document.getElementById('create');
+			let viewButton = document.getElementById('view');
+            let acquireButton = document.getElementById('aquire');
+
+			if (language == langItaliano){
+				createButton.innerHTML = 'creare';
+				viewButton.innerHTML = 'mostra';
+                acquireButton.innerHTML = 'aquista';
+			}else if (language == langDeutsch){
+				createButton.innerHTML = 'erstellen';
+				viewButton.innerHTML = 'zeigen';
+                acquireButton.innerHTML = 'holen';
+			}else if (language == langEnglish){
+				createButton.innerHTML = 'create';
+				viewButton.innerHTML = 'view';
+                acquireButton.innerHTML = 'acquire';
+			}else{
+				createButton.innerHTML = 'create';
+				viewButton.innerHTML = 'view';
+                acquireButton.innerHTML = 'acquire';
+			}
+		}
+
+		function setLanguageAuto(){
+			setLanguage(currentLanguage);
+		}
+
+		setLanguage(currentLanguage);
+	
+    </script>
+    <!-- heremita -->
+</body>
+</html>
+

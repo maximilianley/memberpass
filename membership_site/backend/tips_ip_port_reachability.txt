@@ -1,0 +1,5 @@
+- check if port is free on IPv6 scanner (http://www.ipv6scanner.com/cgi-bin/main.py)
+- in der fritzbox die portfreigabe einrichte: Häkchen setzen, range, server für IPv6,...
+- heimnetz, netzwerk ID
+- Konsole: ipconfig (win), ip addr (Linux): Temporary IPv6 Address (win)
+- 

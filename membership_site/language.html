@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+	    <meta charset="UTF-8">
+	    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="theme-color" content="black">
+		<title>Language</title>
+	    <link href='https://fonts.googleapis.com/css?family=Urbanist' rel='stylesheet'>
+	    <link href='https://fonts.googleapis.com/css?family=Roboto Mono' rel='stylesheet'>
+	    
+	    <style>
+	    	:root{
+				--descrizioneTitoloMisura: 25px;
+				--itemScritta2: 15px;
+				--subTitoloMisura: 30px;
+				--kleinerDurchmesser: 30px;
+				--optionDurchmesser: 20px;
+				--font1: 'Urbanist';
+				--font2: 'Roboto Mono';
+				--color1: rgba(150, 120, 0, 1.0);
+				--color1piuScuro: #056436; /*#034324;*/
+				--color2: purple;
+				--color3: #3aff9c; /*var(--color1);*/
+				--spaceMargin: 10px;
+				--grigioStd: rgba(0, 0, 0, 0.4);
+				--fieldPercent: 85%;
+				--myRadius: 30px;
+			
+				--iconContainerWidth: 40px;
+				--iconContainerHeight: 40px;
+				--occhioFill: none;
+
+				--subContainerTextFadePoint: 85%;
+				--popupButtonRadius: 30px;
+				--referenceWidth: 97%;
+
+				--groupingOptionOpacity: 0.3;
+				--popupButtonRadius: 30px;
+	    	}
+	    	
+	    	html{
+	    		min-height: 100%;
+	  		margin: 0;
+	  		padding: 0;
+	    	}
+	    
+		body {
+		    margin: 0;
+		    background: linear-gradient(to top left, #442200 0%, #221100 20%, black 100%);; /*#117a46 0%, #052414 20%,*/
+		}
+		
+		header {
+			height: 0;
+		}
+
+		.itemDesign{/* war frueher .credButton aus loginRegister.html */
+			position: relative;
+			width: var(--referenceWidth);
+			    height: 30px;
+			    border: 3px solid var(--color1);
+			    border-radius: var(--myRadius);
+			    font-size: var(--itemScritta2);
+			    font-family: var(--font1);
+			    background: linear-gradient(to right, var(--color1) 37%, transparent 42%); /*var(--color1); linear-gradient(to right, red 0%, blue 100%);*/
+				background-size: 200% 100%;
+				background-position: 100% 0%;
+			    color: var(--color1); /*black;*/
+			    cursor: pointer;
+			    margin-bottom: var(--spaceMargin);
+				transition: background-position 0.3s;
+				z-index: 1;
+		}
+
+		.itemDesign:hover{
+			/*background: yellow;
+			background: linear-gradient(to right, var(--color1piuScuro) 70%, transparent 100%);*/
+			background-position: 0% 0%;
+		}
+
+		.itemDesign3{
+			 width: var(--fieldPercent);
+			    height: var(--kleinerDurchmesser);/*46px*/
+			    border: none;
+			    border-radius: var(--myRadius);
+				font-weight: bold;
+			    font-size: var(--itemScritta2);
+			    font-family: var(--font1);
+			    background: var(--color1); /*linear-gradient(to right, red 0%, blue 100%);*/
+			    color: black;
+			    /*cursor: pointer;*/
+				cursor: pointer;
+			    margin-bottom: var(--spaceMargin);
+				transition: filter 0.3s;
+		}
+
+		.itemDesign3:hover{
+			filter: brightness(150%);
+		}
+
+		.itemDesign2{
+			width: var(--fieldPercent);
+			height: 46px;
+		    border: none;
+			outline: none;
+		    border-radius: var(--myRadius);
+	   	    font-size: var(--descrizioneTitoloMisura);
+			font-family: var(--font1);
+		    background: var(--color1);
+		    color: black;
+		    cursor: pointer;
+		    margin-bottom: var(--spaceMargin);
+			transition: filter 0.3s;
+		}
+
+		.itemDesign2:hover{
+			filter: brightness(150%);
+		}
+
+		.itemDesign4{
+			width: var(--fieldPercent);
+			height: 46px;
+			margin-top: 46px;
+		    border: none;
+		    border-radius: var(--myRadius);
+	   	    font-size: var(--descrizioneTitoloMisura);
+			font-family: var(--font1);
+		    background: var(--color2);
+		    color: black;
+		    cursor: pointer;
+		    margin-bottom: var(--spaceMargin);
+			transition: filter 0.3s;
+		}
+
+		.itemDesign4:hover{
+			filter: brightness(150%);
+		}
+		
+		#contenuto {
+			display: flex;
+			flex: 1;
+			flex-direction: column;
+			justify-content: central;
+		    	align-items: center;
+        	}
+
+		.alignSubElements{
+			display: flex;
+			flex: 1;
+			flex-direction: column;
+			justify-content: central;
+		    align-items: center;
+		}
+
+		.containerDiv{
+			position: relative;
+			width:100%;
+			display: flex;
+			flex: 1;
+			flex-direction: column;
+	    	align-items: center;
+		}
+
+		.infoIcon{
+			position: absolute;
+			/* margin-left: calc(var(--fieldPercent) - 3%); */
+			right: 10px;
+			top: -5px;
+			width: 12px;
+			height: 12px;
+			color: grey;
+			border: 1px solid grey;
+			border-radius: 50%;
+			background: none;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 10px;
+			font-family: var(--font1);
+			cursor: pointer;
+		}
+
+		.popup {
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4); /*puoi cambiare il colore di fondo come vuoi*/
+            display: none;
+        }
+
+	    @keyframes fadeInPopup{
+		    0%{
+			    opacity: 0.0;
+		    }
+		    100%{
+			    opacity: 1.0;
+		    }
+	    }
+
+        .popup-content {
+            position: relative;
+            background-color: #020c0a; /* #03120f; #020c0a; /*#2f0640;*/
+            /*margin: 30% auto;*/
+            left: calc(50% - 120px);
+            top: calc(50% - 170px);
+            padding: 20px;
+            border-radius: var(--popupButtonRadius);
+            width: 200px;
+            height: 300px;
+        }
+
+		.popup-content.animate {
+			animation: fadeInPopup 0.5s ease 1;
+		}
+
+		.popup-content button {
+			position: absolute;
+			bottom: var(--popupButtonRadius);
+			right: var(--popupButtonRadius);
+			color: var(--color3);
+			font-size: 20px;
+			background: none;
+			font-family: 'Urbanist';
+			outline: none;
+			border: none;
+        }
+        .show {
+            display: block;
+        }
+
+		.popupScrollContainer{
+			width: 100%;
+			max-height: 250px;
+			overflow: auto;
+			display: flex;
+			flex-wrap: wrap;
+		}
+
+		.popupScrollContainer::-webkit-scrollbar {
+			width: 0;
+			height: 0;
+		}
+
+		@keyframes clickButt{
+		    0%{
+			    background: var(--color1);
+				border: 0px solid var(--color1);
+				color: black;
+		    }
+		    100%{
+			    background: transparent;
+				border: 3px solid var(--color1);
+				color: var(--color1);
+		    }
+	    }
+
+		@keyframes clickUnbutt{
+		    0%{
+			    background: transparent;
+				border: 3px solid var(--color1);
+				color: var(--color1);
+		    }
+		    100%{
+			    background: var(--color1);
+				border: 0px solid var(--color1);
+				color: black;
+		    }
+	    }
+
+		.clickButtAnim{
+			animation: clickButt 0.3s ease 1;
+			animation-fill-mode: forwards;
+		}
+
+		.clickUnbuttAnim{
+			animation: clickUnbutt 0.3s ease 1;
+			animation-fill-mode: forwards;
+		}
+		
+	    </style>
+	</head>
+	<body>
+	    <div id="contenuto">
+	    	<div id="titleText" style="font-size: 50px; color: var(--color1); font-family: var(--font1); margin-top: 70px; margin-bottom: 50px; display: block;">
+	    		Language
+	    	</div>
+
+			<button id="deutschButton" class="itemDesign2">
+			    Deutsch
+			</button>
+			<button id="italianoButton" class="itemDesign2">
+			    Italiano
+			</button>
+			<button id="englishButton" class="itemDesign2">
+			    English
+			</button>
+
+			<button id="doneButton" class="itemDesign4">
+				Done
+			</button>
+			
+			<div id="myPopup" class="popup">
+				<div class="popup-content">
+					<div class="popupScrollContainer">
+						<p id="popupTitle" style="color: var(--color3); font-size: 30px; font-family: 'Urbanist';">
+							  Popup Title!
+						</p>
+						<div style="width: 90%; height: 1px;"></div>
+						<p id="popupText" style="font-family: 'Urbanist'; color: var(--color3); font-size: 20px; margin: 0;">
+							This is a popup box! Leggi e chiudi quando hai finito.
+						</p>
+					</div>
+					<button id="closePopup">
+						  ok
+					</button>
+				</div>
+			</div>
+		</div>
+
+	</body>
+	<script src="/general_code.js"></script>
+	<script>
+		const root = document.documentElement;
+
+		const doneLangButton = document.getElementById('doneButton');
+		doneLangButton.addEventListener('click', ()=>{
+			//window.history.back();
+			//nullifyRedirects();
+			//window.location.href = "login_register_3.html";
+			let redirect = localStorage.getItem(fromSettingsRedirectKey);
+			if (redirect == redirectYes){
+				localStorage.setItem(fromSettingsRedirectKey, redirectNo);
+				window.history.back();
+			}else{
+				nullifyRedirects();
+				window.location.href = "login_register_3.html";
+			}
+		});
+
+		const languagePreferenceKey = 'languageMPSite';
+		const langItaliano = '1';
+		const langDeutsch = '2';
+		const langEnglish = '3';
+
+		const buttons = document.querySelectorAll('.itemDesign2');
+		const englishButton = document.getElementById('englishButton');
+		const italianoButton = document.getElementById('italianoButton');
+		const deutschButton = document.getElementById('deutschButton');
+		var selectedButton = deutschButton
+		buttons.forEach(function(element){
+			element.addEventListener('click', function(){
+				if (element != selectedButton){
+					selectedButton.classList.remove('clickButtAnim');
+					selectedButton.classList.add('clickUnbuttAnim');
+					element.classList.remove('clickUnbuttAnim');
+					element.classList.add('clickButtAnim');
+					selectedButton = element;
+				}
+			});
+		});
+
+		var currentLanguage = localStorage.getItem(languagePreferenceKey);
+		if (currentLanguage == langItaliano){
+			selectedButton = italianoButton;
+		}else if (currentLanguage == langEnglish){
+			selectedButton = englishButton;
+		}
+		selectedButton.classList.remove('clickUnbuttAnim');
+		selectedButton.classList.add('clickButtAnim');
+
+		const popupContentElement = document.querySelector('.popup-content');
+
+		function showPopupWindow(){
+			myPopup.classList.add("show");
+			popupContentElement.classList.toggle('animate');
+		}
+
+		function closePopupWindow(){
+			myPopup.classList.remove("show");
+			popupContentElement.classList.toggle('animate');
+		}
+
+		closePopup.addEventListener("click", function () {
+			closePopupWindow();
+		});
+		window.addEventListener("click", function (event) {
+			if (event.target == myPopup) {
+				closePopupWindow();
+			}
+		});
+
+		var currentLanguage = localStorage.getItem(languagePreferenceKey);
+		if (currentLanguage === null){
+			localStorage.setItem(languagePreferenceKey, langDeutsch);
+			currentLanguage = langDeutsch;
+		}
+
+		function storeLanguagePreference(language){
+			localStorage.setItem(languagePreferenceKey, language);
+		}
+
+		function setLanguage(language){
+
+			let titleElement = document.getElementById('titleText');
+			let doneButton = document.getElementById('doneButton');
+
+			if (language == langItaliano){
+				titleElement.innerHTML = 'Lingua';
+				doneButton.innerHTML = 'Finito';
+				document.title = 'Lingua';
+			}else if (language == langDeutsch){
+				titleElement.innerHTML = 'Sprache';
+				doneButton.innerHTML = 'Fertig';
+				document.title = 'Sprache';
+			}else if (language == langEnglish){
+				titleElement.innerHTML = 'Language';
+				doneButton.innerHTML = 'Done';
+				document.title = 'Language';
+			}else{
+				titleElement.innerHTML = 'Language';
+				doneButton.innerHTML = 'Done';
+				document.title = 'Language';
+			}
+		}
+
+		function setLanguageAuto(){
+			setLanguage(currentLanguage);
+		}
+
+		setLanguage(currentLanguage);
+
+		//const italianoButton = document.getElementById('italianoButton');
+		//const deutschButton = document.getElementById('deutschButton');
+		//const englishButton = document.getElementById('englishButton');
+
+		italianoButton.addEventListener('click', function(){
+			currentLanguage = langItaliano;
+			storeLanguagePreference(currentLanguage);
+			setLanguageAuto();
+			orderUpdateLanguage(currentLanguage);
+			nullifyRedirects(); // to load elements in the new language 
+		});
+		deutschButton.addEventListener('click', function(){
+			currentLanguage = langDeutsch;
+			storeLanguagePreference(currentLanguage);
+			setLanguageAuto();
+			orderUpdateLanguage(currentLanguage);
+			nullifyRedirects();
+		});
+		englishButton.addEventListener('click', function(){
+			currentLanguage = langEnglish;
+			storeLanguagePreference(currentLanguage);
+			setLanguageAuto();
+			orderUpdateLanguage(currentLanguage);
+			nullifyRedirects();
+		});
+
+		// socket communication
+		establishSocketConnection();
+
+		function orderUpdateLanguage(language_id){
+			let current_dialog_number = generateRandomDialogNumber();
+
+			on_message_receive = function(data){
+					// no on-receive action 
+			};
+
+			socket_send_message(
+					{
+		  				credentials: { 
+		  					username: memorizedUserName,
+							password: memorizedUserPassword
+		  				},
+						set_language: {
+							language_preference: language_id
+						},
+						dialog_number: current_dialog_number
+					}
+			);
+		}
+
+		dispatchAsyncTask(
+			function(){
+				document.querySelectorAll('*').forEach(element => {
+					element.style.webkitTapHighlightColor = 'transparent';
+				});
+			},
+			500,
+			0
+		);
+
+		dispatchAsyncTask(
+			()=>{
+				if (false){
+					var audio1 = document.createElement("audio");
+					audio1.setAttribute("controls", "");
+					audio1.setAttribute("autoplay", "");
+					audio1.setAttribute("playsInLine", "");
+					audio1.muted = false;
+					var source1 = document.createElement("source");
+					source1.setAttribute("src", "/verification_ok_sound.mp3");
+					source1.setAttribute("type", "audio/mpeg");
+					audio1.appendChild(source1);
+					audio1.appendChild(document.createTextNode("Your browser does not support the audio element."));
+
+					// Create the second <audio> element
+					var audio2 = document.createElement("audio");
+					audio2.setAttribute("controls", "");
+					audio2.setAttribute("autoplay", "");
+					var source2 = document.createElement("source");
+					source2.setAttribute("src", "/verification_error_sound.mp3");
+					source2.setAttribute("type", "audio/mpeg");
+					audio2.appendChild(source2);
+					audio2.appendChild(document.createTextNode("Your browser does not support the audio element."));
+
+					// Append the elements to the document body or any other desired container
+					let contenutoDiv = document.getElementById('contenuto');
+					//contenutoDiv.appendChild(audio1);
+					//contenutoDiv.appendChild(audio2);
+				}
+			}
+		, 1000, 0);
+
+	</script>
+</html>
+

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <tilte>Member Pass</title>
+    <link href='https://fonts.googleapis.com/css?family=Urbanist' rel='stylesheet'>
+    
+    <style>
+    	:root{
+        	    --titleTopMargin: 200px;
+                --titleFontSize: 50px;
+                --titleColor: #f22ee8;
+                --titleBottomMargin: 50px;
+                --secondButtonColor: rgba(150, 120, 0, 1.0);
+                --separatorWidth: 200px;
+                --separatorBottomMargin: 150px;
+                --buttonWidth: 250px;
+                --buttonHeight: 150px;
+                --buttonBackgroundColor: #f5d505;
+                --buttonBottomMargin: 140px;
+                --buttonFontSize: 50px;
+                --buttonFontSize2: 35px;
+                --buttonFontSize3: 45px;
+                --logoWidth: 40px;
+                --logoRatio: 1.4;
+                --logoCardBorderRadius: 8px;
+                --logoCardBorderRadius2: 8px;
+                --logoCardBorderRadiusSub: 8px;
+                --logoBorderDicke: 4px;
+                --outlineHideColor: #200121; /*#220123;*/
+                --spaceWidth: 15px;
+                --border1Factor: 1.5;
+                --translateXinitial: 30px;
+                --translateYinitial: 30px;
+                --logoDrawing2left: 22px;/*25px;*/
+                --logoDrawing2Bottom: 23px;/*27px;*/
+                --popupButtonRadius: 30px;
+    	}
+    	
+    	html{
+    		min-height: 100%;
+  			margin: 0;
+  			padding: 0;
+    	}
+    
+        body {
+            margin: 0;
+            /*padding: 0;*/
+            /*background: linear-gradient(-45deg, #f5a905, #f5bd05, #f5d505, #f5ed05);*/
+            /*webkit ist fue chrome spezifisch
+            background-image: linear-gradient(to top, #a18cd1 0%, #fbc2eb 100%);*/
+            background: linear-gradient(to top left, #450147 0%, black 100%);
+        }
+        
+        header {
+        	height: 0;
+        }
+        
+        #contenuto {
+        	display: flex;
+        	flex: 1;
+        	flex-direction: column;
+        	justify-content: central;
+            	align-items: center;
+        }
+
+        #subContainerLogoDrawing {
+            position: absolute;
+            width: calc(var(--logoWidth) + calc(2 * calc(var(--border1Factor) * var(--logoBorderDicke))));
+            height: calc(calc(var(--logoRatio) * var(--logoWidth)) + calc(2 * calc(var(--border1Factor) * var(--logoBorderDicke))));
+            background-color: var(--outlineHideColor);
+            border-radius: var(--logoCardBorderRadiusSub);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #logoDrawing {
+            width: var(--logoWidth);
+            height: calc(var(--logoRatio) * var(--logoWidth));
+            /*border: calc(var(--border1Factor) * var(--logoBorderDicke)) solid var(--outlineHideColor);*/
+            background-color: var(--titleColor);
+            border-radius: var(--logoCardBorderRadius);
+        }
+
+        #logoDrawing2 {
+            position: absolute;
+            width: calc(var(--logoWidth) - calc(2 * var(--logoBorderDicke)));
+            height: calc(calc(var(--logoRatio) * var(--logoWidth)) - calc(2 * var(--logoBorderDicke)));
+            border: var(--logoBorderDicke) solid var(--titleColor);
+            background: none;
+            border-radius: var(--logoCardBorderRadius2);
+            left: var(--logoDrawing2left);
+            bottom: var(--logoDrawing2Bottom);
+            z-index: -1;
+        }
+
+        #logoDrawingContainer {
+            position: relative;
+            width: calc(var(--logoWidth) + calc(2 * calc(var(--border1Factor) * var(--logoBorderDicke))));
+            height: calc(calc(var(--logoRatio) * var(--logoWidth)) + calc(2 * calc(var(--border1Factor) * var(--logoBorderDicke))));
+        }
+
+        .animateLogoPart1{
+            animation: logoAnimation1 3s ease 1;
+            animation-fill-mode: forwards;
+        }
+
+        @keyframes logoAnimation1{
+        	0% {
+                left: var(--translateXinitial);
+                bottom: var(--translateYinitial);
+                opacity: 0;
+        	}
+        	36% {
+        		left: 0;
+                bottom: 0;
+                opacity: 1;
+        	}
+            100% {
+        		left: 0;
+                bottom: 0;
+                opacity: 1;
+        	}
+        }
+
+        .animateLogoPart2{
+            animation: logoAnimation2 3s ease 1;
+            animation-fill-mode: forwards;
+        }
+
+        @keyframes logoAnimation2{
+        	0% {
+                left: 52px;/*calc(var(--logoDrawing2Left) + var(--translateXinitial));*/
+                bottom: 53px;/*calc(var(--logoDrawing2Bottom) + var(--translateYinitial));*/
+                opacity: 0;
+        	}
+        	10% {
+        		left: 52px;/*calc(var(--logoDrawing2Left) + var(--translateXinitial));*/
+                bottom: 53px;/*calc(var(--logoDrawing2Bottom) + var(--translateYinitial));*/
+                opacity: 0;
+        	}
+            46% {
+        		left: 22px;/*var(--logoDrawing2Left);*/
+                bottom: var(--logoDrawing2Bottom);
+                opacity: 1;
+        	}
+            100% {
+        		left: 22px;/*var(--logoDrawing2Left);*/
+                bottom: var(--logoDrawing2Bottom);
+                opacity: 1;
+        	}
+        }
+        
+        .buttonDesign2{
+        	width: var(--buttonWidth);
+        	height: var(--buttonHeight);
+        	font-family: Urbanist;
+  			font-size: var(--buttonFontSize3);
+  			background-color: rgba(70, 48, 0, 0.0);/*#f0f723;*/
+           	color: rgba(225, 180, 0, 1.0);
+           	cursor: pointer;
+           	border-radius: 40px;
+           	border: 3px solid rgba(70, 48, 0, 1.0);
+           	/*font-weight: bold;*/
+            margin-bottom: var(--buttonBottomMargin);
+            transition: background-color 0.3s;
+            animation: buttonBorderAnimation2 7s ease-in-out infinite;
+        }
+		
+		.buttonDesign{
+        	width: var(--buttonWidth);
+        	height: var(--buttonHeight);
+            text-align: center;
+        	font-family: Urbanist;
+  			font-size: var(--buttonFontSize3);
+  			background-color: rgba(80, 0, 80, 0.0);/*#f0f723;*/
+           	color: var(--titleColor);
+           	cursor: pointer;
+           	border-radius: 40px;
+           	border: 3px solid rgba(80, 0, 80, 1.0);
+           	/*font-weight: bold;*/
+            margin-bottom: var(--buttonBottomMargin);
+            transition: background-color 0.3s;
+            animation: buttonBorderAnimation 7s ease-in-out infinite;
+        }
+        
+        .buttonDesign:hover{
+        	background-color: rgba(80, 0, 80, 1.0); /*saturate(120%);*/
+        }
+		
+		.buttonDesign2:hover{
+        	background-color: rgba(70, 48, 0, 1.0); /*saturate(120%); rgba(100, 80, 0, 1.0); */
+        }
+        
+        @keyframes buttonBorderAnimation{
+        	0% {
+        		border: 3px solid rgba(80, 0, 80, 1.0);
+        	}
+        	50% {
+        		border: 3px solid rgba(80, 0, 80, 0.0);
+        	}
+        	100% {
+        		border: 3px solid rgba(80, 0, 80, 1.0);
+        	}
+        }
+		
+		@keyframes buttonBorderAnimation2{
+        	0% {
+        		border: 3px solid rgba(70, 48, 0, 1.0);
+        	}
+        	50% {
+        		border: 3px solid rgba(70, 48, 0, 0.0);
+        	}
+        	100% {
+        		border: 3px solid rgba(70, 48, 0, 1.0);
+        	}
+        }
+        
+        #create{
+        	/*background-color: none;*/
+        }
+        
+        #view{
+        	/*background-color: none;*/
+        }
+        
+        #aquire{
+        	/*background-color: none;*/
+        }
+		
+		#loginRegister{
+			font-size: var(--buttonFontSize2);
+		}
+
+        #titleContainer{
+            margin-top: var(--titleTopMargin);
+            margin-bottom: var(--titleBottomMargin);
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        #title{
+        	font-family: 'Urbanist';
+        	font-size: var(--titleFontSize);
+            color: var(--titleColor);
+        }
+
+        .titleAnimationClass{
+            animation: titleAnimation 2s ease-in-out 1;
+            animation-fill-mode: forwards;
+        }
+
+        @keyframes titleAnimation{
+        	0% {
+        		opacity: 0;
+        	}
+        	100% {
+        		opacity: 1;
+        	}
+        }
+        
+        #separator {
+          width: var(--separatorWidth); /* Set the width of the separator to 100% */
+          height: 1px; /* Set the desired height for the line */
+          background-color: var(--titleColor); /* Customize the line color */
+          margin-bottom: var(--separatorBottomMargin);
+        }
+        
+        @media (max-width: 600px) {
+            /* Styles for small screens */
+            
+            #title{}
+        }
+
+        .popup {
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4); /*puoi cambiare il colore di fondo come vuoi*/
+            display: none;
+        }
+
+	    @keyframes fadeInPopup{
+		    0%{
+			    opacity: 0.0;
+		    }
+		    100%{
+			    opacity: 1.0;
+		    }
+	    }
+
+	    .popup-content {
+			position: relative;
+			background-color: #2f0640;
+			margin: 30% auto;
+			padding: 20px;
+			border-radius: var(--popupButtonRadius);
+			width: 200px;
+			height: 300px;
+		}
+
+		.popup-content.animate {
+			animation: fadeInPopup 0.5s ease 1;
+		}
+
+		.popup-content button {
+			position: absolute;
+			bottom: var(--popupButtonRadius);
+			right: var(--popupButtonRadius);
+			color: pink;
+			font-size: 20px;
+			background: none;
+			font-family: 'Urbanist';
+			outline: none;
+			border: none;
+        }
+        .show {
+            display: block;
+        }
+
+        .popupScrollContainer{
+			width: 100%;
+			max-height: 250px;
+			overflow: auto;
+			display: flex;
+			flex-wrap: wrap;
+		}
+
+		.popupScrollContainer::-webkit-scrollbar {
+			width: 0;
+			height: 0;
+		}
+        
+    </style>
+</head>
+<body>
+    <div id="contenuto">
+        <div id="titleContainer">
+    	    <div id="title"></div>
+            <div style="width: var(--spaceWidth);"></div>
+            <div id="logoDrawingContainer">
+                <div id="subContainerLogoDrawing">
+                    <div id="logoDrawing"></div>
+                </div>
+                <div id="logoDrawing2"></div>
+            </div>
+        </div>
+        <div id="separator"></div>
+    	<button id="create" class="buttonDesign"></button>
+    	<button id="view" class="buttonDesign"></button>
+    	<button id="aquire" class="buttonDesign" style="font-size: 45px;"></button>
+		<button id="loginRegister" class="buttonDesign2"></button>
+
+        <div id="myPopup" class="popup">
+            <div class="popup-content">
+                <div class="popupScrollContainer">
+                    <p id="popupTitle" style="color: pink; font-size: 30px; font-family: 'Urbanist';">
+                          Popup Title!
+                    </p>
+                    <div style="width: 90%; height: 1px;"></div>
+                    <p id="popupText" style="font-family: 'Urbanist'; color: pink; font-size: 20px; margin: 0;">
+				        This is a popup box! Leggi e chiudi quando hai finito.
+			        </p>
+                </div>
+                <button id="closePopup">
+			        ok
+                </button>
+            </div>
+        </div>
+
+    </div>
+    
+    <script>
+    	const titleElement = document.getElementById('title');
+	titleElement.textContent = 'Member Pass';
+    titleElement.classList.add('titleAnimationClass');
+
+    document.getElementById('subContainerLogoDrawing').classList.add('animateLogoPart1');
+    document.getElementById('logoDrawing2').classList.add('animateLogoPart2');
+    
+    	const create = document.getElementById('create');
+    	const viewButt = document.getElementById('view');
+    	const aquire = document.getElementById('aquire');
+		const loginRegister = document.getElementById('loginRegister');
+	create.textContent = 'create';
+	viewButt.textContent = 'view';
+	aquire.textContent = 'acquire';
+	loginRegister.textContent = 'login / register';
+	
+	create.addEventListener('click', function() {
+  		window.location.href = "create_11.html"; // create_4 checks the window ratio between height and width, and then chooses create_6 for mobile dvcs if necessary
+	});
+	viewButt.addEventListener('click', function() {
+  		window.location.href = "view_15.html";
+	});
+	aquire.addEventListener('click', function() {
+  		window.location.href = "acquire_4.html";
+	});
+	loginRegister.addEventListener('click', function() {
+  		window.location.href = "login_register_3.html";
+	});
+
+    const popupContentElement = document.querySelector('.popup-content');
+
+	function showPopupWindow(){
+		myPopup.classList.add("show");
+		popupContentElement.classList.toggle('animate');
+	}
+
+	function closePopupWindow(){
+		myPopup.classList.remove("show");
+		popupContentElement.classList.toggle('animate');
+	}
+
+    closePopup.addEventListener("click", function () {
+        closePopupWindow();
+    });
+    window.addEventListener("click", function (event) {
+        if (event.target == myPopup) {
+            closePopupWindow();
+        }
+    });
+
+        const langItaliano = '1';
+		const langDeutsch = '2';
+		const langEnglish = '3';
+		const languagePreferenceKey = 'languageMPSite';
+		var currentLanguage = localStorage.getItem(languagePreferenceKey);
+
+        function setLanguage(language){
+
+			let createButton = document.getElementById('create');
+			let viewButton = document.getElementById('view');
+            let acquireButton = document.getElementById('aquire');
+            document.title = 'Member Pass';
+
+			if (language == langItaliano){
+				createButton.innerHTML = 'creare';
+				viewButton.innerHTML = 'mostra';
+                acquireButton.innerHTML = 'aquista';
+			}else if (language == langDeutsch){
+				createButton.innerHTML = 'erstellen';
+				viewButton.innerHTML = 'zeigen';
+                acquireButton.innerHTML = 'holen';
+			}else if (language == langEnglish){
+				createButton.innerHTML = 'create';
+				viewButton.innerHTML = 'view';
+                acquireButton.innerHTML = 'acquire';
+			}else{
+				createButton.innerHTML = 'create';
+				viewButton.innerHTML = 'view';
+                acquireButton.innerHTML = 'acquire';
+			}
+		}
+
+		function setLanguageAuto(){
+			setLanguage(currentLanguage);
+		}
+
+		setLanguage(currentLanguage);
+	
+    </script>
+    <!-- heremita -->
+</body>
+</html>
+

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body {
+    background-color: none;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  /* Style for the circles */
+  .circle {
+    fill: blue;
+  }
+</style>
+</head>
+<body>
+
+<svg id="svg-container" height="100" width="100">
+  <!-- This is the container for the circles -->
+  <path class="circle" d="M 25 17 A 6 6, 0, 1, 1, 26 17" transform="translate(77, 80)"></path>
+</svg>
+
+<script>
+  // Function to generate a random position within the viewport
+  function getRandomPosition() {
+    const svgWidth = 100; // Width of the SVG container
+    const svgHeight = 100; // Height of the SVG container
+
+    const maxX = window.innerWidth;
+    const maxY = window.innerHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+    console.log(x)
+    console.log(y)
+    console.log("----------")
+
+    return { x, y };
+  }
+
+  // Function to create and append a circle to the SVG container
+  function createCircle() {
+    const svg = document.getElementById("svg-container");
+    const circle = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    circle.setAttribute("class", "circle");
+    circle.setAttribute("d", "M 25 17 A 6 6, 0, 1, 1, 26 17"); // Circle path
+    svg.appendChild(circle);
+
+    // Set the position of the circle
+    const position = getRandomPosition();
+    circle.setAttribute("transform", `translate(${position.x} ${position.y})`);
+  }
+
+  // Create and position 5 circles
+  for (let i = 0; i < 5; i++) {
+    createCircle();
+  }
+</script>
+
+</body>
+</html>
+

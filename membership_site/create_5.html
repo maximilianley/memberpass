@@ -1,0 +1,2516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://fonts.googleapis.com/css?family=Urbanist' rel='stylesheet'>
+    
+    <style>
+    	:root{
+        	--sliderButtonColor: #d20ec8; /*black;*/
+        	--sliderTextColor: white;
+        	--sliderWidth: 80%;
+        	--sliderContainerMarginBottom: 2px;
+        	--sliderContainerHeight: 270px;
+        	--mainCanvasScale: 0.5;
+        	--canvasWidth: calc(var(--mainCanvasScale) * 333px); /*400px;/*650px;*/
+            	--canvasHeight: calc(var(--mainCanvasScale) * 583px);/*700px;/*800px;*/
+            	--canvasBorderRadius: calc(var(--mainCanvasScale) * 50px);/*80px*/
+            	
+            	--factorFrom200: 0.5;
+            	--imageContainerDimension: calc(var(--factorFrom200) * 200px);
+            	--remainingMargin: calc(var(--canvasWidth) - var(--imageContainerDimension));
+            	--circleImageContainerMarginRight: calc(var(--remainingMargin) / 2);
+            	--circleImageContainerMarginTop: calc(0.1 * var(--canvasHeight));
+            	
+            	--pulsare_factor: 0.5;
+            	--pulsare_factor2: calc(var(--mainCanvasScale) * 2);
+            	--marginTopPulsareMain: calc(var(--mainCanvasScale) * 200px);
+            	--durata_goccia: 4s;
+            	--gocciaScaleMainCanvas: calc(var(--mainCanvasScale) * 1.3);
+            	
+            	--titleFontSize: 50px;
+            	--titleColor: #f22ee8;
+            	--titleTopMargin: 100px;
+            	--titleBottomMargin: 150px;
+            	
+            	--sezioniPercentualePrincipale: 80%;
+            	--spazioTraElementi: 100px;
+            	--titoloDescrizioneLargezza: 250px;
+            	--searchFieldIDWidth: 150px;
+            	--searchFieldsSpace: 60px;
+            	--searchForPassViewHeight: 300px;
+            	--marinRightPreRequItem: 10px;
+            	--quadrDimPreRequItem: 80px;
+            	
+            	--coloreDescrizioneTitolo: pink;
+            	--coloreDescrizione: white;
+            	
+            	--titoloMisura: 30px;
+            	--prezzoMisura: 30px;
+            	--descrizioneTitoloMisura: 25px;
+            	--titleDescriptorMarginBottom: 20px;
+            	
+            	--piccoloMargineValori: 5px;
+            	--margineSezioniPrincipali: 70px;
+            	
+            	--font1: 'Urbanist';
+            	
+            	--uploadContainerWidth: 180px;
+            	--uploadIconDimensions: 35px;
+            	--uploadHoverLength: 0.6s;
+            	--uploadColorIdle: pink;
+            	--uploadColorHover: purple; /*#a000a0;*/
+            	
+            	--c1f1: #64a6c2;
+            	--c2f1: #126d3e;
+            	--c3f1: #50f194;
+            	--c4f1: #ca3b77;
+            	
+            	--c1f2: #5f3698;
+		--c2f2: #f76d8a;
+		--c3f2: #ff5733;
+		--c4f2: #72d67f;
+
+		--c1f3: #c84e5b;
+		--c2f3: #a27e3f;
+		--c3f3: #4f86e3;
+		--c4f3: #e93db2;
+
+		--c1f4: #67b09f;
+		--c2f4: #d24c94;
+		--c3f4: #81c79c;
+		--c4f4: #f56a20;
+
+		--c1f5: #5291c7;
+		--c2f5: #e44c75;
+		--c3f5: #b58f32;
+		--c4f5: #3f7295;
+            	
+            	--coloreTesto: #550000;
+    	}
+    	
+    	html{
+    		min-height: 100%;
+  		margin: 0;
+  		padding: 0;
+    	}
+    
+        body {
+            margin: 0;
+            /*padding: 0;*/
+            /*background: linear-gradient(-45deg, #f5a905, #f5bd05, #f5d505, #f5ed05);
+            background: linear-gradient(-15deg, #f5bd05, #f5ed05, #f5ed05, #f5ed05);
+            background: linear-gradient(-15deg, #f5a905, #f5bd05, #f5d505, #f5ed05);
+            background: linear-gradient(to top left, purple 0%, black 100%);*/
+            background: linear-gradient(to top left, #450147 0%, black 100%);
+        }
+        
+        header {
+        	height: 0;
+        }
+        
+        #contenuto {
+        	display: flex;
+        	flex: 1;
+        	flex-direction: column;
+        	justify-content: central;
+            	align-items: center;
+        }
+        
+        #slidersContainer{
+        	margin-top: 0px;
+        	width: var(--sliderWidth);
+        	display: flex;
+        	justify-content: central;
+            	align-items: center;
+        }
+        
+        #slidersContainerMainCanvas{
+        	max-width: 100px;
+        	margin-top: 0px;
+        	margin-left: 0px;
+        	width: var(--sliderWidth);
+        	display: flex;
+        	justify-content: central;
+            	align-items: center;
+        }
+        
+        .stddiv{
+        	font-family: 'Urbanist';
+        }
+        
+        .slidecontainer {
+        	margin-bottom: var(--sliderContainerMarginBottom);
+        	height: var(--sliderContainerHeight);
+  		width: 10px; /*100%;*/
+  		display: flex;
+  		align-items: center;
+            	justify-content: space-between;
+            	flex: 1;
+            	flex-direction: column;
+	}
+	
+	.slidecontainer2 {
+		margin-bottom: 20px;
+  		width: 100%;
+  		display: flex;
+  		align-items: center;
+            	justify-content: space-between;
+	}
+	
+	.layerSliderContainer {
+		margin-bottom: 20px;
+  		width: 80%;
+  		display: flex;
+  		align-items: center;
+            	justify-content: space-between;
+	}
+
+	.slider {
+	  -webkit-appearance: none;
+	  width: 98%;
+	  height: 7px;
+	  border-radius: 5px;
+	  background: darkgrey;
+	  outline: none;
+	  /*border: 1px solid #000;*/
+	  opacity: 0.7;
+	  -webkit-transition: .2s;
+	  transition: opacity .2s;
+	}
+	
+	.slider_vertical {
+	  -webkit-appearance: none;
+	  width: 7px;
+	  height: 95%;
+	  border-radius: 5px;
+	  background: darkgrey;
+	  outline: none;
+	  /*border: 1px solid #000;*/
+	  opacity: 0.7;
+	  -webkit-transition: .2s;
+	  transition: opacity .2s;
+	  appearance: slider-vertical;
+	}
+
+	.slider:hover {
+	  opacity: 1;
+	}
+
+	.slider::-webkit-slider-thumb {
+	  -webkit-appearance: none;
+	  appearance: none;
+	  width: 15px;
+	  height: 15px;
+	  border-radius: 50%;
+	  background: var(--sliderButtonColor);
+	  cursor: pointer;
+	}
+
+	.slider::-moz-range-thumb {
+	  width: 25px;
+	  height: 25px;
+	  border-radius: 50%;
+	  background: var(--sliderButtonColor);
+	  cursor: pointer;
+	}
+	
+	.slider_vertical:hover {
+	  opacity: 1;
+	}
+
+	.slider_vertical::-webkit-slider-thumb {
+	  -webkit-appearance: none;
+	  appearance: none;
+	  width: 15px;
+	  height: 15px;
+	  border-radius: 50%;
+	  background: var(--sliderButtonColor);
+	  cursor: pointer;
+	}
+
+	.slider_vertical::-moz-range-thumb {
+	  width: 25px;
+	  height: 25px;
+	  border-radius: 50%;
+	  background: var(--sliderButtonColor);
+	  cursor: pointer;
+	}
+	
+	#parteSinistra{}
+	
+	#uploadFotoContainer{
+		width: var(--uploadContainerWidth);
+		display: flex;
+  		align-items: center;
+            	justify-content: space-between;
+            	cursor: pointer;
+	}
+	
+	#upload_symbol{
+		/*transform: scale(0.25);*/
+		width: var(--uploadIconDimensions);
+		height: var(--uploadIconDimensions);
+	}
+	
+	#uploadText{
+		font-family: var(--font1);
+		font-size: var(--descrizioneTitoloMisura);
+		color: var(--uploadColorIdle);
+		transition: color var(--uploadHoverLength);
+	}
+	
+	.uploadIconSVG{
+		stroke: var(--uploadColorIdle);
+		transition: stroke var(--uploadHoverLength);
+	}
+	
+	#uploadFotoContainer:hover > #uploadText {
+		color: var(--uploadColorHover);
+	}
+	
+	#uploadFotoContainer:hover .uploadIconSVG {
+		stroke: var(--uploadColorHover);
+	}
+	
+	#canvasContainer{
+		width: var(--canvasWidth);
+		height: var(--canvasHeight);
+		border: 4px solid rgba(0, 0, 0, 1.0);
+		border-radius: var(--canvasBorderRadius);
+		overflow: hidden;
+	}
+	
+	#circleImageContainer{
+		/* supposed to crop the image in this circular area */
+		width: var(--imageContainerDimension);
+		height: var(--imageContainerDimension);
+		border-radius: 50%;
+		margin-top: var(--circleImageContainerMarginTop);
+		margin-left:var(--circleImageContainerMarginRight);
+		background: brown;
+		position: absolute;
+		border: none;
+		overflow: hidden;
+		z-index: 2;
+	}
+	
+	#titleRectRegion{
+		width: var(--canvasWidth);
+		font-family: 'Urbanist';
+		font-size: 25px;
+		display: flex;
+		align-items: center;
+		text-align: center;
+		margin-top: 200px;
+		justify-content: center;
+		position: absolute;
+		background: none;
+		color: gold;
+		z-index: 3;
+	}
+	
+	#canvas{
+		/*width: var(--canvasWidth);
+		height: var(--canvasHeight);*/
+		width: 100%;
+		height: 100%;
+		background-color: orange;
+		transform: scale(--mainCanvasScale);
+		/*filter: blur(40px);*/
+	}
+	
+	#canvas_fondo_forme{
+		width: 100%;
+		height: 100%;
+		background-image: linear-gradient(to top left, orange 0%, red 100%);
+		/*background-color: orange;*/
+	}
+	
+	#canvas_samples{
+		width: 95%;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		overflow: auto;
+		white-space: nowrap;
+		margin-bottom: 50px;
+	}
+	
+	#searchForPassView{
+		width: 100%;
+		height: var(--searchForPassViewHeight);
+		flex: 1;
+		flex-direction: column;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		overflow: auto;
+		white-space: nowrap;
+	}
+	
+	/* Style the track (background) of the scrollbar*/
+	#canvas_samples::-webkit-scrollbar {
+	  width: 0px;
+	  height: 0px;
+	}
+
+	/* Style the thumb (the draggable part of the scrollbar)*/
+	#canvas_samples::-webkit-scrollbar-thumb {
+	  background-color: #888; 
+	  border-radius: 4px;
+	}
+	
+	.horListAttrs{
+		margin-right: 15px;
+	}
+	
+	.canvas_sample_container{
+		min-width: 70px;
+		max-width: 70px;
+		height: 100px;
+		border: 0px solid rgba(0, 0, 0, 0.0);
+		border-radius: 15px;
+		overflow: hidden;
+		cursor: pointer;
+		margin-right: 15px;
+		transition: border 1.0s;
+	}
+	
+	.canvas_sample_container:hover{
+		border: 3px solid rgba(255, 0, 255, 1.0);
+	}
+	
+	#fondo2{
+		/*background-image: linear-gradient(to top left, #a18cd1 0%, #fbc2eb 100%);*/
+		background-image: linear-gradient(to top left, var(--c3f2) 0%, var(--c4f2) 100%);
+	}
+	
+	#fondo_goccia{
+		background-image: linear-gradient(to top left, green 0%, lightgreen 100%);
+	}
+	
+	#fondo_forme{
+		background-image: linear-gradient(to top left, red 0%, orange 100%);
+	}
+	
+	#svg_fondo_forme{
+		width: 100%;
+		height: 100%;
+		filter: blur(5px);
+	}
+	
+	#sample_canvasss{
+		width: 100%;
+		height: 100%;
+		background-color: var(--c4f1); /*pink;*/
+		/*filter: blur(5px);*/
+	}
+	
+	#mainCanvasFondo1{
+		width: 100%;
+		height: 100%;
+		background-color: var(--c4f1);/*orange;*/
+		/*filter: blur(5px);*/
+	}
+	
+	#fondo1{}
+	
+	#pulsare_settings{
+	  background-color: #373737;
+	  display: flex;
+	  justify-content: center;
+	}
+	
+	#titleElement{
+		margin-top: var(--titleTopMargin);
+        	font-family: 'Urbanist';
+        	font-size: var(--titleFontSize);
+            	margin-bottom: var(--titleBottomMargin);
+            	color: var(--titleColor);
+	}
+	
+	#parteCentrale{
+		/*width: var(--sezioniPercentualePrincipale);*/
+		width: 100%; /*var(--sezioneCentraleLargezza);*/
+		display: flex;
+  		align-items: center;
+            	justify-content: space-between;
+            	margin-bottom: var(--margineSezioniPrincipali);
+            	flex: 1;
+        	flex-direction: column;
+	}
+	
+	#parteCanvas{
+		width: 280px;/*100%;*/
+		display: flex;
+  		align-items: center;
+            	justify-content: space-between;
+            	margin-bottom: var(--margineSezioniPrincipali);
+	}
+	
+	#parteInferiore{
+		width: var(--sezioniPercentualePrincipale);
+            	display: flex;
+        	flex: 1;
+        	flex-direction: column;
+        	justify-content: central;
+            	align-items: center;
+	}
+	
+	#parteSearchField{
+		width: 100%;
+		display: flex;
+  		align-items: center;
+            	justify-content: space-between;
+            	flex: 1;
+            	flex-direction: column;
+            	margin-bottom: 10px;
+	}
+	
+	#searchField{
+		width: 100%;
+		height: 40px;
+		border: none;
+		outline: 0px solid rgba(0, 0, 0, 0.4);
+		border-radius: 30px;
+		padding-left: 20px;
+		font-size: var(--descrizioneTitoloMisura);
+		font-family: var(--font1);
+		background-color: rgba(100, 100, 100, 0.4);
+		/*margin-bottom: 20px;*/
+		color: lightgrey;
+		margin-bottom: 10px;
+	}
+	
+	#searchField::placeholder {
+	    opacity: 1;
+	    transition: opacity 0.8s ease-in-out;
+	}
+
+	#searchField.input-active::placeholder {
+	    opacity: 0;
+	}
+	
+	#searchFieldID{
+		width: 100%;
+		height: 40px;
+		border: none;
+		outline: 0px solid rgba(0, 0, 0, 0.4);
+		border-radius: 30px;
+		padding-left: 20px;
+		font-size: var(--descrizioneTitoloMisura);
+		font-family: var(--font1);
+		background-color: rgba(100, 100, 100, 0.4);
+		/*margin-bottom: 20px;*/
+		color: lightgrey;
+	}
+	
+	#searchFieldID::placeholder {
+	    opacity: 1;
+	    transition: opacity 0.8s ease-in-out;
+	}
+
+	#searchFieldID.input-active::placeholder {
+	    opacity: 0;
+	}
+	
+	#areaPreRequisiti{
+		width: 100%;
+		max-height: 300px;
+		overflow: auto;
+		display: flex;
+		flex-wrap: wrap;
+		/*white-space: nowrap;*/
+	}
+	
+	#areaPreRequisiti::-webkit-scrollbar{
+		width: 0;
+		height: 0;
+	}
+	
+	/*#areaPreRequisiti::-webkit-scrollbar-thumb{
+		border-radius: 2px;
+	}*/
+	
+	.areaPreRequisitiDiv{
+		width: var(--quadrDimPreRequItem);
+		height: var(--quadrDimPreRequItem);
+		min-width: var(--quadrDimPreRequItem);
+		min-height: var(--quadrDimPreRequItem);
+		margin-right: var(--marinRightPreRequItem);
+		margin-bottom: 10px;
+		border-radius: 50%;
+		/*background-color: linear-gradient(top left to, orange 0%, red 100%);*/
+		background-image: linear-gradient(to top left, orange 0%, red 100%);
+		z-index: 60;
+	}
+	
+	.eliminareElemento{
+		width: 25px;
+		height: 25px;
+		/*min-width: 20px;
+		min-height: 20px;*/
+		border-radius: 50%;
+		border: 0px solid white;
+		margin-left: auto;
+		margin-bottom: auto;
+		background-color: red;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+		/*position: absolute;*/
+		z-index: 61;
+		transition: outline 0.1s;
+	}
+	
+	.eliminareElemento:hover{
+		outline: 3px solid rgba(80, 0, 80, 1.0);/*rgba(190, 190, 190, 1.0);*/
+	}
+	
+	.eliminareElemento:not(:hover){
+		outline: 0px solid rgba(80, 0, 80, 1.0);/*rgba(190, 190, 190, 1.0);*/
+		transition: outline 0.1s;
+	}
+	
+	.minusSign{
+		width: 12px;
+		height: 3px;
+		background-color: black;
+	}
+	
+	.aelem{
+		width: 80px;
+		height: 80px;
+		border-radius: 50%;
+		background-image: linear-gradient(to top left, orange 0%, red 100%);
+	}
+	
+	#nameDescription{
+		width: var(--titoloDescrizioneLargezza);
+		background: transparent;
+	        border: none;
+	        color: var(--coloreDescrizione);
+	        font-size: var(--descrizioneTitoloMisura);
+	        font-family: 'Urbanist';
+	        text-align: center;
+	        border-bottom: 1px solid var(--coloreDescrizione); /* Set the color and style of the underline */
+	        outline: none;
+	        animation: titleLineAnimation 10s ease-in-out infinite;
+	        margin-top: 10px;
+	        margin-bottom: calc(3*var(--titleDescriptorMarginBottom));
+	}
+	
+	#titleAndPriceBox{
+		display: flex;
+        	flex: 1;
+        	flex-direction: column;
+        	justify-content: central;
+            	align-items: center;
+	}
+	
+	@keyframes titleLineAnimation {
+		0% {
+			border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+		}
+		50% {
+			border-bottom: 1px solid rgba(255, 255, 255, 0);
+		}
+		100% {
+			border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+		}
+	}
+	
+	#titleFieldTitle{
+		color: var(--coloreDescrizioneTitolo);
+	        font-size: var(--titoloMisura);
+	        font-family: 'Urbanist';
+	}
+	
+	#priceField{
+		color: var(--coloreDescrizione);
+	        font-size: var(--prezzoMisura);
+	        font-family: 'Urbanist';
+	        margin-bottom: calc(2*var(--titleDescriptorMarginBottom));
+	}
+	
+	#priceTitle{
+		color: var(--coloreDescrizioneTitolo);
+	        font-size: var(--titoloMisura);
+	        font-family: 'Urbanist';
+	        margin-bottom: var(--titleDescriptorMarginBottom);
+	}
+	
+	.lowLimitDescriptor{
+		margin-right: var(--piccoloMargineValori);
+	}
+	
+	.highLimitDescriptor{
+		margin-left: var(--piccoloMargineValori);
+	}
+	
+	
+	
+	/*IMAGE STYLE*/
+	
+	#cropImgBorder {
+	  width: 200px;
+	  height: 200px;
+	  border-radius: 50%;
+	  border: 2px solid #aaa;
+	  position: absolute;
+	  z-index: 3;
+	}
+    
+        #marker{
+		background-color:#0F0;
+		position:absolute;
+		left:0px;
+		top:0px;
+		width:5px;
+		height:5px;
+		border-radius:5px;
+	}
+	#container{
+		position:absolute;
+		left:0;
+		right:0;
+		top:0;
+		bottom:0;
+		opacity:1;
+		overflow:hidden;
+	}
+	#fgDiv{
+		position:absolute;
+		left:0;
+		right:0;
+		top:0;
+		bottom:0;
+		background-color:#F00;
+		opacity:0;
+	}
+	
+	.innerImageStyle{
+		position: absolute;
+	}
+        
+    </style>
+</head>
+<body>
+    <div id="contenuto">
+    	<div id="titleElement">
+    	</div>
+    	<div id="canvas_samples">
+    		<div class="canvas_sample_container" id="fondo1">
+    			<svg id="sample_canvasss" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" viewBox="-10 -10 120 120">
+    			    <defs>
+    					<style>
+    						    @keyframes rotate {
+							0% {
+							    transform: rotate(0deg);
+							}
+							100% {
+							    transform: rotate(360deg);
+							}
+						    }
+						    .out-top {
+							animation: rotate 20s linear infinite;
+							transform-origin: 13px 25px;
+						    }
+						    .in-top {
+							animation: rotate 10s linear infinite;
+							transform-origin: 13px 25px;
+						    }
+						    .out-bottom {
+							animation: rotate 25s linear infinite;
+							transform-origin: 84px 93px;
+						    }
+						    .in-bottom {
+							animation: rotate 15s linear infinite;
+							transform-origin: 84px 93px;
+						    }
+						    /*#9b5de5 , #f15bb5 , #00bbf9 , #00f5d4*/
+    					</style>
+    			    </defs>
+    			    <path fill="var(--c2f1)" class="out-top" d="M37-5C25.1-14.7,5.7-19.1-9.2-10-28.5,1.8-32.7,31.1-19.8,49c15.5,21.5,52.6,22,67.2,2.3C59.4,35,53.7,8.5,37-5Z"/>
+			    <path fill="var(--c1f1)" class="in-top" d="M20.6,4.1C11.6,1.5-1.9,2.5-8,11.2-16.3,23.1-8.2,45.6,7.4,50S42.1,38.9,41,24.5C40.2,14.1,29.4,6.6,20.6,4.1Z"/>
+			    <path fill="var(--c3f1)" class="out-bottom" d="M105.9,48.6c-12.4-8.2-29.3-4.8-39.4.8-23.4,12.8-37.7,51.9-19.1,74.1s63.9,15.3,76-5.6c7.6-13.3,1.8-31.1-2.3-43.8C117.6,63.3,114.7,54.3,105.9,48.6Z"/>
+			    <path fill="var(--c1f1)" class="in-bottom" d="M102,67.1c-9.6-6.1-22-3.1-29.5,2-15.4,10.7-19.6,37.5-7.6,47.8s35.9,3.9,44.5-12.5C115.5,92.6,113.9,74.6,102,67.1Z"/>
+    			</svg>
+    		</div>
+    		<div class="canvas_sample_container" id="fondo2">
+    			<svg  xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 288 288">
+			    <linearGradient id="PSgrad_0" x1="70.711%" x2="0%" y1="70.711%" y2="0%">
+			      <stop offset="0%" stop-color="rgb(95,54,152)" stop-opacity="1" />
+			      <stop offset="100%" stop-color="rgb(247,109,138)" stop-opacity="1" />
+			    </linearGradient>
+			    <path fill="url(#PSgrad_0)">
+				<animate  repeatCount="indefinite" attributeName="d" dur="10s" values="M37.5,186c-12.1-10.5-11.8-32.3-7.2-46.7c4.8-15,13.1-17.8,30.1-36.7C91,68.8,83.5,56.7,103.4,45 c22.2-13.1,51.1-9.5,69.6-1.6c18.1,7.8,15.7,15.3,43.3,33.2c28.8,18.8,37.2,14.3,46.7,27.9c15.6,22.3,6.4,53.3,4.4,60.2 c-3.3,11.2-7.1,23.9-18.5,32c-16.3,11.5-29.5,0.7-48.6,11c-16.2,8.7-12.6,19.7-28.2,33.2c-22.7,19.7-63.8,25.7-79.9,9.7 c-15.2-15.1,0.3-41.7-16.6-54.9C63,186,49.7,196.7,37.5,186z; M51,171.3c-6.1-17.7-15.3-17.2-20.7-32c-8-21.9,0.7-54.6,20.7-67.1c19.5-12.3,32.8,5.5,67.7-3.4C145.2,62,145,49.9,173,43.4 c12-2.8,41.4-9.6,60.2,6.6c19,16.4,16.7,47.5,16,57.7c-1.7,22.8-10.3,25.5-9.4,46.4c1,22.5,11.2,25.8,9.1,42.6 c-2.2,17.6-16.3,37.5-33.5,40.8c-22,4.1-29.4-22.4-54.9-22.6c-31-0.2-40.8,39-68.3,35.7c-17.3-2-32.2-19.8-37.3-34.8 C48.9,198.6,57.8,191,51,171.3z; M37.5,186c-12.1-10.5-11.8-32.3-7.2-46.7c4.8-15,13.1-17.8,30.1-36.7C91,68.8,83.5,56.7,103.4,45 c22.2-13.1,51.1-9.5,69.6-1.6c18.1,7.8,15.7,15.3,43.3,33.2c28.8,18.8,37.2,14.3,46.7,27.9c15.6,22.3,6.4,53.3,4.4,60.2 c-3.3,11.2-7.1,23.9-18.5,32c-16.3,11.5-29.5,0.7-48.6,11c-16.2,8.7-12.6,19.7-28.2,33.2c-22.7,19.7-63.8,25.7-79.9,9.7 c-15.2-15.1,0.3-41.7-16.6-54.9C63,186,49.7,196.7,37.5,186z "/>
+			    </path>
+			</svg>
+    		</div>
+    		<div class="canvas_sample_container" id="pulsare_settings">
+    			<style>
+    				#pulsare {
+    				  filter: blur(0px);
+    				  margin-top: 20px;
+				  animation: bottom-ripple 1s ease-in-out infinite -50ms;
+				  background-color: #c0b283;
+				  border-radius: 50%;
+				  box-shadow: 0 calc(var(--pulsare_factor)*0.25em) calc(var(--pulsare_factor)*0.25em) rgba(0, 0, 0, 0.4);
+				  height: calc(var(--pulsare_factor)*6em);
+				  position: relative;
+				  width: calc(var(--pulsare_factor)*6em);
+				}
+
+				#pulsare::before,
+				#pulsare::after {
+				  border-radius: inherit;
+				  box-shadow: 0 calc(var(--pulsare_factor)*0.25em) calc(var(--pulsare_factor)*0.25em) rgba(0, 0, 0, 0.4);
+				  content: "";
+				  left: 50%;
+				  position: absolute;
+				  top: 50%;
+				  /*Comedy Central Star Trek cartoon series*/
+				}
+
+				#pulsare::before {
+				  animation: middle-ripple 1s ease-in-out infinite -25ms;
+				  background-color: #dcd0c0;
+				  height: calc(var(--pulsare_factor)*4em);
+				  margin: calc(var(--pulsare_factor)*(-2em)) 0 0 calc(var(--pulsare_factor)*(-2em));
+				  width: calc(var(--pulsare_factor)*4em);
+				}
+
+				#pulsare::after {
+				  animation: top-ripple 1s ease-in-out infinite;
+				  background-color: #f4f4f4;
+				  height: calc(var(--pulsare_factor)*2em);
+				  margin: calc(var(--pulsare_factor)*(-1em)) 0 0 calc(var(--pulsare_factor)*(-1em));
+				  width: calc(var(--pulsare_factor)*2em);
+				}
+
+				@keyframes bottom-ripple {
+				  0% {
+				    box-shadow: 0 calc(var(--pulsare_factor)*0.25em) calc(var(--pulsare_factor)*0.25em) rgba(0, 0, 0, 0.4);
+				    transform: scale(1);
+				  }
+
+				  50% {
+				    box-shadow: 0 calc(var(--pulsare_factor)*0.75em) calc(var(--pulsare_factor)*0.75em) rgba(0, 0, 0, 0.4);
+				    transform: scale(1.25);
+				  }
+				}
+
+				@keyframes middle-ripple {
+				  0% {
+				    box-shadow: 0 calc(var(--pulsare_factor)*0.25em) calc(var(--pulsare_factor)*0.25em) rgba(0, 0, 0, 0.4);
+				    transform: scale(1);
+				  }
+
+				  50% {
+				    box-shadow: 0 calc(var(--pulsare_factor)*0.75em) calc(var(--pulsare_factor)*0.75em) rgba(0, 0, 0, 0.4);
+				    transform: scale(1.1);
+				  }
+				}
+
+				@keyframes top-ripple {
+				  0% {
+				    box-shadow: 0 calc(var(--pulsare_factor)*0.25em) calc(var(--pulsare_factor)*0.25em) rgba(0, 0, 0, 0.4);
+				    transform: scale(1);
+				  }
+
+				  50% {
+				    box-shadow: 0 calc(var(--pulsare_factor)*0.75em) calc(var(--pulsare_factor)*0.75em) rgba(0, 0, 0, 0.4);
+				    transform: scale(1.4);
+				  }
+				}
+    			</style>
+    			<span id="pulsare"></span>
+    		</div>
+    		<div class="canvas_sample_container" id="fondo_goccia">
+    			<style>
+    				.wrap {
+				  position: relative;
+				  width: 100px;
+				  height: 200px;
+				  left: 50%;
+				  margin-left: -50px;
+				  top: 50%;
+				  margin-top: -105px;
+				}
+				
+				#contenuto_goccia{
+					transform: scale(0.25);
+				}
+
+				.drop {
+				  width: 40px;
+				  height: 40px;
+				  left: 50%;
+				  margin-left: -20px;
+				  position: absolute;
+				  animation: drop var(--durata_goccia) cubic-bezier(0.55, 0.085, 0.68, 0.53) 0s infinite;
+				}
+
+				.drop circle {
+				  fill: red;/*#2a96ed;*/
+				}
+
+				.drop-outer {
+				  position: absolute;
+				  box-sizing: border-box;
+				  /* border: 1px solid #333; */
+				  width: 100px;
+				  height: 200px;
+				  overflow: hidden;
+				  border-bottom-right-radius: 50px;
+				  border-bottom-left-radius: 50px;
+				  backface-visibility: hidden;
+				  transform: translate3d(0, 0, 0);
+				  background-clip: padding-box;
+				  -webkit-mask-image: -webkit-radial-gradient(circle, white 100%, black 100%);
+				}
+
+				.ripple {
+				  position: absolute;
+				  box-sizing: border-box;
+				  width: 240px;
+				  height: 240px;
+				  top: 68px;
+				  left: -70px;
+				  perspective: 100;
+				  transform: rotateX(65deg);
+				}
+
+				.ripple .ripple-svg {
+				  position: absolute;
+				  width: 240px;
+				  height: 240px;
+				  opacity: 0;
+				}
+
+				.ripple .ripple-svg circle {
+				   fill: none;
+				   stroke: red;/*#2a96ed;*/
+				   stroke-width: 10px;
+				   stroke-alignment: inner;
+				}
+
+				.ripple-1 {
+				  animation: ripple var(--durata_goccia) cubic-bezier(0.25, 0.46, 0.45, 0.94) 0s infinite;
+				}
+
+				.ripple-1 .ripple-svg {
+				  animation: fade-in-out var(--durata_goccia) linear 0s infinite;
+				}
+
+				.ripple-1 .ripple-svg circle {
+				  animation: border var(--durata_goccia) cubic-bezier(0.25, 0.46, 0.45, 0.94) 0s infinite;
+				}
+
+				.ripple-2 {
+				  animation: ripple var(--durata_goccia) cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s infinite;
+				}
+
+				.ripple-2 .ripple-svg {
+				  animation: fade-in-out var(--durata_goccia) linear 0.2s infinite;
+				}
+
+				.ripple-2 .ripple-svg circle {
+				  animation: border var(--durata_goccia) cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s infinite;
+				}
+
+				.ripple-3 {
+				  animation: ripple var(--durata_goccia) cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.35s infinite;
+				}
+
+				.ripple-3 .ripple-svg {
+				  animation: fade-in-out var(--durata_goccia) linear 0.35s infinite;
+				}
+
+				.ripple-3 .ripple-svg circle {
+				  animation: border var(--durata_goccia) cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.35s infinite;
+				}
+
+
+
+				@keyframes drop {
+				  0% {
+				    transform: scale3d(0.01,0.01,0.01) translateY(0)
+				  }
+				  10% {
+				    transform: scale3d(1,1,1) 
+				  }
+				  44% {
+				    transform: scale3d(1,1,1) translateY(200px)
+				  }
+				  100% {
+				    transform: scale3d(1,1,1) translateY(200px)
+				  }
+				}
+
+				@keyframes fade-in-out {
+				  0% {opacity: 0}
+				  42% {opacity: 0}
+				  52% {opacity: 1}
+				  65% {opacity: 1}
+				  100% {opacity: 0}
+				}
+
+				@keyframes ripple {
+				  0% { transform: rotateX(65deg) scale3d(0.2, 0.2, 0.2) }
+				  42% { transform: rotateX(65deg) scale3d(0.2, 0.2, 0.2) }
+				  100% { transform: rotateX(65deg) scale3d(0.9, 0.9, 0.9) }
+				}
+
+				@keyframes border {
+				  0% { stroke-width: 6px }
+				  42% { stroke-width: 2px }
+				  100% {stroke-width: 1px }
+				}
+    			</style>
+				<div class="wrap" id="contenuto_goccia">
+				  <div class="drop-outer">
+				    <svg class="drop" viewBox="0 0 40 40" version="1.1"
+				    xmlns="http://www.w3.org/2000/svg">
+				    <circle cx="20" cy="20" r="20"/>
+				    </svg>
+				  </div>
+				  <div class="ripple ripple-1">
+				      <svg class="ripple-svg" viewBox="0 0 60 60" version="1.1"
+				    xmlns="http://www.w3.org/2000/svg">
+				    <circle cx="30" cy="30" r="24"/>
+				      </svg>
+				  </div>
+				  <div class="ripple ripple-2">
+				      <svg class="ripple-svg" viewBox="0 0 60 60" version="1.1"
+				    xmlns="http://www.w3.org/2000/svg">
+				    <circle cx="30" cy="30" r="24"/>
+				      </svg>
+				  </div>
+				  <div class="ripple ripple-3">
+				      <svg class="ripple-svg" viewBox="0 0 60 60" version="1.1"
+				    xmlns="http://www.w3.org/2000/svg">
+				    <circle cx="30" cy="30" r="24"/>
+				      </svg>
+				  </div>
+				</div>
+    		</div>
+    		<div class="canvas_sample_container" id="fondo_forme">
+    			<svg id="svg_fondo_forme" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" viewBox="10 10 220 220">
+				<defs>
+					<style>
+						@keyframes translate1s {
+							0%{
+								transform: translate(10px, 20px) rotate(0deg);
+							}
+							33%{
+								transform: translate(110px, -50px) rotate(120deg);
+							}
+							66%{
+								transform: translate(70px, 120px) rotate(240deg);
+							}
+							100%{
+								transform: translate(10px, 20px) rotate(360deg);
+							}
+						}
+						
+						@keyframes rotate1s {
+							0%{
+								transform: rotate(0deg);
+							}
+							100%{
+								transform: rotate(360deg);
+							}
+						}
+						
+						.t1classs{
+							animation: translate1s 30s linear infinite;
+						}
+						
+						@keyframes translate2s {
+							0%{
+								transform: translate(-50px, 150px) rotate(0deg);
+							}
+							33%{
+								transform: translate(50px, 130px) rotate(-120deg);
+							}
+							66%{
+								transform: translate(95px, 60px) rotate(-150deg);
+							}
+							100%{
+								transform: translate(-50px, 150px) rotate(0deg);
+							}
+						}
+						
+						.t2classs{
+							animation: translate2s 20s linear infinite;
+						}
+						
+						@keyframes translate3s {
+							0%{
+								transform: translate(40px, 150px) rotate(0deg);
+							}
+							33%{
+								transform: translate(60px, -40px) rotate(-120deg);
+							}
+							66%{
+								transform: translate(30px, -60px) rotate(-240deg);
+							}
+							100%{
+								transform: translate(40px, 150px) rotate(-360deg);
+							}
+						}
+						
+						.t3classs{
+							animation: translate3s 40s linear infinite;
+							transform-origin: 84px 93px;
+						}
+						
+					</style>
+				</defs>
+				<path class="t1classs" d="M100 10 C130 10, 160 30, 180 60 Q160 80, 140 90 C120 100, 100 120, 70 100 Q40 80, 30 60 C20 40, 40 20, 60 20 Q80 20, 90 30 C100 40, 110 60, 120 90 Q130 120, 140 140 C160 150, 150 160, 100 190 Q80 180, 60 160 C40 140, 20 100, 60 70 Q80 50, 100 10" fill="green">
+				</path>
+				<path class="t2classs" d="M100 10 C130 10, 160 30, 180 60 Q160 80, 140 90 C120 100, 100 120, 70 100 Q40 80, 30 60 C20 40, 40 20, 60 20 Q80 20, 90 30 C100 40, 110 60, 120 90 Q130 120, 140 140 C160 150, 150 160, 100 190 Q80 180, 60 160 C40 140, 20 100, 60 70 Q80 50, 100 10" fill="green">
+				</path>
+				<path class="t3classs" d="M75 7.5 C120 7.5, 142.5 37.5, 120 75 C97.5 112.5, 52.5 112.5, 30 75 C7.5 37.5, 30 7.5, 75 7.5" fill="blue">
+				</path>
+			</svg>
+    		</div>
+    		<!--div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div>
+    		<div class="horListAttrs">sdfolhf</div-->
+    	</div>
+	<div id="parteCentrale">
+		<div class="layerSliderContainer">
+			<div class="stddiv lowLimitDescriptor">L</div>
+			<input id="layerSlider" type="range" min="1" max="4" value="1" class="slider">
+			<div id="currentLayerNumber" class="stddiv highLimitDescriptor">1</div>
+		</div>
+		<div id="parteCanvas">
+			<div id="canvasContainer">
+				<div id="circleImageContainer"></div>
+				<svg id="canvas" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" viewBox="10 10 120 120">
+				    <defs>
+					<style>
+					    @keyframes rotate {
+									 0% {
+						    transform: rotate(0deg);
+						}
+						100% {
+						    transform: rotate(360deg);
+						}
+					    }
+					    .out-top {
+						animation: rotate 20s linear infinite;
+						transform-origin: 13px 25px;
+					    }
+					    .in-top {
+						animation: rotate 10s linear infinite;
+						transform-origin: 13px 25px;
+					    }
+					    .out-bottom {
+						animation: rotate 25s linear infinite;
+						transform-origin: 84px 93px;
+					    }
+					    .in-bottom {
+						animation: rotate 15s linear infinite;
+						transform-origin: 84px 93px;
+					    }
+					</style>
+				    </defs>
+				    <path fill="#9b5de5" class="out-top" d="M37-5C25.1-14.7,5.7-19.1-9.2-10-28.5,1.8-32.7,31.1-19.8,49c15.5,21.5,52.6,22,67.2,2.3C59.4,35,53.7,8.5,37-5Z"/>
+				    <path fill="#f15bb5" class="in-top" d="M20.6,4.1C11.6,1.5-1.9,2.5-8,11.2-16.3,23.1-8.2,45.6,7.4,50S42.1,38.9,41,24.5C40.2,14.1,29.4,6.6,20.6,4.1Z"/>
+				    <path fill="#00bbf9" class="out-bottom" d="M105.9,48.6c-12.4-8.2-29.3-4.8-39.4.8-23.4,12.8-37.7,51.9-19.1,74.1s63.9,15.3,76-5.6c7.6-13.3,1.8-31.1-2.3-43.8C117.6,63.3,114.7,54.3,105.9,48.6Z"/>
+				    <path fill="#00f5d4" class="in-bottom" d="M102,67.1c-9.6-6.1-22-3.1-29.5,2-15.4,10.7-19.6,37.5-7.6,47.8s35.9,3.9,44.5-12.5C115.5,92.6,113.9,74.6,102,67.1Z"/>
+				</svg>
+			</div>
+			<div id="slidersContainerMainCanvas">
+			    	<div class="slidecontainer">
+			    	  <div class="stddiv">R</div>
+				  <input id="redSlider" type="range" min="0" max="255" value="126" class="slider_vertical">
+				</div>
+				<div class="slidecontainer">
+			    	  <div class="stddiv">G</div>
+				  <input id="greenSlider" type="range" min="0" max="255" value="126" class="slider_vertical">
+				</div>
+				<div class="slidecontainer">
+			    	  <div class="stddiv">B</div>
+				  <input id="blueSlider" type="range" min="0" max="255" value="126" class="slider_vertical">
+				</div>
+			</div>
+		</div>
+		<div id="parteSinistra">
+			<div id="titleAndPriceBox">
+				<div id="titleFieldTitle"></div>
+				<input type="text" id="nameDescription" value="Your Title" spellcheck="false"></input>
+				<div id="priceTitle"></div>
+				<div class="slidecontainer2">
+					<div id="lowLimitMain" class="stddiv lowLimitDescriptor">0</div>
+						<input id="euroSlider" type="range" min="0" max="100" value="0" class="slider">
+					<div id="highLimitMain" class="stddiv highLimitDescriptor">100</div>
+				</div>
+				<div class="slidecontainer2">
+					<div class="stddiv lowLimitDescriptor">0</div>
+						<input id="centSlider" type="range" min="0" max="99" value="1" class="slider">
+					<div class="stddiv highLimitDescriptor">99</div>
+				</div>
+				<div id="priceField"></div>
+				
+				<div id="uploadFotoContainer">
+					<div id="uploadText">
+					</div>
+					<div id="upload_symbol">
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+							<rect width="256" height="256" fill="none"/>
+							<polyline class="uploadIconSVG" points="86 82 128 40 170 82" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+							<line class="uploadIconSVG" x1="128" y1="152" x2="128" y2="40" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+							<path class="uploadIconSVG" d="M216,152v56a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V152" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+						</svg>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!--div><input type="text" id="nameDescription" value="Your Title"></input></div-->
+	</div>
+	<div id="parteInferiore">
+		<div id="parteSearchField">
+			<input id="searchField" type="text" spellcheck="false" placeholder="pass name" oninput="mainSearchFieldInput()"></input>
+			<input id="searchFieldID" type="text" inputmode="numeric" spellcheck="false" placeholder="pass id" oninput="idSearchFieldInput()"></input>
+		</div>
+		<div id="areaPreRequisiti">
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+			<div class="areaPreRequisitiDiv">
+				<div class="eliminareElemento">
+					<div class="minusSign"></div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div style="width: 70%; height: 1px; margin-bottom: 100px; margin-top: 0px; background-color: purple;"></div>
+    </div>
+    
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script>
+    
+    	const root = document.documentElement;
+    
+    	// non avere segreti dalla famiglia
+    	const titleElement = document.getElementById('titleElement');
+	titleElement.textContent = 'Style your Pass';
+	
+	const titleElement2 = document.getElementById('titleFieldTitle');
+	titleElement2.textContent = 'Title';
+	
+	const titleElement3 = document.getElementById('priceTitle');
+	titleElement3.textContent = 'Price';
+	
+	const lowLimitMain = document.getElementById('lowLimitMain');
+	lowLimitMain.textContent = '0';
+	
+	const highLimitMain = document.getElementById('highLimitMain');
+	highLimitMain.textContent = '100';
+	
+	const uploadText = document.getElementById('uploadText');
+	uploadText.textContent = 'Upload Foto';
+	
+	var elementsWithMyClass = document.querySelectorAll('.stddiv');
+	    elementsWithMyClass.forEach(function(element) {
+		element.style.color = 'white';
+	    });
+    
+	var centSlider = document.getElementById("centSlider");
+	var euroSlider = document.getElementById("euroSlider");
+	const priceField = document.getElementById("priceField");
+	var output = document.getElementById("demo");
+	//output.innerHTML = slider.value;
+	
+	let euroSymbol = `€`;
+	updatePriceField()
+
+	function updatePriceField(valueMain, valueCent){
+		priceField.textContent = `${valueMain},${valueCent}`+euroSymbol;
+		if (valueMain==0 && valueCent==0){
+			priceField.textContent = "for free"
+		}
+	}
+
+	function updatePriceField(){
+		priceField.textContent = `${euroSlider.value},${centSlider.value}`+euroSymbol;
+		if (euroSlider.value==0 && centSlider.value==0){
+			priceField.textContent = "for free"
+		}
+	}
+
+	centSlider.oninput = function() {
+	  //output.innerHTML = this.value;
+	  updatePriceField(euroSlider.value, this.value);
+	}
+	euroSlider.oninput = function() {
+	  updatePriceField(this.value, centSlider.value);
+	}
+	
+	
+	function rgbToHex(red, green, blue) {
+	  // Ensure the input values are within the valid range (0 to 255)
+	  red = Math.min(255, Math.max(0, red));
+	  green = Math.min(255, Math.max(0, green));
+	  blue = Math.min(255, Math.max(0, blue));
+
+	  // Convert the decimal values to hex and concatenate them
+	  const hexRed = red.toString(16).padStart(2, '0');
+	  const hexGreen = green.toString(16).padStart(2, '0');
+	  const hexBlue = blue.toString(16).padStart(2, '0');
+
+	  // Combine the hex values and return the result
+	  return `#${hexRed}${hexGreen}${hexBlue}`;
+	}
+	
+	function hexToRgb(hex) {
+	  // Remove the "#" character if present
+	  hex = hex.replace(/^#/, '');
+
+	  // Parse the hex values for red, green, and blue
+	  const red = parseInt(hex.substring(0, 2), 16);
+	  const green = parseInt(hex.substring(2, 4), 16);
+	  const blue = parseInt(hex.substring(4, 6), 16);
+
+	  // Return the RGB values as an array
+	  return [red, green, blue];
+	}
+	
+	
+	function getWindowSize() {
+            var width = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+            var height = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
+
+            console.log("Width: " + width + " Height: " + height);
+        }
+
+        // Call the function when the page loads or whenever needed
+        window.onload = getWindowSize;
+        
+        let windowWidth = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+        let windowHeight = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
+        let windowWidthPercent = String(getComputedStyle(root).getPropertyValue('--sezioniPercentualePrincipale'));
+        let searchFieldIDWidth = parseFloat(String(getComputedStyle(root).getPropertyValue('--searchFieldIDWidth')));
+        let midSpace = parseFloat(String(getComputedStyle(root).getPropertyValue('--searchFieldsSpace')));
+        let sezioneWidth = (parseFloat(windowWidthPercent)/100) * windowWidth; // <- questo semicolon è stato aggiunto(?) dopo
+        let ricercaPrincipale = sezioneWidth - midSpace - searchFieldIDWidth;
+        const searchField = document.getElementById('searchField');
+        const searchFieldID = document.getElementById('searchFieldID');
+        //searchFieldID.style.width = `${searchFieldIDWidth}px`;
+        //searchField.style.width = `${ricercaPrincipale}px`;
+        
+        function mainSearchFieldInput(){
+            var inputElement = document.getElementById('searchField');
+
+	    if (inputElement.value.length > 0) {
+		inputElement.classList.add('input-active');
+	    } else {
+		inputElement.classList.remove('input-active');
+	    }
+        }
+        
+        function idSearchFieldInput(){
+            var inputElement = document.getElementById('searchFieldID');
+
+		var inputValue = inputElement.value;
+
+	    // Check if the last entered character is a number
+	    if (!isNumeric(inputValue.charAt(inputValue.length - 1))) {
+		// If not a number, remove the last character
+		inputElement.value = inputValue.slice(0, -1);
+	    }
+
+	    if (inputElement.value.length > 0) {
+		inputElement.classList.add('input-active');
+	    } else {
+		inputElement.classList.remove('input-active');
+	    }
+        }
+        
+        function isNumeric(char) {
+	    return /^\d+$/.test(char);
+	}
+	
+	
+	
+	const style1 = 1;
+	const style2 = 2;
+	const style3 = 3;
+	const style4 = 4;
+	const style5 = 5;
+	var currentStyle = -1;
+	
+	const canvasContainer = document.getElementById('canvasContainer');
+	
+	function fillImageCircleContainer(ciCont){
+	
+		// Create the container div
+		var containerDiv = document.createElement('div');
+		containerDiv.id = 'container';
+
+		// Create the results div
+		var resultsDiv = document.createElement('div');
+		resultsDiv.id = 'results';
+
+		// Create the image element
+		var imageElement = document.createElement('img');
+		imageElement.id = 'image';
+		imageElement.className = 'innerImageStyle';
+		imageElement.src = 'https://wallpapercave.com/wp/KWtB1Bn.jpg';
+
+		// Create the marker div
+		var markerDiv = document.createElement('div');
+		markerDiv.id = 'marker';
+		markerDiv.style.display = 'none';
+		markerDiv.style.left = '283px';
+		markerDiv.style.top = '80px';
+
+		// Append results, image, and marker to the container
+		containerDiv.appendChild(resultsDiv);
+		containerDiv.appendChild(imageElement);
+		containerDiv.appendChild(markerDiv);
+
+		// Create the fgDiv div
+		var fgDiv = document.createElement('div');
+		fgDiv.id = 'fgDiv';
+		
+		ciCont.appendChild(containerDiv);
+		ciCont.appendChild(fgDiv);
+		
+		$(document).ready(function() {
+		
+		var touchDist;
+		var imageW,imageH;
+		var pinchX,pinchY;
+		var offsetX,offsetY;
+		var o_screenX,o_screenY,o_clientX,o_clientY;	
+		var zooming=false;
+		var mode=0;
+		var touchTime;
+		var imageTranslation = { left: 200, top: 60 };
+		var imageScale = { width: 65, height: 43 };
+		
+		let circleImageBG = document.getElementById('circleImageContainer');
+		let mainImage = document.getElementById('image');
+		var rootElement = document.documentElement;
+		var factorFrom200 = getComputedStyle(rootElement).getPropertyValue('--factorFrom200');
+		var parsedFactorFrom200 = parseFloat(factorFrom200);
+
+		function touchstart(e){
+			circleImageBG.style.border = "2px solid blue";
+			circleImageBG.style.overflow = "visible";
+			mainImage.style.opacity = "0.5";
+			touchTime=new Date().valueOf();
+			if (e.touches.length==1){
+				mode=1;
+			  var imageTop = $('#image').position().top;
+			  var imageLeft = $('#image').position().left;
+			  offsetX = e.touches[0].clientX-imageLeft;
+			  offsetY = e.touches[0].clientY-imageTop;
+			}
+			if (e.touches.length==2){
+				mode=2;
+			  var dx = e.touches[0].screenX-e.touches[1].screenX;
+			  var dy = e.touches[0].screenY-e.touches[1].screenY;
+			  pinchX = e.touches[0].clientX+(e.touches[1].clientX-e.touches[0].clientX)/2; 
+			  pinchY = e.touches[0].clientY+(e.touches[1].clientY-e.touches[0].clientY)/2; 
+			  pinchX = pinchX/window.devicePixelRatio;
+		  	  pinchY = pinchY/window.devicePixelRatio;
+			  var imageTop = $('#image').position().top;
+			  var imageLeft = $('#image').position().left;
+			  offsetX = pinchX-imageLeft;
+			  offsetY = pinchY-imageTop;
+			  touchDist = Math.sqrt((dx*dx)+(dy*dy));
+			  $('#marker').css({left:pinchX+'px',top:pinchY+'px'}).show();
+
+			  imageW=$('#image').width();
+			  imageH=$('#image').height();
+			  e.preventDefault();
+			  e.stopPropagation();		  
+			  return false;
+		  }
+		}
+		
+		function touchmove(e){
+			if (e.touches.length==1 && mode==1){
+				ox=e.touches[0].clientX-offsetX;
+				oy=e.touches[0].clientY-offsetY;
+				$('#image').css({position:'absolute',left:ox+'px',top:oy+'px'});
+				e.preventDefault();
+				e.stopPropagation();		  
+				return false;
+			}
+		  if (e.touches.length==2 && mode==2){
+			  var dx = e.touches[0].screenX-e.touches[1].screenX;
+			  var dy = e.touches[0].screenY-e.touches[1].screenY;
+			  var touchDist2 = Math.sqrt((dx*dx)+(dy*dy));
+			  var scale = (((touchDist2/touchDist)-1)*1)+1;
+			  var ox=(pinchX)-(offsetX*scale);
+			  var oy=(pinchY)-(offsetY*scale);
+			  
+			  imageTranslation = { left: ox, top: oy };
+			  imageScale = { width: imageW * scale, height: imageH * scale };
+			  
+			  // Update image CSS
+			/*$('#image').css({
+			    position: 'absolute',
+			    left: imageTranslation.left + 'px',
+			    top: imageTranslation.top + 'px',
+			    width: imageScale.width + 'px',
+			    height: imageScale.height + 'px'
+			});*/
+	      
+	      if ((imageW*scale)>50){
+			    $('#image').css({position:'absolute',left:ox+'px',top:oy+'px',width:(imageW*scale)+'px',height:(imageH*scale)+'px'});
+	      }
+			  e.preventDefault();
+			  e.stopPropagation();		  
+			  return false;
+		  }
+		}
+		
+		function touchend(e){
+			circleImageBG.style.border = "none";
+			circleImageBG.style.overflow = "hidden";
+			mainImage.style.opacity = "1";
+			mode=0;
+			imageW=$('#image').width();
+			imageH=$('#image').height();
+	  		$('#marker').hide();	
+		}
+
+		function mousedown(e){
+	/*		zooming=true;
+			e.touches = new Array(1);
+			e.touches[0] = {};
+			e.touches[0].screenX = e.screenX;
+			e.touches[0].screenY = e.screenY;
+			e.touches[0].clientX = e.clientX;
+			e.touches[0].clientY = e.clientY;
+			touchstart(e);
+			return;
+			console.log(e);
+	*/		e.touches = new Array(2);
+			e.touches[0] = {};
+			e.touches[1] = {};
+			o_screenX = e.screenX-30;
+			o_screenY = e.screenY;
+			o_clientX = e.clientX-30;
+			o_clientY = e.clientY;
+
+			e.touches[0].screenX = e.screenX-30;
+			e.touches[0].screenY = e.screenY;
+			e.touches[1].screenX = e.screenX+30;
+			e.touches[1].screenY = e.screenY;
+			e.touches[0].clientX = e.clientX-30;
+			e.touches[0].clientY = e.clientY;
+			e.touches[1].clientX = e.clientX+30;
+			e.touches[1].clientY = e.clientY;
+			touchstart(e);
+			zooming=true;
+		}
+		function mousemove(e){
+			if (zooming==true){
+	/*			e.touches = new Array(1);
+				e.touches[0] = {};
+				e.touches[0].screenX = e.screenX;
+				e.touches[0].screenY = e.screenY;
+				e.touches[0].clientX = e.clientX;
+				e.touches[0].clientY = e.clientY;
+				touchmove(e);
+				return;
+				console.log(e);
+	*/			e.touches = new Array(2);
+				e.touches[0] = {};
+				e.touches[1] = {};
+				e.touches[0].screenX = o_screenX;
+				e.touches[0].screenY = o_screenY;
+				e.touches[1].screenX = e.screenX+30;
+				e.touches[1].screenY = e.screenY;
+				
+				e.touches[0].clientX = o_clientX;
+				e.touches[0].clientY = o_clientY;
+				e.touches[1].clientX = e.clientX+30;
+				e.touches[1].clientY = e.clientY;
+				touchmove(e);
+			}
+		}
+		
+		function mouseup(e){
+			zooming=false;
+			console.log(e);
+			$('#marker').hide();	
+		}
+		
+		
+		$('#marker').hide()
+	    $('#image').css({position:'absolute',left:'200px',top:'60px',width:'65px',height:'43px'});
+		$('#fgDiv').get(0).addEventListener('touchstart', touchstart, false);
+		$('#fgDiv').get(0).addEventListener('touchmove', touchmove, false);
+		$('#fgDiv').get(0).addEventListener('touchend', touchend, false);
+
+		$('#fgDiv').get(0).addEventListener('mousedown', mousedown, false);
+		$('#fgDiv').get(0).addEventListener('mousemove', mousemove, false);
+		$('#fgDiv').get(0).addEventListener('mouseup', mouseup, false);
+		
+		$('#fgDiv').click(function(){
+			var time=new Date().valueOf()-touchTime;
+			if (time<100){ 
+	     $('#image').css({position:'absolute',left:'0px',top:'60px',width:'65px',height:'43px'});
+	    	}
+		});
+		
+		function sleep(ms) {
+	    		return new Promise(resolve => setTimeout(resolve, ms));
+		}
+		
+		async function resetImageState() {
+		    await sleep(2000);
+		    console.log("Reset image");
+		    imageTranslation = { left: parsedFactorFrom200*30, top: parsedFactorFrom200*30 };
+		    imageScale = { width: parsedFactorFrom200*65, height: parsedFactorFrom200*243 };
+
+		    // Reset image CSS
+		    $('#image').css({
+			position: 'absolute',
+			left: imageTranslation.left + 'px',
+			top: imageTranslation.top + 'px',
+			width: imageScale.width + 'px',
+			height: imageScale.height + 'px'
+		    });
+		}
+		
+		resetImageState();
+		
+		});
+		
+	}
+	
+	function fillTitleContainer(titleRectangle){
+		titleRectangle.textContent = 'Some Title';
+	}
+	
+	let redSlider = document.getElementById("redSlider");
+	let greenSlider = document.getElementById("greenSlider");
+	let blueSlider = document.getElementById("blueSlider");
+	let layerSlider = document.getElementById("layerSlider");
+	
+	function onLayerChange(){
+		let currentLayer = parseInt(layerSlider.value, 10);
+		
+		if (currentStyle == style1){
+			if (currentLayer == 1){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c1f1'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			} else if (currentLayer == 2){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c2f1'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			} else if (currentLayer == 3){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c3f1'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			} else if (currentLayer == 4){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c4f1'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			}
+		}
+		
+		else if (currentStyle == style2){
+			if (currentLayer == 1){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c1f2'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			} else if (currentLayer == 2){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c2f2'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			} else if (currentLayer == 3){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c3f2'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			} else if (currentLayer == 4){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c4f2'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			}
+		}
+		
+		else if (currentStyle == style3){
+			if (currentLayer == 1){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c1f3'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			} else if (currentLayer == 2){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c2f3'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			} else if (currentLayer == 3){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c3f3'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			} else if (currentLayer == 4){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c4f3'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			}
+		}
+		
+		else if (currentStyle == style4){
+			if (currentLayer == 1){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c1f4'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			} else if (currentLayer == 2){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c2f4'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			} else if (currentLayer == 3){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c3f4'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			} else if (currentLayer == 4){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c4f4'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			}
+		}
+		
+		else if (currentStyle == style5){
+			if (currentLayer == 1){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c1f5'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			} else if (currentLayer == 2){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c2f5'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			} else if (currentLayer == 3){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c3f5'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			} else if (currentLayer == 4){
+				let arr = hexToRgb(getComputedStyle(root).getPropertyValue('--c4f5'));
+				redSlider.value = arr[0];
+				greenSlider.value = arr[1];
+				blueSlider.value = arr[2];
+			}
+		}
+		
+		let layerDescriptorElement = document.getElementById('currentLayerNumber');
+		layerDescriptorElement.textContent = String(layerSlider.value);
+	}
+	
+	layerSlider.addEventListener("input", onLayerChange);
+	
+	function setMainCanvas(styleID){
+	
+		canvasContainer.innerHTML = ""; // elimina tutto
+		canvasContainer.removeAttribute("style"); // elimina atributi di stile
+		//canvasContainer.style.filter = 'blur(15px)';
+		var daCircleImageContainer = document.createElement('div');
+		daCircleImageContainer.setAttribute("id", "circleImageContainer");
+		fillImageCircleContainer(daCircleImageContainer);
+		canvasContainer.appendChild(daCircleImageContainer);
+		
+		var titleRectangle = document.createElement('div');
+		titleRectangle.setAttribute("id", "titleRectRegion");
+		fillTitleContainer(titleRectangle);
+		canvasContainer.appendChild(titleRectangle);
+		
+		if (styleID == style1){
+		
+			// Create SVG element
+			var svgElement = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+			svgElement.setAttribute("id", "mainCanvasFondo1");
+			svgElement.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+			svgElement.setAttribute("preserveAspectRatio", "xMidYMid slice");
+			svgElement.setAttribute("viewBox", "-10 -10 120 120");
+
+			// Create defs element
+			var defsElement = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+
+			// Create style element within defs
+			var styleElement = document.createElementNS("http://www.w3.org/2000/svg", "style");
+			styleElement.textContent = `
+			    @keyframes rotate2 {
+				0% {
+				    transform: rotate(0deg);
+				}
+				100% {
+				    transform: rotate(360deg);
+				}
+			    }
+			    .out-top2 {
+				animation: rotate2 20s linear infinite;
+				transform-origin: 13px 25px;
+			    }
+			    .in-top2 {
+				animation: rotate2 10s linear infinite;
+				transform-origin: 13px 25px;
+			    }
+			    .out-bottom2 {
+				animation: rotate2 25s linear infinite;
+				transform-origin: 84px 93px;
+			    }
+			    .in-bottom2 {
+				animation: rotate2 15s linear infinite;
+				transform-origin: 84px 93px;
+			    }
+			`;
+
+			// Append style to defs
+			defsElement.appendChild(styleElement);
+
+			// Append defs to SVG
+			svgElement.appendChild(defsElement);
+
+			// Create path elements
+			var path1 = createPath("var(--c2f1)", "out-top2", "M37-5C25.1-14.7,5.7-19.1-9.2-10-28.5,1.8-32.7,31.1-19.8,49c15.5,21.5,52.6,22,67.2,2.3C59.4,35,53.7,8.5,37-5Z"); // #9b5de5
+			var path2 = createPath("var(--c1f1)", "in-top2", "M20.6,4.1C11.6,1.5-1.9,2.5-8,11.2-16.3,23.1-8.2,45.6,7.4,50S42.1,38.9,41,24.5C40.2,14.1,29.4,6.6,20.6,4.1Z"); // #f15bb5
+			var path3 = createPath("var(--c3f1)", "out-bottom2", "M105.9,48.6c-12.4-8.2-29.3-4.8-39.4.8-23.4,12.8-37.7,51.9-19.1,74.1s63.9,15.3,76-5.6c7.6-13.3,1.8-31.1-2.3-43.8C117.6,63.3,114.7,54.3,105.9,48.6Z"); // #00bbf9
+			var path4 = createPath("var(--c1f1)", "in-bottom2", "M102,67.1c-9.6-6.1-22-3.1-29.5,2-15.4,10.7-19.6,37.5-7.6,47.8s35.9,3.9,44.5-12.5C115.5,92.6,113.9,74.6,102,67.1Z"); // #00f5d4
+
+			// Append paths to SVG
+			svgElement.appendChild(path1);
+			svgElement.appendChild(path2);
+			svgElement.appendChild(path3);
+			svgElement.appendChild(path4);
+
+			// Append SVG to the document body
+			canvasContainer.appendChild(svgElement);
+
+			// Function to create path element
+			function createPath(fill, className, d) {
+			    var pathElement = document.createElementNS("http://www.w3.org/2000/svg", "path");
+			    pathElement.setAttribute("fill", fill);
+			    pathElement.setAttribute("class", className);
+			    pathElement.setAttribute("d", d);
+			    return pathElement;
+			}
+
+		
+		}else if (styleID == style2){
+		
+			//canvasContainer.style.backgroundImage = 'linear-gradient(to top left, #a18cd1 0%, #fbc2eb 100%)';
+			canvasContainer.style.backgroundImage = 'linear-gradient(to top left, var(--c3f2) 0%, var(--c4f2) 100%)';
+		
+			// Create SVG element
+			var svgElement = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+			svgElement.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+			svgElement.setAttribute("x", "0px");
+			svgElement.setAttribute("y", "0px");
+			svgElement.setAttribute("viewBox", "0 0 288 288");
+
+			// Create linear gradient
+			var linearGradient = document.createElementNS("http://www.w3.org/2000/svg", "linearGradient");
+			linearGradient.setAttribute("id", "PSgrad_1");
+			linearGradient.setAttribute("x1", "70.711%");
+			linearGradient.setAttribute("x2", "0%");
+			linearGradient.setAttribute("y1", "70.711%");
+			linearGradient.setAttribute("y2", "0%");
+
+			// Create gradient stops
+			var stop1 = document.createElementNS("http://www.w3.org/2000/svg", "stop");
+			stop1.setAttribute("offset", "0%");
+			stop1.setAttribute("stop-color", "var(--c1f2)"); //"rgb(95,54,152)");
+			stop1.setAttribute("stop-opacity", "1");
+
+			var stop2 = document.createElementNS("http://www.w3.org/2000/svg", "stop");
+			stop2.setAttribute("offset", "100%");
+			stop2.setAttribute("stop-color", "var(--c2f2)"); // "rgb(247,109,138)");
+			stop2.setAttribute("stop-opacity", "1");
+
+			// Append gradient stops to linear gradient
+			linearGradient.appendChild(stop1);
+			linearGradient.appendChild(stop2);
+			
+			var defsElement = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+			
+			defsElement.appendChild(linearGradient);
+
+			// Append linear gradient to SVG
+			// svgElement.appendChild(linearGradient);
+			svgElement.appendChild(defsElement);
+
+			// Create path element
+			var pathElement = document.createElementNS("http://www.w3.org/2000/svg", "path");
+			pathElement.setAttribute("fill", "url(#PSgrad_1)");
+
+			// Create animate element
+			var animateElement = document.createElementNS("http://www.w3.org/2000/svg", "animate");
+			animateElement.setAttribute("repeatCount", "indefinite");
+			animateElement.setAttribute("attributeName", "d");
+			animateElement.setAttribute("dur", "10s");
+			animateElement.setAttribute("values", "M37.5,186c-12.1-10.5-11.8-32.3-7.2-46.7c4.8-15,13.1-17.8,30.1-36.7C91,68.8,83.5,56.7,103.4,45 c22.2-13.1,51.1-9.5,69.6-1.6c18.1,7.8,15.7,15.3,43.3,33.2c28.8,18.8,37.2,14.3,46.7,27.9c15.6,22.3,6.4,53.3,4.4,60.2 c-3.3,11.2-7.1,23.9-18.5,32c-16.3,11.5-29.5,0.7-48.6,11c-16.2,8.7-12.6,19.7-28.2,33.2c-22.7,19.7-63.8,25.7-79.9,9.7 c-15.2-15.1,0.3-41.7-16.6-54.9C63,186,49.7,196.7,37.5,186z; M51,171.3c-6.1-17.7-15.3-17.2-20.7-32c-8-21.9,0.7-54.6,20.7-67.1c19.5-12.3,32.8,5.5,67.7-3.4C145.2,62,145,49.9,173,43.4 c12-2.8,41.4-9.6,60.2,6.6c19,16.4,16.7,47.5,16,57.7c-1.7,22.8-10.3,25.5-9.4,46.4c1,22.5,11.2,25.8,9.1,42.6 c-2.2,17.6-16.3,37.5-33.5,40.8c-22,4.1-29.4-22.4-54.9-22.6c-31-0.2-40.8,39-68.3,35.7c-17.3-2-32.2-19.8-37.3-34.8 C48.9,198.6,57.8,191,51,171.3z; M37.5,186c-12.1-10.5-11.8-32.3-7.2-46.7c4.8-15,13.1-17.8,30.1-36.7C91,68.8,83.5,56.7,103.4,45 c22.2-13.1,51.1-9.5,69.6-1.6c18.1,7.8,15.7,15.3,43.3,33.2c28.8,18.8,37.2,14.3,46.7,27.9c15.6,22.3,6.4,53.3,4.4,60.2 c-3.3,11.2-7.1,23.9-18.5,32c-16.3,11.5-29.5,0.7-48.6,11c-16.2,8.7-12.6,19.7-28.2,33.2c-22.7,19.7-63.8,25.7-79.9,9.7 c-15.2-15.1,0.3-41.7-16.6-54.9C63,186,49.7,196.7,37.5,186z");
+
+			// Append animate element to path
+			pathElement.appendChild(animateElement);
+
+			// Append path to SVG
+			svgElement.appendChild(pathElement);
+			
+			canvasContainer.appendChild(svgElement);
+		
+		}else if (styleID == style3){
+		
+			canvasContainer.style.backgroundColor = '#373737';
+			//canvasContainer.style.display = 'flex';
+			//canvasContainer.style.justifyContent = 'center';
+			
+			const pulsareContainerContainer_stupid_I_know = document.createElement('div');
+			pulsareContainerContainer_stupid_I_know.width = "100%";
+			pulsareContainerContainer_stupid_I_know.height = "100%";
+			pulsareContainerContainer_stupid_I_know.style.display = 'flex';
+			pulsareContainerContainer_stupid_I_know.style.justifyContent = 'center';
+
+			const pulsareContainer = document.createElement('span');
+			pulsareContainer.id = 'pulsare2';
+
+			const styleElement = document.createElement('style');
+			styleElement.textContent = `
+			    #pulsare2 {
+			      filter: blur(0px);
+			      margin-top: var(--marginTopPulsareMain);
+			      animation: bottom-ripple2 1s ease-in-out infinite -50ms;
+			      background-color: #c0b283;
+			      border-radius: 50%;
+			      box-shadow: 0 calc(var(--pulsare_factor2)*0.25em) calc(var(--pulsare_factor2)*0.25em) rgba(0, 0, 0, 0.4);
+			      height: calc(var(--pulsare_factor2)*6em);
+			      position: relative;
+			      width: calc(var(--pulsare_factor2)*6em);
+			    }
+
+			    #pulsare2::before,
+			    #pulsare2::after {
+			      border-radius: inherit;
+			      box-shadow: 0 calc(var(--pulsare_factor2)*0.25em) calc(var(--pulsare_factor2)*0.25em) rgba(0, 0, 0, 0.4);
+			      content: "";
+			      left: 50%;
+			      position: absolute;
+			      top: 50%;
+			    }
+
+			    #pulsare2::before {
+			      animation: middle-ripple2 1s ease-in-out infinite -25ms;
+			      background-color: #dcd0c0;
+			      height: calc(var(--pulsare_factor2)*4em);
+			      margin: calc(var(--pulsare_factor2)*(-2em)) 0 0 calc(var(--pulsare_factor2)*(-2em));
+			      width: calc(var(--pulsare_factor2)*4em);
+			    }
+
+			    #pulsare2::after {
+			      animation: top-ripple2 1s ease-in-out infinite;
+			      background-color: #f4f4f4;
+			      height: calc(var(--pulsare_factor2)*2em);
+			      margin: calc(var(--pulsare_factor2)*(-1em)) 0 0 calc(var(--pulsare_factor2)*(-1em));
+			      width: calc(var(--pulsare_factor2)*2em);
+			    }
+
+			    @keyframes bottom-ripple2 {
+			      0% {
+				box-shadow: 0 calc(var(--pulsare_factor2)*0.25em) calc(var(--pulsare_factor2)*0.25em) rgba(0, 0, 0, 0.4);
+				transform: scale(1);
+			      }
+
+			      50% {
+				box-shadow: 0 calc(var(--pulsare_factor2)*0.75em) calc(var(--pulsare_factor2)*0.75em) rgba(0, 0, 0, 0.4);
+				transform: scale(1.25);
+			      }
+			    }
+
+			    @keyframes middle-ripple2 {
+			      0% {
+				box-shadow: 0 calc(var(--pulsare_factor2)*0.25em) calc(var(--pulsare_factor2)*0.25em) rgba(0, 0, 0, 0.4);
+				transform: scale(1);
+			      }
+
+			      50% {
+				box-shadow: 0 calc(var(--pulsare_factor2)*0.75em) calc(var(--pulsare_factor2)*0.75em) rgba(0, 0, 0, 0.4);
+				transform: scale(1.1);
+			      }
+			    }
+
+			    @keyframes top-ripple2 {
+			      0% {
+				box-shadow: 0 calc(var(--pulsare_factor2)*0.25em) calc(var(--pulsare_factor2)*0.25em) rgba(0, 0, 0, 0.4);
+				transform: scale(1);
+			      }
+
+			      50% {
+				box-shadow: 0 calc(var(--pulsare_factor2)*0.75em) calc(var(--pulsare_factor2)*0.75em) rgba(0, 0, 0, 0.4);
+				transform: scale(1.4);
+			      }
+			    }
+			`;
+			
+			canvasContainer.appendChild(styleElement);
+			pulsareContainerContainer_stupid_I_know.appendChild(pulsareContainer);
+			canvasContainer.appendChild(pulsareContainerContainer_stupid_I_know);
+		
+		}else if (styleID == style4){
+			
+			// Create a style element and set its content
+			var styleElement = document.createElement('style');
+			styleElement.textContent = `
+			    .wrapG {
+				position: relative;
+				width: 100px;
+				height: 200px;
+				left: 50%;
+				margin-left: -50px;
+				top: 50%;
+				margin-top: -105px;
+			    }
+
+			    #contenuto_gocciaG {
+				transform: scale(var(--gocciaScaleMainCanvas));
+			    }
+
+			    .dropG {
+				width: 40px;
+				height: 40px;
+				left: 50%;
+				margin-left: -20px;
+				position: absolute;
+				animation: dropG var(--durata_goccia) cubic-bezier(0.55, 0.085, 0.68, 0.53) 0s infinite;
+			    }
+
+			    .dropG circle {
+				fill: red;
+			    }
+
+			    .drop-outerG {
+				position: absolute;
+				box-sizing: border-box;
+				width: 100px;
+				height: 200px;
+				overflow: hidden;
+				border-bottom-right-radius: 50px;
+				border-bottom-left-radius: 50px;
+				backface-visibility: hidden;
+				transform: translate3d(0, 0, 0);
+				background-clip: padding-box;
+				-webkit-mask-image: -webkit-radial-gradient(circle, white 100%, black 100%);
+			    }
+
+			    .rippleG {
+				position: absolute;
+				box-sizing: border-box;
+				width: 240px;
+				height: 240px;
+				top: 68px;
+				left: -70px;
+				perspective: 100;
+				transform: rotateX(65deg);
+			    }
+
+			    .rippleG .ripple-svgG {
+				position: absolute;
+				width: 240px;
+				height: 240px;
+				opacity: 0;
+			    }
+
+			    .rippleG .ripple-svgG circle {
+				fill: none;
+				stroke: red;
+				stroke-width: 10px;
+				stroke-alignment: inner;
+			    }
+
+			    .ripple-1G {
+				animation: rippleG var(--durata_goccia) cubic-bezier(0.25, 0.46, 0.45, 0.94) 0s infinite;
+			    }
+
+			    .ripple-1G .ripple-svgG {
+				animation: fade-in-out var(--durata_goccia) linear 0s infinite;
+			    }
+
+			    .ripple-1G .ripple-svgG circle {
+				animation: border var(--durata_goccia) cubic-bezier(0.25, 0.46, 0.45, 0.94) 0s infinite;
+			    }
+
+			    .ripple-2G {
+				animation: rippleG var(--durata_goccia) cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s infinite;
+			    }
+
+			    .ripple-2G .ripple-svgG {
+				animation: fade-in-out var(--durata_goccia) linear 0.2s infinite;
+			    }
+
+			    .ripple-2G .ripple-svgG circle {
+				animation: border var(--durata_goccia) cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s infinite;
+			    }
+
+			    .ripple-3G {
+				animation: rippleG var(--durata_goccia) cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.35s infinite;
+			    }
+
+			    .ripple-3G .ripple-svgG {
+				animation: fade-in-out var(--durata_goccia) linear 0.35s infinite;
+			    }
+
+			    .ripple-3G .ripple-svgG circle {
+				animation: border var(--durata_goccia) cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.35s infinite;
+			    }
+
+			    @keyframes dropG {
+				0% {
+				    transform: scale3d(0.01, 0.01, 0.01) translateY(0);
+				}
+				10% {
+				    transform: scale3d(1, 1, 1);
+				}
+				44% {
+				    transform: scale3d(1, 1, 1) translateY(200px);
+				}
+				100% {
+				    transform: scale3d(1, 1, 1) translateY(200px);
+				}
+			    }
+
+			    @keyframes fade-in-out {
+				0% {
+				    opacity: 0;
+				}
+				42% {
+				    opacity: 0;
+				}
+				52% {
+				    opacity: 1;
+				}
+				65% {
+				    opacity: 1;
+				}
+				100% {
+				    opacity: 0;
+				}
+			    }
+
+			    @keyframes rippleG {
+				0% {
+				    transform: rotateX(65deg) scale3d(0.2, 0.2, 0.2);
+				}
+				42% {
+				    transform: rotateX(65deg) scale3d(0.2, 0.2, 0.2);
+				}
+				100% {
+				    transform: rotateX(65deg) scale3d(0.9, 0.9, 0.9);
+				}
+			    }
+
+			    @keyframes border {
+				0% {
+				    stroke-width: 6px;
+				}
+				42% {
+				    stroke-width: 2px;
+				}
+				100% {
+				    stroke-width: 1px;
+				}
+			    }
+			`;
+
+			// Create the wrap div and its contents
+			var wrapDiv = document.createElement('div');
+			wrapDiv.classList.add('wrapG');
+			wrapDiv.id = 'contenuto_gocciaG';
+
+			var dropOuterDiv = document.createElement('div');
+			dropOuterDiv.classList.add('drop-outerG');
+
+			var dropSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+			dropSvg.classList.add('dropG');
+			dropSvg.setAttribute('viewBox', '0 0 40 40');
+
+			var dropCircle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+			dropCircle.setAttribute('cx', '20');
+			dropCircle.setAttribute('cy', '20');
+			dropCircle.setAttribute('r', '20');
+
+			dropSvg.appendChild(dropCircle);
+			dropOuterDiv.appendChild(dropSvg);
+
+			var rippleDiv1 = createRippleDiv('ripple-1G');
+			var rippleDiv2 = createRippleDiv('ripple-2G');
+			var rippleDiv3 = createRippleDiv('ripple-3G');
+
+			wrapDiv.appendChild(dropOuterDiv);
+			wrapDiv.appendChild(rippleDiv1);
+			wrapDiv.appendChild(rippleDiv2);
+			wrapDiv.appendChild(rippleDiv3);
+
+			// Append the style element and wrap div to gocciaDiv
+			canvasContainer.appendChild(styleElement);
+			canvasContainer.appendChild(wrapDiv);
+			canvasContainer.style.backgroundImage = 'linear-gradient(to top left, green 0%, lightgreen 100%)';
+
+			// Function to create ripple div
+			function createRippleDiv(className) {
+			    var rippleDiv = document.createElement('div');
+			    rippleDiv.classList.add('rippleG', className);
+
+			    var rippleSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+			    rippleSvg.classList.add('ripple-svgG');
+			    rippleSvg.setAttribute('viewBox', '0 0 60 60');
+
+			    var rippleCircle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+			    rippleCircle.setAttribute('cx', '30');
+			    rippleCircle.setAttribute('cy', '30');
+			    rippleCircle.setAttribute('r', '24');
+
+			    rippleSvg.appendChild(rippleCircle);
+			    rippleDiv.appendChild(rippleSvg);
+
+			    return rippleDiv;
+			}
+			
+		}else if (styleID == style5){
+			// Create the SVG element
+			var svgElement = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+			//svgElement.id = "canvas_fondo_forme";
+			svgElement.setAttribute("id", "canvas_fondo_forme");
+			//svgElement.style.filter = 'blur(15px)';
+			svgElement.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+			svgElement.setAttribute("preserveAspectRatio", "xMidYMid slice");
+			svgElement.setAttribute("viewBox", "-80 -30 300 300");// 10 10 220 220
+
+			// Create the <defs> element
+			var defsElement = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+
+			// Create the <style> element inside <defs>
+			var styleElement = document.createElementNS("http://www.w3.org/2000/svg", "style");
+			styleElement.textContent = `
+			    @keyframes translate1 {
+				0%{ transform: translate(10px, 20px) rotate(0deg); }
+				33%{ transform: translate(110px, -50px) rotate(120deg); }
+				66%{ transform: translate(70px, 120px) rotate(240deg); }
+				100%{ transform: translate(10px, 20px) rotate(360deg); }
+			    }
+			    
+			    @keyframes rotate1 {
+				0%{ transform: rotate(0deg); }
+				100%{ transform: rotate(360deg); }
+			    }
+			    
+			    @keyframes translate2 {
+				0%{ transform: translate(-50px, 150px) rotate(0deg); }
+				33%{ transform: translate(50px, 130px) rotate(-120deg); }
+				66%{ transform: translate(95px, 60px) rotate(-150deg); }
+				100%{ transform: translate(-50px, 150px) rotate(0deg); }
+			    }
+			    
+			    @keyframes translate3 {
+				0%{ transform: translate(0px, 150px) rotate(0deg); }
+				33%{ transform: translate(60px, -40px) rotate(-120deg); }
+				66%{ transform: translate(30px, -60px) rotate(-240deg); }
+				100%{ transform: translate(0px, 150px) rotate(-360deg); }
+			    }
+
+			    .t1class { animation: translate1 30s linear infinite; }
+			    .t2class { animation: translate2 20s linear infinite; }
+			    .t3class { animation: translate3 40s linear infinite; transform-origin: 84px 93px; }
+			`;
+
+			// Append <style> to <defs>
+			defsElement.appendChild(styleElement);
+			
+			// Function to create <path> elements
+			function createPath(className, fillColor) {
+			    var pathElement = document.createElementNS("http://www.w3.org/2000/svg", "path");
+			    pathElement.setAttribute("class", className);
+			    
+			    // Set the path data based on the class
+			    switch (className) {
+				case "t1class":
+				    pathElement.setAttribute("d", "M100 10 C160 10, 190 50, 160 100 C130 150, 70 150, 40 100 C10 50, 40 10, 100 10");
+				    break;
+				case "t2class":
+				    pathElement.setAttribute("d", "M100 10 C130 10, 160 30, 180 60 Q160 80, 140 90 C120 100, 100 120, 70 100 Q40 80, 30 60 C20 40, 40 20, 60 20 Q80 20, 90 30 C100 40, 110 60, 120 90 Q130 120, 140 140 C160 150, 150 160, 100 190 Q80 180, 60 160 C40 140, 20 100, 60 70 Q80 50, 100 10");
+				    break;
+				case "t3class":
+				    pathElement.setAttribute("d", "M100 10 C160 10, 190 50, 160 100 C130 150, 70 150, 40 100 C10 50, 40 10, 100 10");
+				    break;
+				default:
+				    break;
+			    }
+    
+			    pathElement.setAttribute("fill", fillColor);
+			    return pathElement;
+			}
+
+			// Create the <path> elements
+			var path1 = createPath("t1class", "green");
+			var path2 = createPath("t2class", "green");
+			var path3 = createPath("t3class", "blue");
+
+			// Append <path> elements to the SVG
+			svgElement.appendChild(defsElement);
+			svgElement.appendChild(path1);
+			svgElement.appendChild(path2);
+			svgElement.appendChild(path3);
+
+			// Append <svg> to the main container
+			canvasContainer.appendChild(svgElement);
+		}
+		
+		onLayerChange();
+		
+	}
+	
+	let sample1 = document.getElementById('fondo1');
+	sample1.addEventListener("click", function() {
+	    currentStyle = style1;
+	    setMainCanvas(style1);
+	});
+	
+	let sample2 = document.getElementById('fondo2');
+	sample2.addEventListener("click", function() {
+	    currentStyle = style2;
+	    setMainCanvas(style2);
+	});
+	
+	let sample3 = document.getElementById('pulsare_settings');
+	sample3.addEventListener("click", function() {
+	    currentStyle = style3;
+	    setMainCanvas(style3);
+	});
+	
+	let sample4 = document.getElementById('fondo_goccia');
+	sample4.addEventListener("click", function() {
+	    currentStyle = style4;
+	    setMainCanvas(style4);
+	});
+	
+	let sample5 = document.getElementById('fondo_forme');
+	sample5.addEventListener("click", function() {
+	    // Your click event handling code here
+	    currentStyle = style5;
+	    setMainCanvas(style5);
+	});
+	
+	
+	function getRGBArray(){
+		return [parseInt(redSlider.value, 10), parseInt(greenSlider.value, 10), parseInt(blueSlider.value, 10)];
+	}
+	
+	function updateColorOnMove(){
+	
+		let currentLayer = parseInt(layerSlider.value, 10);
+		let arr = getRGBArray();
+		let hexString = rgbToHex(arr[0], arr[1], arr[2]);
+	
+		if (currentStyle == style1){
+			if (currentLayer == 1){
+				root.style.setProperty('--c1f1', hexString);
+			}else if (currentLayer == 2){
+				root.style.setProperty('--c2f1', hexString);
+			}else if (currentLayer == 3){
+				root.style.setProperty('--c3f1', hexString);
+			}else if (currentLayer == 4){
+				root.style.setProperty('--c4f1', hexString);
+			}
+		}else if (currentStyle == style2){
+			if (currentLayer == 1){
+				root.style.setProperty('--c1f2', hexString);
+			}else if (currentLayer == 2){
+				root.style.setProperty('--c2f2', hexString);
+			}else if (currentLayer == 3){
+				root.style.setProperty('--c3f2', hexString);
+			}else if (currentLayer == 4){
+				root.style.setProperty('--c4f2', hexString);
+			}
+		}else if (currentStyle == style3){
+			if (currentLayer == 1){
+				root.style.setProperty('--c1f3', hexString);
+			}else if (currentLayer == 2){
+				root.style.setProperty('--c2f3', hexString);
+			}else if (currentLayer == 3){
+				root.style.setProperty('--c3f3', hexString);
+			}else if (currentLayer == 4){
+				root.style.setProperty('--c4f3', hexString);
+			}
+		}else if (currentStyle == style4){
+			if (currentLayer == 1){
+				root.style.setProperty('--c1f4', hexString);
+			}else if (currentLayer == 2){
+				root.style.setProperty('--c2f4', hexString);
+			}else if (currentLayer == 3){
+				root.style.setProperty('--c3f4', hexString);
+			}else if (currentLayer == 4){
+				root.style.setProperty('--c4f4', hexString);
+			}
+		}else if (currentStyle == style5){
+			if (currentLayer == 1){
+				root.style.setProperty('--c1f5', hexString);
+			}else if (currentLayer == 2){
+				root.style.setProperty('--c2f5', hexString);
+			}else if (currentLayer == 3){
+				root.style.setProperty('--c3f5', hexString);
+			}else if (currentLayer == 4){
+				root.style.setProperty('--c4f5', hexString);
+			}
+		}
+	}
+	
+	redSlider.addEventListener("input", updateColorOnMove);
+	greenSlider.addEventListener("input", updateColorOnMove);
+	blueSlider.addEventListener("input", updateColorOnMove);
+	
+	
+	// calcola larghezza di areaPrerequisiti
+	let marginRightRequItem = parseInt(String(getComputedStyle(root).getPropertyValue('--marinRightPreRequItem')));
+	let quadrDimPreRequItem = parseInt(String(getComputedStyle(root).getPropertyValue('--quadrDimPreRequItem')));
+	let areaPreRequ = document.getElementById('areaPreRequisiti');
+	let moduloRest = sezioneWidth % (quadrDimPreRequItem + marginRightRequItem);
+	let newAreaPreRequWidth = sezioneWidth - moduloRest + 5;
+	areaPreRequ.style.width = String(`${newAreaPreRequWidth}`) + "px";
+	
+    </script>
+    
+</body>
+</html>
+
+<!--
+I am not the creator of the entire art, most of it I just used from other creators.
+
+Copyright (c) 2023  - https://www.cssvg.co/Cool%20SVG%20Animations%20On%20Codepen/
+
+Permission is hereby granted, free of charge, to any person 
+obtaining a copy of this software and associated documentation 
+files (the "Software"), to deal in the Software without restriction,
+ including without limitation the rights to use, copy, modify, 
+merge, publish, distribute, sublicense, and/or sell copies of 
+the Software, and to permit persons to whom the Software is 
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall 
+be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, 
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES 
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND 
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT 
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, 
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, 
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER 
+DEALINGS IN THE SOFTWARE.
+
+-->

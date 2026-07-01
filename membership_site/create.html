@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://fonts.googleapis.com/css?family=Urbanist' rel='stylesheet'>
+    
+    <style>
+    	:root{
+        	--sliderButtonColor: black;
+        	--sliderWidth: 80%;
+        	--canvasWidth: 650px;
+            	--canvasHeight: 800px;
+    	}
+    	
+    	html{
+    		min-height: 100%;
+  		margin: 0;
+  		padding: 0;
+    	}
+    
+        body {
+            margin: 0;
+            /*padding: 0;*/
+            /*background: linear-gradient(-45deg, #f5a905, #f5bd05, #f5d505, #f5ed05);
+            background: linear-gradient(-15deg, #f5bd05, #f5ed05, #f5ed05, #f5ed05);*/
+            background: linear-gradient(-15deg, #f5a905, #f5bd05, #f5d505, #f5ed05);
+        }
+        
+        header {
+        	height: 0;
+        }
+        
+        #contenuto {
+        	display: flex;
+        	flex: 1;
+        	flex-direction: column;
+        	justify-content: central;
+            	align-items: center;
+        }
+        
+        #slidersContainer{
+        	width: var(--sliderWidth);
+        	display: flex;
+        	flex: 1;
+        	flex-direction: column;
+        	justify-content: central;
+            	align-items: center;
+        }
+        
+        .stddiv{
+        	font-family: 'Urbanist';
+        }
+        
+        .slidecontainer {
+  		width: 100%;
+  		display: flex;
+  		align-items: center;
+            	justify-content: space-between;
+	}
+
+	.slider {
+	  -webkit-appearance: none;
+	  width: 98%;
+	  height: 7px;
+	  border-radius: 5px;
+	  background: darkgrey;
+	  outline: none;
+	  /*border: 1px solid #000;*/
+	  opacity: 0.7;
+	  -webkit-transition: .2s;
+	  transition: opacity .2s;
+	}
+
+	.slider:hover {
+	  opacity: 1;
+	}
+
+	.slider::-webkit-slider-thumb {
+	  -webkit-appearance: none;
+	  appearance: none;
+	  width: 15px;
+	  height: 15px;
+	  border-radius: 50%;
+	  background: var(--sliderButtonColor);
+	  cursor: pointer;
+	}
+
+	.slider::-moz-range-thumb {
+	  width: 25px;
+	  height: 25px;
+	  border-radius: 50%;
+	  background: var(--sliderButtonColor);
+	  cursor: pointer;
+	}
+	
+	#canvasContainer{
+		width: var(--canvasWidth);
+		height: var(--canvasHeight);
+		border: 4px solid #000;
+		border-radius: 80px;
+		overflow: hidden;
+	}
+	
+	#canvas{
+		/*width: var(--canvasWidth);
+		height: var(--canvasHeight);*/
+		width: 100%;
+		height: 100%;
+		background-color: orange;
+	}
+	
+	.circle{
+        	fill: blue;
+        	filter: blur(20px);/*url(#blurFilter);*/
+        	opacity: 1;
+        }
+        
+        .brutto{
+        	fill: green;
+        	filter: blur(30px);/*url(#blurFilter);*/
+        }
+        
+        .triangolo{
+        	fill:red;
+        	filter: blur(15px);
+        }
+               
+        @media (max-width: 600px) {
+            /* Styles for small screens */
+            
+            :root{}
+        }
+        
+    </style>
+</head>
+<body>
+    <div id="contenuto">
+    	<div id="slidersContainer">
+	    	<div class="slidecontainer">
+	    	  <div class="stddiv">R</div>
+		  <input type="range" min="0" max="255" value="126" class="slider" id="myRange">
+		  <!--p>Value: <span id="demo"></span></p-->
+		</div>
+		<div class="slidecontainer">
+	    	  <div class="stddiv">G</div>
+		  <input type="range" min="0" max="255" value="126" class="slider" id="myRange">
+		</div>
+		<div class="slidecontainer">
+	    	  <div class="stddiv">B</div>
+		  <input type="range" min="0" max="255" value="126" class="slider" id="myRange">
+		</div>
+	</div>
+	<div id="canvasContainer">
+		<svg id="canvas" xmlns="http://www.w3.org/2000/svg">
+		</svg>
+	</div>
+    </div>
+    
+    <script>
+	var slider = document.getElementById("myRange");
+	var output = document.getElementById("demo");
+	//output.innerHTML = slider.value;
+
+	slider.oninput = function() {
+	  //output.innerHTML = this.value;
+	}
+	
+	const circlePixelPerSecond = 5; // at speed = 1.0
+	const circleMaxVelocity = 1.3; // 3.0
+	
+	const triPixelPerSecond = 1;
+	const triMaxVelocity = 0.5;
+	const triDegPerSec = 1;
+	const triMaxRotVel = 0.4;
+	const triScale = 4.0;
+	const triangleAmount = 4;
+	
+	const bruttoPixelPerSecond = 2;
+	const bruttoMaxVelocity = 1;
+	const bruttoDegPerSec = 1;
+	const bruttoMaxRotVel = 1.1;
+	const bruttoScale = 3.5;
+	const bruttoAmount = 15;
+	
+	function getRandomMoveFactor(){
+		const randValue = Math.random();
+		return 2*(randValue - 0.5)
+	}
+	
+	function getRandomSign(){
+		const r = Math.random();
+		if (r<0.5){
+			return -1;
+		}else{
+			return 1;
+		}
+	}
+
+	function getPropertyValueInPixels(propValue) {
+	      const root = document.documentElement; // Get the root element (usually <html>)
+	      const parsedValue = String(propValue);
+	      //console.log(parsedValue)
+
+	      if (parsedValue.includes('vw')) {
+	      	  parsedValue2 = parseFloat(parsedValue)
+		  return (parsedValue2 / 100) * window.innerWidth;
+	      } else if (parsedValue.includes('vh')) {
+	      	  parsedValue2 = parseFloat(parsedValue)
+		  return (parsedValue2 / 100) * window.innerHeight;
+	      } else if (parsedValue.includes('px')) {
+	      	  parsedValue2 = parseFloat(parsedValue)
+		  return parsedValue2;
+	      } /*else if (parsedValue.includes('%')) {
+	      	  parsedValue2 = parseFloat(parsedValue)
+		  return (parsedValue2 / 100) * window.innerWidth; // .innerWidth <-- sbagliato
+	      }*/
+
+	    // Handle other units or unexpected values (return 0 or some default)
+	      console.log("JJJJJkkkkk")
+	      return 0; // You can modify this to return a default value if needed
+	}
+	
+	    const root = document.documentElement;
+	    const xLeftLimit = -30;
+	    const xRightLimit = getPropertyValueInPixels(getComputedStyle(root).getPropertyValue('--canvasWidth'));
+	    const yLowLimit = -30;
+	    const yHighLimit = getPropertyValueInPixels(getComputedStyle(root).getPropertyValue('--canvasHeight'));
+
+	  function getRandomPosition() {
+	  	
+	    const root = document.documentElement; // Get the root element (usually <html>)
+	    const svgWidth = getPropertyValueInPixels(getComputedStyle(root).getPropertyValue('--canvasWidth'));
+	    const svgHeight = getPropertyValueInPixels(getComputedStyle(root).getPropertyValue('--canvasHeight'));
+	    //console.log(`Value of --canvasHeight: ${svgHeight}`);
+
+	    const x = Math.random() * svgWidth;
+	    const y = Math.random() * svgHeight;
+
+	    return { x, y };
+	  }
+	  
+	  const formaBruttaArray = [];
+	  const formaBruttaSpeed = [];
+	  const formaBruttaRotationSpeed = [];
+	  
+	  function createBrutto(){
+	    const svg = document.getElementById("canvas");
+	    const brutto = document.createElementNS("http://www.w3.org/2000/svg", "path");
+	    brutto.setAttribute("class", "brutto");
+	    brutto.setAttribute("d", "M100 10 C130 10, 160 30, 180 60 Q160 80, 140 90 C120 100, 100 120, 70 100 Q40 80, 30 60 C20 40, 40 20, 60 20 Q80 20, 90 30 C100 40, 110 60, 120 90 Q130 120, 140 140 C160 150, 150 160, 100 190 Q80 180, 60 160 C40 140, 20 100, 60 70 Q80 50, 100 10"); // Circle path
+	    
+	    formaBruttaArray.push(brutto);
+	    let initSx = bruttoMaxVelocity * Math.random() * getRandomSign();
+	    let initSy = bruttoMaxVelocity * Math.random() * getRandomSign();
+	    let initSRot = bruttoMaxRotVel * Math.random() * getRandomSign();
+	    formaBruttaSpeed.push([initSx, initSy]); // cose concrete
+	    formaBruttaRotationSpeed.push(initSRot);
+	    svg.appendChild(brutto);
+	    
+	    const position = getRandomPosition();
+	    const initialRot = Math.random()*360;
+	    // and scale
+	    brutto.setAttribute("transform", `translate(${position.x} ${position.y}) rotate(${initialRot})`);
+	  }
+	  
+	  for (let i = 0; i < bruttoAmount; i++) {
+	    createBrutto();
+	  }
+	  
+	  const triArray = [];
+	  const triSpeed = [];
+	  const triRotationSpeed = [];
+	  
+	  function createTri(){
+	    const svg = document.getElementById("canvas");
+	    const brutto = document.createElementNS("http://www.w3.org/2000/svg", "path");
+	    brutto.setAttribute("class", "triangolo");
+	    brutto.setAttribute("d", "M100 10 C160 10, 190 50, 160 100 C130 150, 70 150, 40 100 C10 50, 40 10, 100 10"); // Circle path
+	    
+	    triArray.push(brutto);
+	    let initSx = triMaxVelocity * Math.random() * getRandomSign();
+	    let initSy = triMaxVelocity * Math.random() * getRandomSign();
+	    let initSRot = triMaxRotVel * Math.random() * getRandomSign();
+	    triSpeed.push([initSx, initSy]); // cose concrete
+	    triRotationSpeed.push(initSRot);
+	    svg.appendChild(brutto);
+	    
+	    const position = getRandomPosition();
+	    const initialRot = Math.random()*360;
+	    // and scale
+	    //brutto.style.transformOrigin = `50% 70%`;
+	    brutto.setAttribute("transform", `translate(${position.x} ${position.y}) rotate(${initialRot})`);
+	  }
+	  
+	  for (let i = 0; i < triangleAmount; i++) {
+	    createTri();
+	  }
+	  
+	  const circleArray = [];
+	  const circleSpeedArray = [];
+
+	  // Function to create and append a circle to the SVG container
+	  function createCircle() {
+	    const svg = document.getElementById("canvas");
+	    const circle = document.createElementNS("http://www.w3.org/2000/svg", "path");
+	    circle.setAttribute("class", "circle");
+	    circle.setAttribute("d", "M 25 17 A 26 26, 0, 1, 1, 26 17"); // Circle path
+	    
+	    circleArray.push(circle);
+	    let initSx = circleMaxVelocity * Math.random() * getRandomSign();
+	    let initSy = circleMaxVelocity * Math.random() * getRandomSign();
+	    circleSpeedArray.push([initSx, initSy]); // cose concrete
+	    svg.appendChild(circle);
+
+	    // Set the position of the circle
+	    const position = getRandomPosition();
+	    circle.setAttribute("transform", `translate(${position.x} ${position.y})`);
+	  }
+
+	  // Create and position 5 circles
+	  for (let i = 0; i < 10; i++) {
+	    createCircle();
+	  }
+	  
+	  const updateMillis = 20;
+	  const secondFraction = 1000.0/updateMillis;
+	  
+	  const acceleration = secondFraction/8;
+	  
+	  const accelerationBrutto = secondFraction;
+	  const accelerationRotationBrutto = secondFraction/2;
+	  
+	  const accelerationTri = secondFraction;
+	  const accelerationRotationTri = secondFraction/2;
+	  
+	  function animateCircles(){
+	  
+	  	function updateCircles(){
+	  		for (let i = 0; i < circleArray.length; i++) {
+	  		
+	  			const circleElement = circleArray[i];
+	  			const circleSpeeds = circleSpeedArray[i];
+	  			circleSpeeds[0] += getRandomMoveFactor()/acceleration;
+	  			circleSpeeds[1] += getRandomMoveFactor()/acceleration;
+	  			
+	  			if (circleSpeeds[0] > circleMaxVelocity){
+	  				circleSpeeds[0] = circleMaxVelocity;
+	  			}else if (circleSpeeds[0] < -circleMaxVelocity){
+	  				circleSpeeds[0] = -circleMaxVelocity;
+	  			}
+	  			
+	  			if (circleSpeeds[1] > circleMaxVelocity){
+	  				circleSpeeds[1] = circleMaxVelocity;
+	  			}else if (circleSpeeds[1] < -circleMaxVelocity){
+	  				circleSpeeds[1] = -circleMaxVelocity;
+	  			}
+	  			
+				// Get the current transform value
+				const currentTransform = circleElement.transform.baseVal.getItem(0).matrix;
+
+				// Extract translation values (x and y)
+				const currentX = currentTransform.e;
+				const currentY = currentTransform.f;
+				
+				let newX = currentX + circleSpeeds[0]*circlePixelPerSecond;
+				let newY = currentY + circleSpeeds[1]*circlePixelPerSecond;
+				
+				if (newX < xLeftLimit){
+					newX = xLeftLimit + 1;
+					circleSpeeds[0] = -circleSpeeds[0]; // cambia direzione
+				}
+				
+				if (newX > xRightLimit){
+					newX = xRightLimit - 1;
+					circleSpeeds[0] = -circleSpeeds[0]; // cambia direzione
+				}
+				
+				if (newY < yLowLimit){
+					newY = yLowLimit + 1;
+					circleSpeeds[1] = -circleSpeeds[1]; // cambia direzione
+				}
+				
+				if (newY > yHighLimit){
+					newY = yHighLimit - 1;
+					circleSpeeds[1] = -circleSpeeds[1]; // cambia direzione
+				}
+				
+				circleElement.setAttribute("transform", `translate(${newX} ${newY})`); // attualizazzione della positione
+				
+			}
+			animationTimeout = setTimeout(updateCircles, updateMillis); // attualizza ogni 20ms, invocazione ricorsiva
+	  	}
+	  	// Start the animation
+	    	let animationTimeout = setTimeout(updateCircles, 0);
+	  }
+	  
+	  function animateBrutti(){
+	  	function updateBrutti(){
+	  		for (let i = 0; i < formaBruttaArray.length; i++) {
+	  		
+	  			const bruttoElement = formaBruttaArray[i];
+	  			const bruttoSpeeds = formaBruttaSpeed[i];
+	  			const bruttoRotSpeed = formaBruttaRotationSpeed[i];
+	  			bruttoSpeeds[0] += getRandomMoveFactor()/accelerationBrutto;
+	  			bruttoSpeeds[1] += getRandomMoveFactor()/accelerationBrutto;
+	  			formaBruttaRotationSpeed[i] += getRandomMoveFactor()/accelerationRotationBrutto;
+	  			
+	  			if (bruttoSpeeds[0] > bruttoMaxVelocity){
+	  				bruttoSpeeds[0] = bruttoMaxVelocity;
+	  			}else if (bruttoSpeeds[0] < -bruttoMaxVelocity){
+	  				bruttoSpeeds[0] = -bruttoMaxVelocity;
+	  			}
+	  			
+	  			if (bruttoSpeeds[1] > bruttoMaxVelocity){
+	  				bruttoSpeeds[1] = bruttoMaxVelocity;
+	  			}else if (bruttoSpeeds[1] < -bruttoMaxVelocity){
+	  				bruttoSpeeds[1] = -bruttoMaxVelocity;
+	  			}
+	  			
+	  			if (formaBruttaRotationSpeed[i] > bruttoMaxRotVel){
+	  				formaBruttaRotationSpeed[i] = bruttoMaxRotVel;
+	  			}else if (formaBruttaRotationSpeed[i] < -bruttoMaxRotVel){
+	  				formaBruttaRotationSpeed[i] = -bruttoMaxRotVel;
+	  			}
+	  			
+				// Get the current transform value
+				const currentTransform = bruttoElement.transform.baseVal.getItem(0).matrix;
+
+				// Extract translation values (x and y)
+				const currentX = currentTransform.e;
+				const currentY = currentTransform.f;
+				
+				let newX = currentX + bruttoSpeeds[0]*bruttoPixelPerSecond;
+				let newY = currentY + bruttoSpeeds[1]*bruttoPixelPerSecond;
+				
+				if (newX < xLeftLimit){
+					newX = xLeftLimit + 1;
+					bruttoSpeeds[0] = -bruttoSpeeds[0]; // cambia direzione
+				}
+				
+				if (newX > xRightLimit){
+					newX = xRightLimit - 1;
+					bruttoSpeeds[0] = -bruttoSpeeds[0]; // cambia direzione
+				}
+				
+				if (newY < yLowLimit){
+					newY = yLowLimit + 1;
+					bruttoSpeeds[1] = -bruttoSpeeds[1]; // cambia direzione
+				}
+				
+				if (newY > yHighLimit){
+					newY = yHighLimit - 1;
+					bruttoSpeeds[1] = -bruttoSpeeds[1]; // cambia direzione
+				}
+				
+				const transformList = bruttoElement.transform.baseVal;
+				let currentRotationAngle = 0;
+
+				for (let i = 0; i < transformList.numberOfItems; i++) {
+				  const transform = transformList.getItem(i);
+				  if (transform.type === SVGTransform.SVG_TRANSFORM_ROTATE) {
+				    currentRotationAngle = transform.angle;
+				  }
+				}
+				
+				let newRot = currentRotationAngle + formaBruttaRotationSpeed[i]*bruttoDegPerSec;
+				//console.log(newRot);
+				
+				bruttoElement.setAttribute("transform", `translate(${newX} ${newY}) rotate(${newRot}) scale(${bruttoScale})`); // attualizazzione della positione
+				
+			}
+			animationTimeout = setTimeout(updateBrutti, updateMillis); // attualizza ogni 20ms, invocazione ricorsiva
+	  	}
+	  	let animationTimeout = setTimeout(updateBrutti, 0);
+	  }
+	  
+	  function animateTri(){
+	  	function updateBrutti(){
+	  		for (let i = 0; i < triArray.length; i++) {
+	  		
+	  			const bruttoElement = triArray[i];
+	  			const bruttoSpeeds = triSpeed[i];
+	  			const bruttoRotSpeed = triRotationSpeed[i];
+	  			bruttoSpeeds[0] += getRandomMoveFactor()/accelerationTri;
+	  			bruttoSpeeds[1] += getRandomMoveFactor()/accelerationTri;
+	  			triRotationSpeed[i] += getRandomMoveFactor()/accelerationRotationTri;
+	  			
+	  			if (bruttoSpeeds[0] > triMaxVelocity){
+	  				bruttoSpeeds[0] = triMaxVelocity;
+	  			}else if (bruttoSpeeds[0] < -triMaxVelocity){
+	  				bruttoSpeeds[0] = -triMaxVelocity;
+	  			}
+	  			
+	  			if (bruttoSpeeds[1] > triMaxVelocity){
+	  				bruttoSpeeds[1] = triMaxVelocity;
+	  			}else if (bruttoSpeeds[1] < -triMaxVelocity){
+	  				bruttoSpeeds[1] = -triMaxVelocity;
+	  			}
+	  			
+	  			if (triRotationSpeed[i] > triMaxRotVel){
+	  				triRotationSpeed[i] = triMaxRotVel;
+	  			}else if (triRotationSpeed[i] < -triMaxRotVel){
+	  				triRotationSpeed[i] = -triMaxRotVel;
+	  			}
+	  			
+				// Get the current transform value
+				const currentTransform = bruttoElement.transform.baseVal.getItem(0).matrix;
+
+				// Extract translation values (x and y)
+				const currentX = currentTransform.e;
+				const currentY = currentTransform.f;
+				
+				let newX = currentX + bruttoSpeeds[0]*triPixelPerSecond;
+				let newY = currentY + bruttoSpeeds[1]*triPixelPerSecond;
+				
+				if (newX < xLeftLimit){
+					newX = xLeftLimit + 1;
+					bruttoSpeeds[0] = -bruttoSpeeds[0]; // cambia direzione
+				}
+				
+				if (newX > xRightLimit){
+					newX = xRightLimit - 1;
+					bruttoSpeeds[0] = -bruttoSpeeds[0]; // cambia direzione
+				}
+				
+				if (newY < yLowLimit){
+					newY = yLowLimit + 1;
+					bruttoSpeeds[1] = -bruttoSpeeds[1]; // cambia direzione
+				}
+				
+				if (newY > yHighLimit){
+					newY = yHighLimit - 1;
+					bruttoSpeeds[1] = -bruttoSpeeds[1]; // cambia direzione
+				}
+				
+				const transformList = bruttoElement.transform.baseVal;
+				let currentRotationAngle = 0;
+
+				for (let i = 0; i < transformList.numberOfItems; i++) {
+				  const transform = transformList.getItem(i);
+				  if (transform.type === SVGTransform.SVG_TRANSFORM_ROTATE) {
+				    currentRotationAngle = transform.angle;
+				  }
+				}
+				
+				let newRot = currentRotationAngle + triRotationSpeed[i]*triDegPerSec;
+				//console.log(newRot);
+				
+				bruttoElement.setAttribute("transform", `translate(${newX} ${newY}) rotate(${newRot}) scale(${triScale})`); // attualizazzione della positione
+				
+			}
+			animationTimeout = setTimeout(updateBrutti, updateMillis); // attualizza ogni 20ms, invocazione ricorsiva
+	  	}
+	  	let animationTimeout = setTimeout(updateBrutti, 0);
+	  }
+	  
+	  // Invoke continuous call (for ex. animation)
+	  //animateCircles();
+	  animateBrutti();
+	  animateCircles();
+	  animateTri();
+	
+    </script>
+    
+</body>
+</html>
+

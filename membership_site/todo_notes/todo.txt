@@ -1,0 +1,34 @@
+cosa manca:
+
+- Preisfeld selber tippen
+- Tutorial Controll: mock buy pass, then delete it again
+- Acquisitions: Anzeige mit Häkchen
+- Create: video - animation	- OK
+- slideable Streifen zum swipen, über Ergebnisfenster von gefundenen Pässen  - non è più rilevante - OK
+- pass results swipe horizontally	- OK
+- Acquire: history of searches list .. automatic state Wiederherstellung     - OK
+- scan QR -> back -> auf manchen Androidgeräten bleibt die Ansicht nicht gespeichert. Und auch: während Tutorial, wenn 'back' gehe, und dann nochmal 'back' auf main page, dann geht das Tutorial nicht weiter
+- auf Pass tippen: Animation statt sofortig	- OK
+- Site Titel mit Neon Licht / Aura	- OK
+- Passwort soll vom Browser gemerkt werden, nicht von localStorage
+- gifs
+- page slide animations on tutorial: lock user input, which is click. tap and scroll
+- PC Format
+- Tutorial animation in login_register.html wegen Verschiebung vom 'MyData'-Button
+- main menu: on touch down -> text fade animation; on touch up -> fade back (suggerimento di Vivi)
+- clean up the design a little (for this first version)
+- clean up tutorial timing, duration
+(- considera l'uso del google font 'Lexend' per il testo sui pass)
+
+
+lista da priorizzare:
+
+. Tutorial Controll: mock buy pass, then delete it again [1]
+. scan QR -> back -> auf manchen Androidgeräten bleibt die Ansicht nicht gespeichert. Und auch: während Tutorial, wenn 'back' gehe, und dann nochmal 'back' auf main page, dann geht das Tutorial nicht weiter [2]
+. Passwort soll vom Browser gemerkt werden, nicht von localStorage [3]
+. PC Format [4]
+. gotta set default language, bis jetzt ist glaub ich werder Deutsch, English, o italiano per un nuovo usuario [5]
+
+
+
+

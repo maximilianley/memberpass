@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Compression</title>
+</head>
+<body>
+    <input type="file" id="fileInput" accept="image/*">
+    <br>
+    <canvas id="canvas" style="display:none;"></canvas>
+    <br>
+    <button id="compressBtn">Compress Image</button>
+    <br>
+    <img id="compressedImage" src="" alt="Compressed Image">
+    
+    <script>
+        document.getElementById('fileInput').addEventListener('change', function(event) {
+            var file = event.target.files[0];
+            var reader = new FileReader();
+            reader.onload = function(event) {
+                var img = new Image();
+                img.onload = function() {
+                    var canvas = document.getElementById('canvas');
+                    var ctx = canvas.getContext('2d');
+                    var maxWidth = 800; // Set your desired maximum width
+                    var maxHeight = 600; // Set your desired maximum height
+                    var width = img.width;
+                    var height = img.height;
+                    
+                    // Calculate the new dimensions to maintain aspect ratio
+                    if (width > height) {
+                        if (width > maxWidth) {
+                            height *= maxWidth / width;
+                            width = maxWidth;
+                        }
+                    } else {
+                        if (height > maxHeight) {
+                            width *= maxHeight / height;
+                            height = maxHeight;
+                        }
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    ctx.drawImage(img, 0, 0, width, height);
+                };
+                img.src = event.target.result;
+                let base64Data = event.target.result;
+                let base64inMB = parseFloat(base64Data.length) * (3/4) / (1024 * 1024);
+                console.log(`orig img has ${base64inMB}MB`);
+            };
+            reader.readAsDataURL(file);
+        });
+
+        document.getElementById('compressBtn').addEventListener('click', function() {
+            var canvas = document.getElementById('canvas');
+            var compressedImage = document.getElementById('compressedImage');
+            compressedImage.src = canvas.toDataURL('image/jpeg', 1.5); // Set the desired quality (0.0 - 1.0)
+
+            let base64Data = compressedImage.src;
+            let base64inMB = parseFloat(base64Data.length) * (3/4) / (1024 * 1024);
+            console.log(`compressed img has ${base64inMB}MB`);
+
+            // Reset canvas dimensions to original image dimensions
+            var img = new Image();
+            img.onload = function() {
+                canvas.width = img.width;
+                canvas.height = img.height;
+                canvas.getContext('2d').drawImage(img, 0, 0, img.width, img.height);
+                
+                console.log("second iteration");
+                //compressedImage.src = canvas.toDataURL('image/jpeg', 0.5);
+                compressedImage.src = canvas.toDataURL('image/jpeg', 0.0001);
+                let base64Data = compressedImage.src;
+                let base64inMB = parseFloat(base64Data.length) * (3/4) / (1024 * 1024);
+                console.log(`compressed img has ${base64inMB}MB`);
+            };
+            img.src = compressedImage.src;
+
+            /*
+            canvas.getContext('2d').drawImage(compressedImage, 0, 0, parseInt(compressedImage.style.width.replace('px', '')), parseInt(compressedImage.style.height.replace('px', '')));
+
+            console.log("second iteration");
+            compressedImage.src = canvas.toDataURL('image/jpeg', 0.9);
+            var base64Data = compressedImage.src;
+            var base64inMB = parseFloat(base64Data.length) * (3/4) / (1024 * 1024);
+            console.log(`compressed img has ${base64inMB}MB`);
+            */
+        });
+    </script>
+</body>
+</html>

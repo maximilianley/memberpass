@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+	    <meta charset="UTF-8">
+	    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	    <link href='https://fonts.googleapis.com/css?family=Urbanist' rel='stylesheet'>
+	    <link href='https://fonts.googleapis.com/css?family=Roboto Mono' rel='stylesheet'>
+	    
+	    <style>
+	    	:root{
+			--descrizioneTitoloMisura: 25px;
+			--subTitoloMisura: 30px;
+			--font1: 'Urbanist';
+			--font2: 'Roboto Mono';
+			--color1: rgba(150, 120, 0, 1.0);
+			--color2: purple;
+			--grigioStd: rgba(0, 0, 0, 0.4);
+			--fieldPercent: 85%;
+			--myRadius: 30px;
+	    	}
+	    	
+	    	html{
+	    		min-height: 100%;
+	  		margin: 0;
+	  		padding: 0;
+	    	}
+	    
+		body {
+		    margin: 0;
+		    background: linear-gradient(to top left, #442200 0%, #221100 20%, black 100%);
+		}
+		
+		header {
+			height: 0;
+		}
+		
+		#contenuto {
+			display: flex;
+			flex: 1;
+			flex-direction: column;
+			justify-content: central;
+		    	align-items: center;
+        	}
+        	
+        	#usernameField{}
+        	
+        	#usernameField::placeholder {
+		    opacity: 1;
+		    transition: opacity 0.8s ease-in-out;
+		}
+
+		#usernameField.input-active::placeholder {
+		    opacity: 0;
+		}
+		
+		#passwordField{}
+        	
+        	#passwordField::placeholder {
+		    opacity: 1;
+		    transition: opacity 0.8s ease-in-out;
+		}
+
+		#passwordField.input-active::placeholder {
+		    opacity: 0;
+		}
+		
+		#oldPasswordField{}
+        	
+        	#oldPasswordField::placeholder {
+		    opacity: 1;
+		    transition: opacity 0.8s ease-in-out;
+		}
+
+		#oldPasswordField.input-active::placeholder {
+		    opacity: 0;
+		}
+		
+		#newPasswordField{}
+        	
+        	#newPasswordField::placeholder {
+		    opacity: 1;
+		    transition: opacity 0.8s ease-in-out;
+		}
+
+		#newPasswordField.input-active::placeholder {
+		    opacity: 0;
+		}
+		
+		#newUsernameField{}
+        	
+        	#newUsernameField::placeholder {
+		    opacity: 1;
+		    transition: opacity 0.8s ease-in-out;
+		}
+
+		#newUsernameField.input-active::placeholder {
+		    opacity: 0;
+		}
+		
+		#emailField{}
+        	
+        	#emailField::placeholder {
+		    opacity: 1;
+		    transition: opacity 0.8s ease-in-out;
+		}
+
+		#emailField.input-active::placeholder {
+		    opacity: 0;
+		}
+		
+		#ibanField{}
+        	
+        	#ibanField::placeholder {
+		    opacity: 1;
+		    transition: opacity 0.8s ease-in-out;
+		}
+
+		#ibanField.input-active::placeholder {
+		    opacity: 0;
+		}
+		
+		#screenLogin{
+		}
+		
+		#screenLoggedin{
+		}
+		
+		.credButton{
+			transition: filter 0.3s;
+		}
+		
+		.credButton:hover{
+			filter: brightness(150%);
+		}
+		
+	    </style>
+	</head>
+	<body>
+	    <div id="contenuto">
+	    	<div style="font-size: 50px; color: var(--color1); font-family: var(--font1); margin-top: 70px; margin-bottom: 100px;">
+	    	Account
+	    	</div>
+	    	<div id="screenLogin" style="width: 100%;
+	    		display: flex;
+	    		display: none;
+			flex: 1;
+			flex-direction: column;
+			justify-content: central;
+		    	align-items: center;">
+		    	<input id="usernameField" type="text" spellcheck="false" placeholder="username or eMail" oninput="usernameFieldInput()" style="
+		    	    width: var(--fieldPercent);
+			    height: 40px;
+			    border: none;
+			    outline: 0px solid rgba(0, 0, 0, 0.4);
+			    border: 3px solid var(--color1);
+			    border-radius: var(--myRadius);
+			    padding-left: 20px;
+			    font-size: var(--descrizioneTitoloMisura);
+			    font-family: var(--font1);
+			    background: none;
+			    color: lightgrey;
+			    margin-bottom: 10px;">
+			<input id="passwordField" type="text" spellcheck="false" placeholder="password" oninput="passwordFieldInput()" style="
+		    	    width: var(--fieldPercent);
+			    height: 40px;
+			    outline: 0px solid rgba(0, 0, 0, 0.4);
+			    border: 3px solid var(--color1);
+			    border-radius: var(--myRadius);
+			    padding-left: 20px;
+			    font-size: var(--descrizioneTitoloMisura);
+			    font-family: var(--font1);
+			    background: none;
+			    color: lightgrey;
+			    margin-bottom: 10px;">
+			<button id="loginButt" class="credButton" style="
+		    	    width: var(--fieldPercent);
+			    height: 46px;
+			    border: none;
+			    border-radius: var(--myRadius);
+			    font-size: var(--descrizioneTitoloMisura);
+			    font-family: var(--font1);
+			    background: var(--color1);
+			    color: black;
+			    cursor: pointer;
+			    margin-bottom: 10px;">
+			    Login
+			</button>
+			<button id="registerButt" class="credButton" style="
+		    	    width: var(--fieldPercent);
+			    height: 46px;
+			    border: none;
+			    border-radius: var(--myRadius);
+			    font-size: var(--descrizioneTitoloMisura);
+			    font-family: var(--font1);
+			    background: var(--color1);
+			    color: black;
+			    cursor: pointer;
+			    margin-bottom: 10px;">
+			    Register
+			</button>
+		</div>
+		<div id="screenLoggedin" style="width: 100%;
+	    		display: flex;
+	    		display: flex;
+			flex: 1;
+			flex-direction: column;
+			justify-content: central;
+		    	align-items: center;">
+		    	<input id="oldPasswordField" type="text" spellcheck="false" placeholder="current password" oninput="oldPasswordFieldInput()" style="
+		    	    width: var(--fieldPercent);
+			    height: 40px;
+			    border: none;
+			    outline: 0px solid rgba(0, 0, 0, 0.4);
+			    border: 3px solid var(--color1);
+			    border-radius: var(--myRadius);
+			    padding-left: 20px;
+			    font-size: var(--descrizioneTitoloMisura);
+			    font-family: var(--font1);
+			    background: none;
+			    color: lightgrey;
+			    margin-bottom: 10px;
+			    display: none;">
+			<input id="newPasswordField" type="text" spellcheck="false" placeholder="new password" oninput="passwordFieldInput()" style="
+		    	    width: var(--fieldPercent);
+			    height: 40px;
+			    outline: 0px solid rgba(0, 0, 0, 0.4);
+			    border: 3px solid var(--color1);
+			    border-radius: var(--myRadius);
+			    padding-left: 20px;
+			    font-size: var(--descrizioneTitoloMisura);
+			    font-family: var(--font1);
+			    background: none;
+			    color: lightgrey;
+			    margin-bottom: 10px;">
+			<button id="changePasswordButt" class="credButton" style="
+		    	    width: var(--fieldPercent);
+			    height: 46px;
+			    border: none;
+			    border-radius: var(--myRadius);
+			    font-size: var(--descrizioneTitoloMisura);
+			    font-family: var(--font1);
+			    background: var(--color1);
+			    color: black;
+			    cursor: pointer;
+			    margin-bottom: 10px;">
+			    Change Password
+			</button>
+			<div style="width: 70%; height: 0px; margin-bottom: 50px; margin-top: 40px; background-color: var(--color1);"></div>
+			<input id="newUsernameField" type="text" spellcheck="false" placeholder="new username" oninput="usernameFieldInput()" style="
+		    	    width: var(--fieldPercent);
+			    height: 40px;
+			    outline: 0px solid rgba(0, 0, 0, 0.4);
+			    border: 3px solid var(--color1);
+			    border-radius: var(--myRadius);
+			    padding-left: 20px;
+			    font-size: var(--descrizioneTitoloMisura);
+			    font-family: var(--font1);
+			    background: none;
+			    color: lightgrey;
+			    margin-bottom: 10px;">
+			<button id="changeUsernameButt" class="credButton" style="
+		    	    width: var(--fieldPercent);
+			    height: 46px;
+			    border: none;
+			    border-radius: var(--myRadius);
+			    font-size: var(--descrizioneTitoloMisura);
+			    font-family: var(--font1);
+			    background: var(--color1);
+			    color: black;
+			    cursor: pointer;
+			    margin-bottom: 10px;">
+			    Change Username
+			</button>
+			<div style="width: 70%; height: 0px; margin-bottom: 10px; margin-top: 40px; background-color: var(--color1);"></div>
+			<input id="emailField" type="text" spellcheck="false" placeholder="eMail" oninput="usernameFieldInput()" style="
+		    	    width: var(--fieldPercent);
+			    height: 40px;
+			    border: none;
+			    outline: 0px solid rgba(0, 0, 0, 0.4);
+			    border: 3px solid var(--color1);
+			    border-radius: var(--myRadius);
+			    padding-left: 20px;
+			    font-size: var(--descrizioneTitoloMisura);
+			    font-family: var(--font1);
+			    background: none;
+			    color: lightgrey;
+			    margin-top: 40px;
+			    margin-bottom: 10px;">
+			<button id="emailButt" class="credButton" style="
+		    	    width: var(--fieldPercent);
+			    height: 46px;
+			    border: none;
+			    border-radius: var(--myRadius);
+			    font-size: var(--descrizioneTitoloMisura);
+			    font-family: var(--font1);
+			    background: var(--color1);
+			    color: black;
+			    cursor: pointer;
+			    margin-bottom: 10px;">
+			    Add e-Mail
+			</button>
+			<div style="width: 70%; height: 0px; margin-bottom: 50px; margin-top: 40px; background-color: var(--color1);"></div>
+			<div style="width: var(--fieldPercent); margin-bottom: 0px;">
+				<div style="font-size: 17px; color: grey; font-family: var(--font2);">
+				Current IBAN:
+				</div>
+			</div>
+			<div style="width: var(--fieldPercent); margin-bottom: 10px;">
+				<div style="font-size: 17px; color: grey; font-family: var(--font2);">
+				DE89 3704 0044 0532 0130 00
+				</div>
+			</div>
+			<input id="ibanField" type="text" spellcheck="false" placeholder="new IBAN" oninput="usernameFieldInput()" style="
+		    	    width: var(--fieldPercent);
+			    height: 40px;
+			    border: none;
+			    outline: 0px solid rgba(0, 0, 0, 0.4);
+			    border: 3px solid var(--color1);
+			    border-radius: var(--myRadius);
+			    padding-left: 20px;
+			    font-size: 17px;
+			    font-family: var(--font2);
+			    background: none;
+			    color: lightgrey;
+			    margin-top: 0px;
+			    margin-bottom: 10px;">
+			<button id="changeIBANButt" class="credButton" style="
+		    	    width: var(--fieldPercent);
+			    height: 46px;
+			    border: none;
+			    border-radius: var(--myRadius);
+			    font-size: var(--descrizioneTitoloMisura);
+			    font-family: var(--font1);
+			    background: var(--color1);
+			    color: black;
+			    cursor: pointer;
+			    margin-bottom: 10px;">
+			    Change IBAN
+			</button>
+			<div style="width: 70%; height: 0px; margin-bottom: 50px; margin-top: 40px; background-color: var(--color1);"></div>
+			<button id="languageButt" class="credButton" style="
+		    	    width: var(--fieldPercent);
+			    height: 46px;
+			    border: none;
+			    border-radius: var(--myRadius);
+			    font-size: var(--descrizioneTitoloMisura);
+			    font-family: var(--font1);
+			    background: var(--color1);
+			    color: black;
+			    cursor: pointer;
+			    margin-bottom: 10px;">
+			    Change Language
+			</button>
+			<div style="width: 70%; height: 0px; margin-bottom: 50px; margin-top: 40px; background-color: var(--color1);"></div>
+			<button id="logoutButt" class="credButton" style="
+		    	    width: var(--fieldPercent);
+			    height: 46px;
+			    border: none;
+			    border-radius: var(--myRadius);
+			    font-size: var(--descrizioneTitoloMisura);
+			    font-family: var(--font1);
+			    background: var(--color1);
+			    color: black;
+			    cursor: pointer;
+			    margin-bottom: 10px;">
+			    Logout
+			</button>
+		</div>
+		<div style="width: 70%; height: 0px; margin-bottom: 50px; margin-top: 40px; background-color: var(--color1);"></div>
+		<button id="doneButt" class="credButton" style="
+		    	width: var(--fieldPercent);
+			height: 46px;
+			border: none;
+		        border-radius: var(--myRadius);
+		        font-size: var(--descrizioneTitoloMisura);
+		        font-family: var(--font1);
+		        background: var(--color2);
+		        color: black;
+		        cursor: pointer;
+		        margin-bottom: 100px;">
+		        Done
+		</button>
+	    <div>
+	</body>
+	<script>
+		const root = document.documentElement;
+		
+		let windowWidth = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+		let windowWidthPercent = String(getComputedStyle(root).getPropertyValue('--fieldPercent'));
+		let sezioneWidth = (parseFloat(windowWidthPercent)/100) * windowWidth + 5*3;//3 is the margin thicknes in px// + 1*parseInt(String(getComputedStyle(root).getPropertyValue('--myRadius'))) - 0;
+		const loginButt = document.getElementById('loginButt');
+		loginButt.style.width = `${sezioneWidth}px`;
+		
+		const registerButt = document.getElementById('registerButt');
+		registerButt.style.width = `${sezioneWidth}px`;
+		
+		const changePasswordButt = document.getElementById('changePasswordButt');
+		changePasswordButt.style.width = `${sezioneWidth}px`;
+		
+		const changeUsernameButt = document.getElementById('changeUsernameButt');
+		changeUsernameButt.style.width = `${sezioneWidth}px`;
+		
+		const emailButt = document.getElementById('emailButt');
+		emailButt.style.width = `${sezioneWidth}px`;
+		
+		const logoutButt = document.getElementById('logoutButt');
+		logoutButt.style.width = `${sezioneWidth}px`;
+		
+		const changeIBANButt = document.getElementById('changeIBANButt');
+		changeIBANButt.style.width = `${sezioneWidth}px`;
+		
+		const languageButt = document.getElementById('languageButt');
+		languageButt.style.width = `${sezioneWidth}px`;
+		
+		
+		
+		const doneButt = document.getElementById('doneButt');
+		doneButt.style.width = `${sezioneWidth}px`;
+		
+		
+		
+		function usernameFieldInput(){
+		    var inputElement = document.getElementById('usernameField');
+		    if (inputElement.value.length > 0) {
+			inputElement.classList.add('input-active');
+		    } else {
+			inputElement.classList.remove('input-active');
+		    }
+		    
+		    inputElement = document.getElementById('emailField');
+		    if (inputElement.value.length > 0) {
+			inputElement.classList.add('input-active');
+		    } else {
+			inputElement.classList.remove('input-active');
+		    }
+		    
+		    inputElement = document.getElementById('ibanField');
+		    if (inputElement.value.length > 0) {
+			inputElement.classList.add('input-active');
+		    } else {
+			inputElement.classList.remove('input-active');
+		    }
+		    
+		    inputElement = document.getElementById('newUsernameField');
+		    if (inputElement.value.length > 0) {
+			inputElement.classList.add('input-active');
+		    } else {
+			inputElement.classList.remove('input-active');
+		    }
+		}
+		
+		var newTypedInPwd = ""
+		
+		function passwordFieldInput(){
+		    var inputElement = document.getElementById('passwordField');
+		    if (inputElement.value.length > 0) {
+			inputElement.classList.add('input-active');
+		    } else {
+			inputElement.classList.remove('input-active');
+		    }
+		    
+		    inputElement = document.getElementById('newPasswordField');
+		    if (inputElement.value.length > 0) {
+				inputElement.classList.add('input-active');
+				var inputValue = inputElement.value;
+		    	var lastChar = inputValue.slice(-1);
+		    	newTypedInPwd += lastChar;
+		    	
+		    	var maskedValue = '';
+				for (var i = 0; i <= inputValue.length - 1; i++) {
+				  maskedValue += '&#x25CF;';
+				}
+				
+				var dummyElement = document.createElement('div');
+    			dummyElement.innerHTML = maskedValue;
+				inputElement.value = dummyElement.innerText;
+		    	
+		    } else {
+				inputElement.classList.remove('input-active');
+				newTypedInPwd = "";
+		    }
+		    
+		}
+		
+		function oldPasswordFieldInput(){
+		    var inputElement = document.getElementById('oldPasswordField');
+		    if (inputElement.value.length > 0) {
+			inputElement.classList.add('input-active');
+		    } else {
+			inputElement.classList.remove('input-active');
+		    }
+		}
+	</script>
+</html>
+

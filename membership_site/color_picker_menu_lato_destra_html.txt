@@ -1,0 +1,44 @@
+<div style="position: absolute;display: flex;/* width: 50px; */height: 276px;top: 0px;right: -42px;background: rgba(255, 255, 0, 0.0);justify-content: space-around;flex-direction: column;text-align: center;">
+    <div style="
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    border: 5px solid rgba(255, 0, 0);
+    background: none;
+    cursor: pointer;
+    "></div>
+    
+    <div style="
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    border: 5px solid rgba(255, 255, 0);
+    background: none;
+    cursor: pointer;
+    "></div>
+    <div style="    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    border: 5px solid rgba(0, 255, 0);
+    background: none;
+    cursor: pointer;"></div>
+    
+    <div style="    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    border: 5px solid rgba(0, 255, 255);
+    background: none;
+    cursor: pointer;"></div><div style="    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    border: 5px solid rgba(0, 0, 255);
+    background: none;
+    cursor: pointer;"></div>
+    
+    <div style="    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    border: 5px solid rgba(255, 0, 255);
+    background: none;
+    cursor: pointer;"></div>
+</div>

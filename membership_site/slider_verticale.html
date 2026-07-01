@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .custom-input {
+            border: 1px solid #ccc;
+            padding: 5px;
+            outline: none;
+            font-size: 16px;
+            animation: blink-caret 0.8s step-end infinite;
+        }
+
+        @keyframes blink-caret {
+            to {
+                visibility: hidden;
+            }
+        }
+    </style>
+    <title>Smooth Cursor Animation</title>
+</head>
+<body>
+
+<div class="custom-input" contenteditable="true" role="textbox"></div>
+
+</body>
+</html>
+

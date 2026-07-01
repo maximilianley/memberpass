@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+        }
+
+        #container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        #image {
+            max-width: 100%;
+            max-height: 100%;
+            user-drag: none;
+            user-select: none;
+            transition: filter 0.3s;
+        }
+
+        #circle {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 2px solid white;
+            clip-path: circle(50% at 50% 50%);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+<div id="container">
+    <img id="image" src="your-image.jpg" alt="Your Image">
+    <div id="circle"></div>
+</div>
+
+<script>
+    const container = document.getElementById('container');
+    const image = document.getElementById('image');
+    const circle = document.getElementById('circle');
+
+    let isDragging = false;
+    let startX, startY, startTranslateX, startTranslateY;
+
+    container.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        startTranslateX = parseFloat(getComputedStyle(image).transform.split(', ')[4]) || 0;
+        startTranslateY = parseFloat(getComputedStyle(image).transform.split(', ')[5]) || 0;
+    });
+
+    document.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+
+        const offsetX = e.clientX - startX;
+        const offsetY = e.clientY - startY;
+
+        const newTranslateX = startTranslateX + offsetX;
+        const newTranslateY = startTranslateY + offsetY;
+
+        image.style.transform = `translate(${newTranslateX}px, ${newTranslateY}px)`;
+    });
+
+    document.addEventListener('mouseup', () => {
+        isDragging = false;
+    });
+
+    let scale = 1;
+
+    container.addEventListener('wheel', (e) => {
+        e.preventDefault();
+
+        scale += e.deltaY * -0.01;
+        scale = Math.min(Math.max(0.5, scale), 2); // Limit the scale between 0.5 and 2
+
+        image.style.transform = `translate(${startTranslateX}px, ${startTranslateY}px) scale(${scale})`;
+    });
+
+    function updateCircle() {
+        const rect = image.getBoundingClientRect();
+        const circleRect = circle.getBoundingClientRect();
+
+        if (
+            rect.left < circleRect.left ||
+            rect.right > circleRect.right ||
+            rect.top < circleRect.top ||
+            rect.bottom > circleRect.bottom
+        ) {
+            image.style.filter = 'brightness(0.5)';
+        } else {
+            image.style.filter = 'brightness(1)';
+        }
+    }
+
+    setInterval(updateCircle, 100); // Update the circle effect periodically
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <style>
+    
+    :root{
+    	--factorFrom200: 2;
+    }
+    
+    body{
+    	background: black;
+    }
+    
+    	#cropImg {
+	  width: calc(var(--factorFrom200) * 200px);
+	  height: calc(var(--factorFrom200) * 200px);
+	  margin-left: 200px;
+	  border-radius: 50%;
+	  border: none;
+	  overflow: hidden;
+	  background: orange;
+	  position: absolute;
+	}
+	
+	#cropImgBorder {
+	  width: 200px;
+	  height: 200px;
+	  border-radius: 50%;
+	  border: 2px solid #aaa;
+	  position: absolute;
+	  z-index: 3;
+	}
+    
+        #marker{
+		background-color:#0F0;
+		position:absolute;
+		left:0px;
+		top:0px;
+		width:5px;
+		height:5px;
+		border-radius:5px;
+	}
+	#container{
+		position:absolute;
+		left:0;
+		right:0;
+		top:0;
+		bottom:0;
+		opacity:1;
+		overflow:hidden;
+	}
+	#fgDiv{
+		position:absolute;
+		left:0;
+		right:0;
+		top:0;
+		bottom:0;
+		background-color:#F00;
+		opacity:0;
+	}
+	
+	.innerImageStyle{
+		position: absolute;
+	}
+	
+    </style>
+    
+</head>
+<body translate="no">
+	
+		<div id="cropImg">
+			<!--div id="cropImgBorder"></div-->
+			<div id="container">
+				<div id="results"></div>
+				<img id="image" class="innerImageStyle" src="https://wallpapercave.com/wp/KWtB1Bn.jpg"/>
+				<div id="marker" style="display: none; left: 283px; top: 80px;"></div>
+			</div>
+			<div id="fgDiv"></div>
+		</div>
+	
+</body>
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script>
+    	var touchDist;
+	var imageW,imageH;
+	var pinchX,pinchY;
+	var offsetX,offsetY;
+	var o_screenX,o_screenY,o_clientX,o_clientY;	
+	var zooming=false;
+	var mode=0;
+	var touchTime;
+	var imageTranslation = { left: 200, top: 60 };
+	var imageScale = { width: 65, height: 43 };
+	
+	let circleImageBG = document.getElementById('cropImg');
+	let mainImage = document.getElementById('image');
+	var rootElement = document.documentElement;
+	var factorFrom200 = getComputedStyle(rootElement).getPropertyValue('--factorFrom200');
+	var parsedFactorFrom200 = parseFloat(factorFrom200);
+
+	function touchstart(e){
+		circleImageBG.style.border = "2px solid blue";
+		circleImageBG.style.overflow = "visible";
+		mainImage.style.opacity = "0.5";
+		touchTime=new Date().valueOf();
+		if (e.touches.length==1){
+			mode=1;
+		  var imageTop = $('#image').position().top;
+		  var imageLeft = $('#image').position().left;
+		  offsetX = e.touches[0].clientX-imageLeft;
+		  offsetY = e.touches[0].clientY-imageTop;
+		}
+		if (e.touches.length==2){
+			mode=2;
+		  var dx = e.touches[0].screenX-e.touches[1].screenX;
+		  var dy = e.touches[0].screenY-e.touches[1].screenY;
+		  pinchX = e.touches[0].clientX+(e.touches[1].clientX-e.touches[0].clientX)/2; 
+		  pinchY = e.touches[0].clientY+(e.touches[1].clientY-e.touches[0].clientY)/2; 
+		  pinchX = pinchX/window.devicePixelRatio;
+		  pinchY = pinchY/window.devicePixelRatio;
+		  var imageTop = $('#image').position().top;
+		  var imageLeft = $('#image').position().left;
+		  offsetX = pinchX-imageLeft;
+		  offsetY = pinchY-imageTop;
+		  touchDist = Math.sqrt((dx*dx)+(dy*dy));
+		  $('#marker').css({left:pinchX+'px',top:pinchY+'px'}).show();
+
+		  imageW=$('#image').width();
+		  imageH=$('#image').height();
+		  e.preventDefault();
+		  e.stopPropagation();		  
+		  return false;
+	  }
+	}
+	
+	function touchmove(e){
+		if (e.touches.length==1 && mode==1){
+			ox=e.touches[0].clientX-offsetX;
+			oy=e.touches[0].clientY-offsetY;
+			$('#image').css({position:'absolute',left:ox+'px',top:oy+'px'});
+			e.preventDefault();
+			e.stopPropagation();		  
+			return false;
+		}
+	  if (e.touches.length==2 && mode==2){
+		  var dx = e.touches[0].screenX-e.touches[1].screenX;
+		  var dy = e.touches[0].screenY-e.touches[1].screenY;
+		  var touchDist2 = Math.sqrt((dx*dx)+(dy*dy));
+		  var scale = (((touchDist2/touchDist)-1)*1)+1;
+		  var ox=(pinchX)-(offsetX*scale);
+		  var oy=(pinchY)-(offsetY*scale);
+		  
+		  imageTranslation = { left: ox, top: oy };
+        	  imageScale = { width: imageW * scale, height: imageH * scale };
+        	  
+        	  // Update image CSS
+		/*$('#image').css({
+		    position: 'absolute',
+		    left: imageTranslation.left + 'px',
+		    top: imageTranslation.top + 'px',
+		    width: imageScale.width + 'px',
+		    height: imageScale.height + 'px'
+		});*/
+      
+      if ((imageW*scale)>50){
+		    $('#image').css({position:'absolute',left:ox+'px',top:oy+'px',width:(imageW*scale)+'px',height:(imageH*scale)+'px'});
+      }
+		  e.preventDefault();
+		  e.stopPropagation();		  
+		  return false;
+	  }
+	}
+	
+	function touchend(e){
+		circleImageBG.style.border = "none";
+		circleImageBG.style.overflow = "hidden";
+		mainImage.style.opacity = "1";
+		mode=0;
+		imageW=$('#image').width();
+		imageH=$('#image').height();
+  		$('#marker').hide();	
+	}
+
+	function mousedown(e){
+/*		zooming=true;
+		e.touches = new Array(1);
+		e.touches[0] = {};
+		e.touches[0].screenX = e.screenX;
+		e.touches[0].screenY = e.screenY;
+		e.touches[0].clientX = e.clientX;
+		e.touches[0].clientY = e.clientY;
+		touchstart(e);
+		return;
+		console.log(e);
+*/		e.touches = new Array(2);
+		e.touches[0] = {};
+		e.touches[1] = {};
+		o_screenX = e.screenX-30;
+		o_screenY = e.screenY;
+		o_clientX = e.clientX-30;
+		o_clientY = e.clientY;
+
+		e.touches[0].screenX = e.screenX-30;
+		e.touches[0].screenY = e.screenY;
+		e.touches[1].screenX = e.screenX+30;
+		e.touches[1].screenY = e.screenY;
+		e.touches[0].clientX = e.clientX-30;
+		e.touches[0].clientY = e.clientY;
+		e.touches[1].clientX = e.clientX+30;
+		e.touches[1].clientY = e.clientY;
+		touchstart(e);
+		zooming=true;
+	}
+	function mousemove(e){
+		if (zooming==true){
+/*			e.touches = new Array(1);
+			e.touches[0] = {};
+			e.touches[0].screenX = e.screenX;
+			e.touches[0].screenY = e.screenY;
+			e.touches[0].clientX = e.clientX;
+			e.touches[0].clientY = e.clientY;
+			touchmove(e);
+			return;
+			console.log(e);
+*/			e.touches = new Array(2);
+			e.touches[0] = {};
+			e.touches[1] = {};
+			e.touches[0].screenX = o_screenX;
+			e.touches[0].screenY = o_screenY;
+			e.touches[1].screenX = e.screenX+30;
+			e.touches[1].screenY = e.screenY;
+			
+			e.touches[0].clientX = o_clientX;
+			e.touches[0].clientY = o_clientY;
+			e.touches[1].clientX = e.clientX+30;
+			e.touches[1].clientY = e.clientY;
+			touchmove(e);
+		}
+	}
+	
+	function mouseup(e){
+		zooming=false;
+		console.log(e);
+		$('#marker').hide();	
+	}
+	
+	
+	$('#marker').hide()
+    $('#image').css({position:'absolute',left:'200px',top:'60px',width:'65px',height:'43px'});
+	$('#fgDiv').get(0).addEventListener('touchstart', touchstart, false);
+	$('#fgDiv').get(0).addEventListener('touchmove', touchmove, false);
+	$('#fgDiv').get(0).addEventListener('touchend', touchend, false);
+
+	$('#fgDiv').get(0).addEventListener('mousedown', mousedown, false);
+	$('#fgDiv').get(0).addEventListener('mousemove', mousemove, false);
+	$('#fgDiv').get(0).addEventListener('mouseup', mouseup, false);
+	
+	$('#fgDiv').click(function(){
+		var time=new Date().valueOf()-touchTime;
+		if (time<100){ 
+     $('#image').css({position:'absolute',left:'0px',top:'60px',width:'65px',height:'43px'});
+    	}
+	});
+	
+	function sleep(ms) {
+    		return new Promise(resolve => setTimeout(resolve, ms));
+	}
+	
+	async function resetImageState() {
+	    await sleep(2000);
+	    console.log("Reset image");
+	    imageTranslation = { left: parsedFactorFrom200*30, top: parsedFactorFrom200*30 };
+	    imageScale = { width: parsedFactorFrom200*65, height: parsedFactorFrom200*243 };
+
+	    // Reset image CSS
+	    $('#image').css({
+		position: 'absolute',
+		left: imageTranslation.left + 'px',
+		top: imageTranslation.top + 'px',
+		width: imageScale.width + 'px',
+		height: imageScale.height + 'px'
+	    });
+	}
+	
+	resetImageState();
+	
+    </script>
+
+</html>
+

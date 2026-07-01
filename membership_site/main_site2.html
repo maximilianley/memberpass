@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://fonts.googleapis.com/css?family=Urbanist' rel='stylesheet'>
+    
+    <style>
+    	:root{
+        	--titleTopMargin: 200px;
+            --titleFontSize: 100px;
+            --titleBottomMargin: 150px;
+            --separatorWidth: 400px;
+            --separatorBottomMargin: 250px;
+            
+            --buttonWidth: 500px;
+            --buttonHeight: 300px;
+            --buttonBackgroundColor: #f5d505; /*#ffa500; #ffbb00;*/
+            --buttonBottomMargin: 140px;
+            --buttonFontSize: 80px;
+    	}
+    	
+    	html{
+    		min-height: 100%;
+  			margin: 0;
+  			padding: 0;
+    	}
+    
+        body {
+            margin: 0;
+            /*padding: 0;*/
+            /*background: linear-gradient(-45deg, #f5a905, #f5bd05, #f5d505, #f5ed05);*/
+            /*webkit ist fue chrome spezifisch*/
+            background-image: linear-gradient(to top, #a18cd1 0%, #fbc2eb 100%);
+            background: linear-gradient(-15deg, #f5a905, #f5bd05, #f5ed05, #f5ed05);
+        }
+        
+        header {
+        	height: 0;
+        }
+        
+        #contenuto {
+        	display: flex;
+        	flex: 1;
+        	flex-direction: column;
+        	justify-content: central;
+            	align-items: center;
+        }
+        
+        .buttonDesign{
+        	width: var(--buttonWidth);
+        	height: var(--buttonHeight);
+        	font-family: Urbanist;
+  		font-size: var(--buttonFontSize);
+  		background-color: var(--buttonBackgroundColor);/*#f0f723;*/
+            	color: #000;
+            	cursor: pointer;
+            	border-radius: 40px;
+            	border: 0px solid #000;
+            	/*font-weight: bold;*/
+                margin-bottom: var(--buttonBottomMargin);
+                transition: filter 0.3s;
+        }
+        
+        .buttonDesign:hover{
+        	filter: brightness(105%); /*saturate(120%);*/
+        }
+        
+        #create{
+        	background-color: #f5e005;
+        }
+        
+        #view{
+        	background-color: #f5c905;
+        }
+        
+        #aquire{
+        	background-color: #f5bd05;
+        }
+        
+        #title{
+        	margin-top: var(--titleTopMargin);
+        	font-family: 'Urbanist';
+        	font-size: var(--titleFontSize);
+            margin-bottom: var(--titleBottomMargin);
+        }
+        
+        #separator {
+          width: var(--separatorWidth); /* Set the width of the separator to 100% */
+          height: 1px; /* Set the desired height for the line */
+          background-color: black; /* Customize the line color */
+          margin-bottom: var(--separatorBottomMargin);
+        }
+        
+        @media (max-width: 600px) {
+            /* Styles for small screens */
+            
+            #title{}
+        }
+        
+    </style>
+</head>
+<body>
+    <div id="contenuto">
+    	<div id="title"></div>
+        <div id="separator"></div>
+    	<button id="create" class="buttonDesign"></button>
+    	<button id="view" class="buttonDesign"></button>
+    	<button id="aquire" class="buttonDesign"></button>
+    </div>
+    
+    <script>
+    	const titleElement = document.getElementById('title');
+	titleElement.textContent = 'Member Pass';
+    
+    	const create = document.getElementById('create');
+    	const viewButt = document.getElementById('view');
+    	const aquire = document.getElementById('aquire');
+	create.textContent = 'create';
+	viewButt.textContent = 'view';
+	aquire.textContent = 'acquire';
+	
+	create.addEventListener('click', function() {
+  		window.location.href = "create_6.html";
+	});
+	viewButt.addEventListener('click', function() {
+  		window.location.href = "view_5.html";
+	});
+	aquire.addEventListener('click', function() {
+  		window.location.href = "acquire.html";
+	});
+	
+    </script>
+    
+</body>
+</html>
+

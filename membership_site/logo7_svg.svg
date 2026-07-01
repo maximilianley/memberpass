@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg viewBox="0 0 500 670" xmlns="http://www.w3.org/2000/svg" xmlns:bx="https://boxy-svg.com">
+  <defs>
+    <linearGradient gradientUnits="userSpaceOnUse" x1="256.173" y1="155.27" x2="256.173" y2="337.52" id="gradient-1" gradientTransform="matrix(0.428695, -0.903449, 2.584457, 1.22635, -600.348159, 113.788688)">
+      <stop offset="0" style=""/>
+      <stop offset="1" style="stop-color: rgb(69, 1, 71);"/>
+    </linearGradient>
+    <linearGradient gradientUnits="userSpaceOnUse" x1="256.173" y1="155.27" x2="256.173" y2="337.52" id="gradient-0">
+      <stop offset="0" style="stop-color: rgb(0% 0% 0% / 0)"/>
+      <stop offset="1" style="stop-color: rgb(0% 0% 0% / 0)"/>
+    </linearGradient>
+    <style bx:fonts="Urbanist">@import url(https://fonts.googleapis.com/css2?family=Urbanist%3Aital%2Cwght%400%2C100..900%3B1%2C100..900&amp;display=swap);</style>
+  </defs>
+  <rect x="71.461" y="155.27" width="369.425" height="182.25" style="paint-order: fill; fill: url('#gradient-1'); fill-rule: nonzero; stroke-miterlimit: 4.02; stroke: url('#gradient-0'); transform-origin: 256.173px 246.395px;"/>
+  <path d="M 253.092 183.657 L 289.579 183.657 C 298.395 183.657 305.543 190.996 305.543 200.048 L 305.543 265.615 C 305.543 274.668 298.395 282.006 289.579 282.006 L 287.379 282.006 L 287.384 272.533 C 292.546 271.416 296.42 266.711 296.42 261.078 L 296.42 204.585 C 296.42 198.119 291.316 192.877 285.019 192.877 L 257.652 192.877 C 252.029 192.877 247.357 197.057 246.421 202.556 L 237.128 202.556 L 237.128 200.048 C 237.128 190.996 244.276 183.657 253.092 183.657 Z" style="fill: rgba(242, 46, 232, 0.5); stroke: rgba(0, 0, 0, 0.5); stroke-width: 0px; paint-order: fill; filter: blur(7px); opacity: 0.68;"/>
+  <rect style="fill: rgba(242, 46, 232, 0.5); stroke-width: 0px; paint-order: fill; stroke: rgba(242, 46, 232, 0.5); filter: blur(7px); opacity: 0.68;" transform="matrix(1, 0, -0.00045100002898834646, 1, 122.76484680175781, 147.41563415527344)" x="87.731" y="64.486" width="68.414" height="98.35" rx="14.003" ry="14.003"/>
+  <text style="fill: rgb(242, 46, 232); font-family: Urbanist; font-size: 49px; font-weight: 369; white-space: pre;" x="115.296" y="264.541">MemberPass</text>
+</svg>
